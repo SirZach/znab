@@ -1,19 +1,14 @@
 import { useRef, useState } from "react";
 import { Lock } from "lucide-react";
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command";
+import { Command, CommandEmpty, CommandInput, CommandList } from "@ui-sdk/react/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
 import { MoneyInput } from "@/components/common/money-input";
 import { UnderlineInput } from "@/components/common/underline-input";
 import { FlagCell } from "@/components/register/flag-cell";
 import { PayeePicker } from "@/components/common/payee-picker";
 import { DateEntryInput } from "@/components/common/date-entry-input";
+import { useSearchPicker } from "@/hooks/useSearchPicker";
+import { searchFilter } from "@/lib/search-filter";
 import { type AmountColumn, amountColumnFor } from "@/lib/amount-column";
 import type { PayeeAutofillPatch, PayeeAutofillSource } from "@/lib/payee-autofill";
 import type { RegisterCategoryOption } from "@/lib/category-options";
@@ -86,6 +81,7 @@ export function RegisterRowFields({
    */
 }) {
   const [categoryOpen, setCategoryOpen] = useState(false);
+  const categoryPicker = useSearchPicker();
 
   const categoryTriggerRef = useRef<HTMLButtonElement>(null);
   const categoryListRef = useRef<HTMLDivElement>(null);
@@ -198,6 +194,7 @@ export function RegisterRowFields({
           </span>
         ) : (
           <Popover
+            controller={categoryPicker.popover}
             open={categoryOpen}
             onOpenChange={(next, details) => {
               if (details.reason === "escape-key") skipFocusOpen.current = true;
@@ -244,36 +241,33 @@ export function RegisterRowFields({
             <PopoverContent className="w-72 p-0" align="start">
               <Command
                 ref={categoryListRef}
+                controller={categoryPicker.command}
+                filter={searchFilter}
+                items={categoryOptions.map((c) => ({ value: String(c.id), label: c.label }))}
                 // Opens on the category the row already holds, so confirming
                 // it is a keystroke.
-                defaultValue={categoryOptions.find((c) => c.id === fields.categoryId)?.label}
+                defaultValue={fields.categoryId == null ? null : String(fields.categoryId)}
+                onAction={(value) => {
+                  const option = categoryOptions.find((c) => String(c.id) === value);
+                  if (!option) return;
+                  onChange({ categoryId: option.id });
+                  setCategoryOpen(false);
+                  focusAmount(option.id);
+                }}
+                className="w-full border-0"
               >
                 <CommandInput
+                  aria-label="Search categories"
                   placeholder="Search categories..."
                   onKeyDown={(e) => {
                     // With a search typed, Tab picks the closest match and
-                    // onSelect moves on. With none, it keeps what the row holds.
+                    // onAction moves on. With none, it keeps what the row holds.
                     if (!e.currentTarget.value.trim()) tabToAmount(e);
+                    categoryPicker.onSearchKeyDown(e);
                   }}
                 />
-                <CommandList>
-                  <CommandEmpty>No categories found.</CommandEmpty>
-                  <CommandGroup>
-                    {categoryOptions.map((c) => (
-                      <CommandItem
-                        key={c.id}
-                        value={c.label}
-                        onSelect={() => {
-                          onChange({ categoryId: c.id });
-                          setCategoryOpen(false);
-                          focusAmount(c.id);
-                        }}
-                      >
-                        {c.label}
-                      </CommandItem>
-                    ))}
-                  </CommandGroup>
-                </CommandList>
+                <CommandEmpty>No categories found.</CommandEmpty>
+                <CommandList />
               </Command>
             </PopoverContent>
           </Popover>

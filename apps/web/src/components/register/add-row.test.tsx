@@ -129,7 +129,7 @@ describe("AddRow", () => {
     const search = await screen.findByPlaceholderText("Search categories...");
     await waitFor(() => expect(document.activeElement).toBe(search));
     expect(
-      screen.getByRole("option", { name: "Everyday: Restaurants" }).getAttribute("data-selected")
+      screen.getByRole("option", { name: "Everyday: Restaurants" }).getAttribute("aria-selected")
     ).toBe("true");
 
     await userEvent.keyboard("{Enter}");

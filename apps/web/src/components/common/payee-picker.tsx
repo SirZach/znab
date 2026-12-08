@@ -1,30 +1,35 @@
-import { useRef, useState } from "react";
-import { defaultFilter } from "cmdk";
+import { useState } from "react";
 import { Plus } from "lucide-react";
 import {
   Command,
+  type CommandData,
+  type CommandDataItem,
   CommandEmpty,
-  CommandGroup,
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/components/ui/command";
+  type ListFilter,
+} from "@ui-sdk/react/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
 import { cn } from "@/lib/utils";
+import { useSearchPicker } from "@/hooks/useSearchPicker";
+import { searchScore } from "@/lib/search-filter";
 
 type Payee = { id: number; name: string };
 
-// The create choice's value in the list, which no payee name can collide with.
-const CREATE = "\u0000create";
+// The create choice's value in the list, which no payee id can collide with.
+const CREATE = "create";
 
 // Every transfer payee is named "Transfer : <account>", and with the account
 // name pushed back past that prefix a search for it ranked below any payee
 // that merely started the same way. Transfers are searched by account name,
-// and a plain payee scores a hair lower so a transfer wins a tie with it.
-const searchPayees: typeof defaultFilter = (value, search, keywords) => {
-  const account = value.replace(/^Transfer : /, "");
-  const score = defaultFilter(account, search, keywords);
-  return account === value ? score * 0.999 : score;
+// and a plain payee scores a hair lower so a transfer wins a tie with it. The
+// create choice always shows, ranked last.
+const searchPayees: ListFilter = (item, search) => {
+  if (item.value === CREATE) return Number.MIN_VALUE;
+  const account = item.label.replace(/^Transfer : /, "");
+  const score = searchScore(account, search);
+  return account === item.label ? score * 0.999 : score;
 };
 
 /**
@@ -61,18 +66,21 @@ export function PayeePicker<P extends Payee>({
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const listRef = useRef<HTMLDivElement>(null);
+  const picker = useSearchPicker(CREATE);
 
   const name = query.trim();
   const exists = payees?.some((p) => p.name.toLowerCase() === name.toLowerCase());
 
+  // Imported names can carry stray spaces, which only get in the search's way.
+  const items: CommandData = [
+    ...(payees ?? []).map((p) => ({ value: String(p.id), label: p.name.trim() })),
+    ...(name && !exists ? [{ value: CREATE, label: `Create payee "${name}"` }] : []),
+  ];
+
   // The highlighted payee, which is the closest match while a search is typed.
-  // Found by id, since cmdk trims the names it keeps as values and imported
-  // names can carry stray spaces.
   function closest() {
     if (!name) return undefined;
-    const id = listRef.current?.querySelector<HTMLElement>("[cmdk-item][data-selected=true]")
-      ?.dataset.payeeId;
+    const id = picker.command.getValue();
     return payees?.find((p) => String(p.id) === id);
   }
 
@@ -93,6 +101,7 @@ export function PayeePicker<P extends Payee>({
 
   return (
     <Popover
+      controller={picker.popover}
       open={open}
       onOpenChange={(next, details) => {
         if (next) return setOpen(true);
@@ -132,34 +141,37 @@ export function PayeePicker<P extends Payee>({
           : payeeName || <span className="text-muted-foreground">Payee</span>}
       </PopoverTrigger>
       <PopoverContent className="w-64 p-0" align="start">
-        <Command ref={listRef} filter={searchPayees}>
+        <Command
+          controller={picker.command}
+          items={items}
+          filter={searchPayees}
+          query={query}
+          onQueryChange={setQuery}
+          onAction={(value) => {
+            if (value === CREATE) return create();
+            const payee = payees?.find((p) => String(p.id) === value);
+            if (payee) pick(payee);
+          }}
+          className="w-full border-0"
+        >
           <CommandInput
+            aria-label="Search payees"
             placeholder="Search payees..."
-            value={query}
-            onValueChange={setQuery}
+            onKeyDown={picker.onSearchKeyDown}
           />
+          <CommandEmpty>No payees found.</CommandEmpty>
           <CommandList>
-            <CommandEmpty>No payees found.</CommandEmpty>
-            <CommandGroup>
-              {payees?.map((p) => (
-                <CommandItem
-                  key={p.id}
-                  value={p.name}
-                  data-payee-id={p.id}
-                  onSelect={() => pick(p)}
-                >
-                  {p.name}
-                </CommandItem>
-              ))}
-            </CommandGroup>
-            {name && !exists && (
-              <CommandGroup forceMount>
-                <CommandItem forceMount value={CREATE} onSelect={create} data-no-tab-pick>
-                  <Plus className="h-3.5 w-3.5 opacity-60" />
-                  Create payee "{name}"
-                </CommandItem>
-              </CommandGroup>
-            )}
+            {(state) =>
+              state.items.map((entry) => {
+                const { value, label } = entry as CommandDataItem;
+                return (
+                  <CommandItem key={value} value={value} label={label}>
+                    {value === CREATE && <Plus className="h-3.5 w-3.5 opacity-60" />}
+                    {label}
+                  </CommandItem>
+                );
+              })
+            }
           </CommandList>
         </Command>
       </PopoverContent>

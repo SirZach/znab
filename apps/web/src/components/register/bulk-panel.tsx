@@ -1,12 +1,5 @@
 import { useState } from "react";
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command";
+import { Command, CommandEmpty, CommandInput, CommandList } from "@ui-sdk/react/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
 import { fromCents, type TransactionCategoryId, toCents } from "@znab/shared";
 import type { RegisterCategoryOption } from "@/lib/category-options";
@@ -16,6 +9,8 @@ import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { SidePanel } from "@/components/common/side-panel";
 import { SidePanelHeader } from "@/components/common/side-panel-header";
 import { SidePanelSection } from "@/components/common/side-panel-section";
+import { useSearchPicker } from "@/hooks/useSearchPicker";
+import { searchFilter } from "@/lib/search-filter";
 
 /** A selected row, as much of it as the panel has to list or reason about. */
 export type BulkRow = {
@@ -63,6 +58,7 @@ export function RegisterBulkPanel({
   error: string | null;
 }) {
   const [categoryOpen, setCategoryOpen] = useState(false);
+  const picker = useSearchPicker();
   const [confirming, setConfirming] = useState(false);
 
   const count = `${rows.length} transaction${rows.length === 1 ? "" : "s"}`;
@@ -90,7 +86,7 @@ export function RegisterBulkPanel({
       )}
 
       <SidePanelSection title="Categorise them">
-        <Popover open={categoryOpen} onOpenChange={setCategoryOpen}>
+        <Popover controller={picker.popover} open={categoryOpen} onOpenChange={setCategoryOpen}>
           <PopoverTrigger
             role="combobox"
             disabled={isBusy || categorisable === 0}
@@ -99,25 +95,25 @@ export function RegisterBulkPanel({
             Choose a category
           </PopoverTrigger>
           <PopoverContent className="w-72 p-0" align="start">
-            <Command>
-              <CommandInput placeholder="Search categories..." />
-              <CommandList>
-                <CommandEmpty>No categories found.</CommandEmpty>
-                <CommandGroup>
-                  {categoryOptions.map((c) => (
-                    <CommandItem
-                      key={c.id}
-                      value={c.label}
-                      onSelect={() => {
-                        setCategoryOpen(false);
-                        onCategorise(c.id);
-                      }}
-                    >
-                      {c.label}
-                    </CommandItem>
-                  ))}
-                </CommandGroup>
-              </CommandList>
+            <Command
+              controller={picker.command}
+              filter={searchFilter}
+              items={categoryOptions.map((c) => ({ value: String(c.id), label: c.label }))}
+              onAction={(value) => {
+                const option = categoryOptions.find((c) => String(c.id) === value);
+                if (!option) return;
+                setCategoryOpen(false);
+                onCategorise(option.id);
+              }}
+              className="w-full border-0"
+            >
+              <CommandInput
+                aria-label="Search categories"
+                placeholder="Search categories..."
+                onKeyDown={picker.onSearchKeyDown}
+              />
+              <CommandEmpty>No categories found.</CommandEmpty>
+              <CommandList />
             </Command>
           </PopoverContent>
         </Popover>

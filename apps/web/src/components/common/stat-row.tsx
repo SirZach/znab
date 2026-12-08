@@ -23,7 +23,7 @@ export function StatRow({
           "tabular-nums",
           emphasis ? "text-base font-semibold" : "text-sm",
           tone === "good" && "text-success",
-          tone === "warn" && "text-warning",
+          tone === "warn" && "text-warning-text",
           tone === "danger" && "text-destructive"
         )}
       >

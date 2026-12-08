@@ -27,7 +27,7 @@ const EARLIEST_YEAR = 1900;
  * HSL numbers, so it has to be wrapped to be a colour: on its own it is
  * invalid, and every cell mixed from it renders black.
  */
-const EMPTY = "hsl(var(--muted))";
+const EMPTY = "var(--ui-muted)";
 
 /**
  * The theme's chart colour at `percent` strength over the empty shade. Mixed

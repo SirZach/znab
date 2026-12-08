@@ -50,7 +50,7 @@ export function UpcomingPanel({
           {/* Schedules, not occurrences: one overdue schedule is one row here
               however many times it has come round, and the row says so. */}
           {dueCount > 0 && (
-            <span className="font-medium text-warning">
+            <span className="font-medium text-warning-text">
               {dueCount} {dueCount === 1 ? "schedule" : "schedules"} due
             </span>
           )}
@@ -71,7 +71,7 @@ export function UpcomingPanel({
             >
               <span className="w-9 shrink-0">
                 {row.due && (
-                  <span className="rounded bg-amber-500/15 px-1 py-0.5 text-[10px] font-medium text-warning">
+                  <span className="rounded bg-amber-500/15 px-1 py-0.5 text-[10px] font-medium text-warning-text">
                     Due
                   </span>
                 )}
@@ -96,7 +96,7 @@ export function UpcomingPanel({
               <span className="w-28 shrink-0 text-right">
                 <span className="block">{frequencyLabel(row.frequency)}</span>
                 {row.behind && (
-                  <span className="block text-warning">{row.behind}</span>
+                  <span className="block text-warning-text">{row.behind}</span>
                 )}
               </span>
               <span className="w-28 shrink-0 flex justify-end gap-1">

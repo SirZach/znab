@@ -1,7 +1,13 @@
-import { CalendarIcon } from "lucide-react";
-import { Calendar } from "@/components/ui/calendar";
+import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import {
+  Calendar,
+  CalendarGrid,
+  CalendarHeading,
+  CalendarNext,
+  CalendarPrevious,
+} from "@ui-sdk/react/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
-import { cn, formatDateShort } from "@/lib/utils";
+import { cn, formatDateISO, formatDateShort } from "@/lib/utils";
 
 /** Picks a schedule's next date. */
 export function ScheduleDatePicker({
@@ -28,15 +34,22 @@ export function ScheduleDatePicker({
         <CalendarIcon className="mr-2 h-3.5 w-3.5 opacity-50" />
         {formatDateShort(date)}
       </PopoverTrigger>
-      <PopoverContent className="p-0" align="start">
+      <PopoverContent align="start" initialFocus='[data-slot="calendar-day"][tabindex="0"]'>
         <Calendar
-          mode="single"
-          selected={date}
-          // Clicking the selected day deselects it, and a schedule has to be
-          // dated, so that is ignored.
-          onSelect={(next) => next && onChange(next)}
-          autoFocus
-        />
+          // The popover is the frame; the calendar's own would double it.
+          className="border-0 p-0"
+          value={formatDateISO(date)}
+          onValueChange={(next) => typeof next === "string" && onChange(new Date(`${next}T00:00:00`))}
+        >
+          <CalendarPrevious>
+            <ChevronLeftIcon />
+          </CalendarPrevious>
+          <CalendarHeading />
+          <CalendarNext>
+            <ChevronRightIcon />
+          </CalendarNext>
+          <CalendarGrid />
+        </Calendar>
       </PopoverContent>
     </Popover>
   );

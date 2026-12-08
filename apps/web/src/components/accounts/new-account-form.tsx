@@ -1,11 +1,17 @@
 import { useState } from "react";
-import { CalendarIcon } from "lucide-react";
+import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { ACCOUNT_TYPES, type AccountType } from "@znab/shared";
 import { ActionButton } from "@/components/common/action-button";
 import { FieldInput } from "@/components/common/field-input";
 import { FieldSelect } from "@/components/common/field-select";
 import { LabeledField } from "@/components/common/labeled-field";
-import { Calendar } from "@/components/ui/calendar";
+import {
+  Calendar,
+  CalendarGrid,
+  CalendarHeading,
+  CalendarNext,
+  CalendarPrevious,
+} from "@ui-sdk/react/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
 import type { NewAccount } from "@/hooks/useAccounts";
 import { accountTypeLabel, TRACKING_NOTE } from "@/lib/accounts";
@@ -134,19 +140,28 @@ export function NewAccountForm({
               <CalendarIcon className="mr-2 h-3.5 w-3.5 opacity-50" />
               {formatDateShort(date)}
             </PopoverTrigger>
-            <PopoverContent className="p-0" align="start">
+            <PopoverContent align="start" initialFocus='[data-slot="calendar-day"][tabindex="0"]'>
               <Calendar
-                mode="single"
-                selected={date}
-                // Clicking the selected day deselects it, and a balance has to
-                // be dated, so that is ignored.
-                onSelect={(next) => next && setDate(next)}
+                // The popover is the frame; the calendar's own would double it.
+                className="border-0 p-0"
+                value={formatDateISO(date)}
+                onValueChange={(next) =>
+                  typeof next === "string" && setDate(new Date(`${next}T00:00:00`))
+                }
                 // No account opened tomorrow, and a future opening balance
                 // would sit past the end of the budget's own months. The API
                 // refuses one too; this keeps it from being offered.
-                disabled={{ after: new Date() }}
-                autoFocus
-              />
+                max={formatDateISO(new Date())}
+              >
+                <CalendarPrevious>
+                  <ChevronLeftIcon />
+                </CalendarPrevious>
+                <CalendarHeading />
+                <CalendarNext>
+                  <ChevronRightIcon />
+                </CalendarNext>
+                <CalendarGrid />
+              </Calendar>
             </PopoverContent>
           </Popover>
         </div>

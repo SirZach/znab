@@ -39,7 +39,7 @@
         "@ui-sdk/core": "0.1.0-beta.24",
         "@ui-sdk/react": "0.1.0-beta.24",
         "@znab/shared": "workspace:*",
-        "@zsuite/ui": "github:SirZach/zsuite-ui#v0.1.2",
+        "@zsuite/ui": "github:SirZach/zsuite-ui#v0.1.3",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "cmdk": "^1.1.1",
@@ -696,7 +696,7 @@
 
     "@znab/shared": ["@znab/shared@workspace:packages/shared"],
 
-    "@zsuite/ui": ["@zsuite/ui@github:SirZach/zsuite-ui#c19cf20", { "dependencies": { "@fontsource/barlow": "5.3.0", "@fontsource/barlow-condensed": "5.3.0" }, "peerDependencies": { "@ui-sdk/core": "0.1.0-beta.24", "@ui-sdk/react": "0.1.0-beta.24", "react": ">=19", "react-dom": ">=19", "tailwindcss": "^4" }, "optionalPeers": ["tailwindcss"], "bin": { "zsuite-ui": "./bin/zsuite-ui.ts" } }, "SirZach-zsuite-ui-c19cf20", "sha512-xwtkV1HE/JsqRF/ucKgX/n9uiIJgf23idb85ATYSuawDEIUVkmvx/weIHVYMNymP1ssOMFLvNSrxzvxdm2c9Ug=="],
+    "@zsuite/ui": ["@zsuite/ui@github:SirZach/zsuite-ui#3a88e0d", { "dependencies": { "@fontsource/barlow": "5.3.0", "@fontsource/barlow-condensed": "5.3.0" }, "peerDependencies": { "@ui-sdk/core": "0.1.0-beta.24", "@ui-sdk/react": "0.1.0-beta.24", "react": ">=19", "react-dom": ">=19", "tailwindcss": "^4" }, "optionalPeers": ["tailwindcss"], "bin": { "zsuite-ui": "./bin/zsuite-ui.ts" } }, "SirZach-zsuite-ui-3a88e0d", "sha512-jYN9sNWMqR+QFr9ij/AU/4Dd1N/KvBGtcAJoue2oQNNIqj8a4UmomrWhMkCzGHY697L7tntWrPBzhOxTLvS6PA=="],
 
     "acorn": ["acorn@8.19.0", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw=="],
 

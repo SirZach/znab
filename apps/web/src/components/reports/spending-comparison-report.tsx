@@ -1,30 +1,21 @@
 import { getRouteApi } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { trpc } from "@/trpc";
 import { formatCurrency } from "@/lib/utils";
-import { CHART_COLORS, formatCompactCurrency } from "@/lib/chart";
+import {
+  CHART_COLORS,
+  chartAxisProps,
+  chartGridProps,
+  chartTooltipStyle,
+  formatCompactCurrency,
+} from "@/lib/chart";
 import type { ComparisonPeriod } from "@znab/shared";
 import { currentAnchor, rangeLabel, stepAnchor } from "@/lib/comparison";
 import { NOTHING_SELECTED, useReportFilters } from "@/hooks/useReportFilters";
 import { Button } from "@ui-sdk/react/button";
-import {
-  type ChartConfig,
-  ChartContainer,
-  ChartLegend,
-  ChartLegendContent,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/components/ui/chart";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { ToggleGroup, Toggle } from "@ui-sdk/react/toggle";
+import { Money } from "@zsuite/ui/react";
 import { ReportFilters } from "@/components/reports/report-filters";
 import { ReportLayout } from "@/components/reports/report-layout";
 import { SummaryStat } from "@/components/reports/summary-stat";
@@ -70,10 +61,6 @@ export function SpendingComparisonReport({ budgetId }: { budgetId: number }) {
   const rows = data?.rows ?? [];
   const currentLabel = data ? rangeLabel(data.current, period, data.toDate) : "";
   const previousLabel = data ? rangeLabel(data.previous, period, data.toDate) : "";
-  const chartConfig = {
-    previous: { label: previousLabel || "Before", color: CHART_COLORS.purple },
-    current: { label: currentLabel || "Now", color: CHART_COLORS.blue },
-  } satisfies ChartConfig;
   const charted = [...rows]
     .sort((a, b) => Math.max(b.current, b.previous) - Math.max(a.current, a.previous))
     .slice(0, CHARTED);
@@ -83,15 +70,18 @@ export function SpendingComparisonReport({ budgetId }: { budgetId: number }) {
       title={period === "month" ? "Month over Month" : "Year over Year"}
       filters={
         <div className="flex flex-wrap items-center gap-2">
-          <ToggleGroup
-            variant="outline"
-            size="sm"
+          <ToggleGroup<ComparisonPeriod>
             value={[period]}
-            onValueChange={(value) => value[0] && setPeriod(value[0] as ComparisonPeriod)}
+            deselectable={false}
+            onValueChange={(value) => value[0] && setPeriod(value[0])}
             aria-label="Compare by"
           >
-            <ToggleGroupItem value="month">Month</ToggleGroupItem>
-            <ToggleGroupItem value="year">Year</ToggleGroupItem>
+            <Toggle data-size="sm" value="month">
+              Month
+            </Toggle>
+            <Toggle data-size="sm" value="year">
+              Year
+            </Toggle>
           </ToggleGroup>
           <div className="flex items-center">
             <Button
@@ -138,66 +128,54 @@ export function SpendingComparisonReport({ budgetId }: { budgetId: number }) {
       messageClassName="h-60"
       footer={
         rows.length > 0 && (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Category</TableHead>
-                <TableHead>Group</TableHead>
-                <TableHead className="text-right">{previousLabel}</TableHead>
-                <TableHead className="text-right">{currentLabel}</TableHead>
-                <TableHead className="text-right">Change</TableHead>
-                <TableHead className="text-right">%</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
+          <table data-slot="zs-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Group</th>
+                <th data-numeric="">{previousLabel}</th>
+                <th data-numeric="">{currentLabel}</th>
+                <th data-numeric="">Change</th>
+                <th data-numeric="">%</th>
+              </tr>
+            </thead>
+            <tbody>
               {rows.map((row) => (
-                <TableRow key={row.categoryId}>
-                  <TableCell>{row.category}</TableCell>
-                  <TableCell className="text-muted-foreground">{row.group}</TableCell>
-                  <TableCell className="text-right tabular-nums text-muted-foreground">
-                    {formatCurrency(row.previous)}
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums">{formatCurrency(row.current)}</TableCell>
-                  <TableCell className="text-right tabular-nums">{signed(row.change)}</TableCell>
-                  <TableCell className="text-right tabular-nums text-muted-foreground">
+                <tr key={row.categoryId}>
+                  <td>{row.category}</td>
+                  <td data-muted="">{row.group}</td>
+                  <td data-numeric="" data-muted="">
+                    <Money value={row.previous} currency="USD" locale="en-US" />
+                  </td>
+                  <td data-numeric="">
+                    <Money value={row.current} currency="USD" locale="en-US" />
+                  </td>
+                  <td data-numeric="">{signed(row.change)}</td>
+                  <td data-numeric="" data-muted="">
                     {percentChange(row.current, row.previous)}
-                  </TableCell>
-                </TableRow>
+                  </td>
+                </tr>
               ))}
-            </TableBody>
-          </Table>
+            </tbody>
+          </table>
         )
       }
     >
-      <ChartContainer
-        config={chartConfig}
-        className="aspect-auto w-full"
-        style={{ height: Math.max(280, charted.length * 44) }}
-      >
+      <ResponsiveContainer width="100%" height={Math.max(280, charted.length * 44)}>
         <BarChart data={charted} layout="vertical" margin={{ top: 8, right: 24, bottom: 8, left: 8 }}>
-          <CartesianGrid horizontal={false} />
-          <XAxis type="number" tickFormatter={formatCompactCurrency} tickLine={false} axisLine={false} />
-          <YAxis type="category" dataKey="category" width={140} tickLine={false} axisLine={false} />
-          <ChartTooltip
+          <CartesianGrid {...chartGridProps} horizontal={false} />
+          <XAxis type="number" tickFormatter={formatCompactCurrency} {...chartAxisProps} />
+          <YAxis type="category" dataKey="category" width={140} {...chartAxisProps} />
+          <Tooltip
             cursor={false}
-            content={
-              <ChartTooltipContent
-                formatter={(value, name) => (
-                  <div className="flex w-full justify-between gap-4">
-                    <span className="text-muted-foreground">
-                      {chartConfig[name as keyof typeof chartConfig]?.label}
-                    </span>
-                    <span className="font-mono tabular-nums">{formatCurrency(Number(value))}</span>
-                  </div>
-                )}
-              />
-            }
+            formatter={(value, name) => [formatCurrency(Number(value)), name]}
+            contentStyle={chartTooltipStyle}
           />
-          <ChartLegend content={<ChartLegendContent />} />
-          <Bar dataKey="previous" fill="var(--color-previous)" radius={[0, 4, 4, 0]} />
-          <Bar dataKey="current" fill="var(--color-current)" radius={[0, 4, 4, 0]} />
+          <Legend wrapperStyle={{ fontSize: 12 }} />
+          <Bar dataKey="previous" name={previousLabel || "Before"} fill={CHART_COLORS.purple} radius={[0, 4, 4, 0]} />
+          <Bar dataKey="current" name={currentLabel || "Now"} fill={CHART_COLORS.blue} radius={[0, 4, 4, 0]} />
         </BarChart>
-      </ChartContainer>
+      </ResponsiveContainer>
     </ReportLayout>
   );
 }

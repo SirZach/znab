@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { toast } from "sonner";
+import { toast } from "@ui-sdk/react/toast";
 import { formatDateISO } from "@/lib/utils";
 import { renderRoute } from "./router";
 

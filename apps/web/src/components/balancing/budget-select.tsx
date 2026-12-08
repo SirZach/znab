@@ -1,46 +1,49 @@
-import { Label } from "@/components/ui/label";
+import { Field, FieldLabel } from "@ui-sdk/react/field";
 import {
   Select,
   SelectContent,
   SelectItem,
+  SelectItemIndicator,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "@ui-sdk/react/select";
 
 /**
  * A labelled budget picker. `items` is given to Select so the trigger shows the
  * chosen budget's name, not its id.
  */
 export function BudgetSelect({
-  id,
   label,
   items,
   value,
   onChange,
 }: {
-  id: string;
   label: string;
   items: { value: number; label: string }[];
   value: number | null;
   onChange: (value: number | null) => void;
 }) {
   return (
-    <div className="space-y-1.5">
-      <Label htmlFor={id} className="text-muted-foreground">
-        {label}
-      </Label>
-      <Select items={items} value={value} onValueChange={onChange}>
-        <SelectTrigger id={id} className="w-full">
-          <SelectValue placeholder="Choose a budget..." />
+    <Field>
+      <FieldLabel>{label}</FieldLabel>
+      <Select
+        items={items}
+        value={value}
+        onValueChange={(next) => onChange(next)}
+        placeholder="Choose a budget..."
+      >
+        <SelectTrigger>
+          <SelectValue />
         </SelectTrigger>
         <SelectContent>
           {items.map((b) => (
             <SelectItem key={b.value} value={b.value}>
               {b.label}
+              <SelectItemIndicator />
             </SelectItem>
           ))}
         </SelectContent>
       </Select>
-    </div>
+    </Field>
   );
 }

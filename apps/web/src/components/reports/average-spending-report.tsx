@@ -1,33 +1,23 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { trpc } from "@/trpc";
 import { formatCurrency } from "@/lib/utils";
-import { CHART_COLORS, formatCompactCurrency, formatMonthTick } from "@/lib/chart";
+import {
+  CHART_COLORS,
+  chartAxisProps,
+  chartGridProps,
+  chartTooltipStyle,
+  formatCompactCurrency,
+  formatMonthTick,
+} from "@/lib/chart";
 import { NOTHING_SELECTED, useReportFilters } from "@/hooks/useReportFilters";
-import {
-  type ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/components/ui/chart";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { Money } from "@zsuite/ui/react";
 import { ReportFilters } from "@/components/reports/report-filters";
 import { ReportLayout } from "@/components/reports/report-layout";
 import { SummaryStat } from "@/components/reports/summary-stat";
 
 /** As in Spending by Category: the chart takes the largest, the table takes all. */
 const CHARTED = 15;
-
-const chartConfig = {
-  average: { label: "Per month", color: CHART_COLORS.blue },
-} satisfies ChartConfig;
 
 /**
  * What a typical month costs in each category: its spending over the complete
@@ -87,57 +77,51 @@ export function AverageSpendingReport({ budgetId }: { budgetId: number }) {
       messageClassName="h-60"
       footer={
         spending.length > 0 && (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Category</TableHead>
-                <TableHead>Group</TableHead>
-                <TableHead className="text-right">Per month</TableHead>
-                <TableHead className="text-right">Total</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
+          <table data-slot="zs-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Group</th>
+                <th data-numeric="">Per month</th>
+                <th data-numeric="">Total</th>
+              </tr>
+            </thead>
+            <tbody>
               {spending.map((row) => (
-                <TableRow key={row.categoryId}>
-                  <TableCell>
+                <tr key={row.categoryId}>
+                  <td>
                     <Link {...drillTo(row.categoryId)} className="hover:underline">
                       {row.category}
                     </Link>
-                  </TableCell>
-                  <TableCell className="text-muted-foreground">{row.group}</TableCell>
-                  <TableCell className="text-right tabular-nums">{formatCurrency(row.average)}</TableCell>
-                  <TableCell className="text-right tabular-nums text-muted-foreground">
-                    {formatCurrency(row.total)}
-                  </TableCell>
-                </TableRow>
+                  </td>
+                  <td data-muted="">{row.group}</td>
+                  <td data-numeric="">
+                    <Money value={row.average} currency="USD" locale="en-US" />
+                  </td>
+                  <td data-numeric="" data-muted="">
+                    <Money value={row.total} currency="USD" locale="en-US" />
+                  </td>
+                </tr>
               ))}
-            </TableBody>
-          </Table>
+            </tbody>
+          </table>
         )
       }
     >
-      <ChartContainer
-        config={chartConfig}
-        className="aspect-auto w-full"
-        style={{ height: Math.max(240, charted.length * 30) }}
-      >
+      <ResponsiveContainer width="100%" height={Math.max(240, charted.length * 30)}>
         <BarChart data={charted} layout="vertical" margin={{ top: 8, right: 24, bottom: 8, left: 8 }}>
-          <CartesianGrid horizontal={false} />
-          <XAxis type="number" tickFormatter={formatCompactCurrency} tickLine={false} axisLine={false} />
-          <YAxis type="category" dataKey="category" width={140} tickLine={false} axisLine={false} />
-          <ChartTooltip
+          <CartesianGrid {...chartGridProps} horizontal={false} />
+          <XAxis type="number" tickFormatter={formatCompactCurrency} {...chartAxisProps} />
+          <YAxis type="category" dataKey="category" width={140} {...chartAxisProps} />
+          <Tooltip
             cursor={false}
-            content={
-              <ChartTooltipContent
-                formatter={(value) => (
-                  <span className="font-mono tabular-nums">{formatCurrency(Number(value))} / mo</span>
-                )}
-              />
-            }
+            formatter={(value) => [`${formatCurrency(Number(value))} / mo`, "Per month"]}
+            contentStyle={chartTooltipStyle}
           />
           <Bar
             dataKey="average"
-            fill="var(--color-average)"
+            name="Per month"
+            fill={CHART_COLORS.blue}
             radius={[0, 4, 4, 0]}
             cursor="pointer"
             onClick={(bar: { payload?: { categoryId: number } }) => {
@@ -145,7 +129,7 @@ export function AverageSpendingReport({ budgetId }: { budgetId: number }) {
             }}
           />
         </BarChart>
-      </ChartContainer>
+      </ResponsiveContainer>
     </ReportLayout>
   );
 }

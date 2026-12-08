@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
-import { Button } from "@ui-sdk/react/button";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  AlertDialog,
+  AlertDialogBackdrop,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+} from "@ui-sdk/react/alert-dialog";
 
 /**
  * Asks before something that cannot be taken back. Keep it mounted and drive
@@ -32,27 +31,23 @@ export function ConfirmDialog({
   onConfirm: () => void;
 }) {
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md">
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <Button data-variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
-          </Button>
-          <Button
+    <AlertDialog open={open} onOpenChange={(next) => onOpenChange(next)}>
+      <AlertDialogBackdrop />
+      <AlertDialogContent>
+        <div className="flex flex-col gap-1.5">
+          <AlertDialogTitle>{title}</AlertDialogTitle>
+          <AlertDialogDescription>{description}</AlertDialogDescription>
+        </div>
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <AlertDialogClose data-variant="ghost">Cancel</AlertDialogClose>
+          <AlertDialogClose
             data-variant={variant === "default" ? "solid" : "destructive"}
-            onClick={() => {
-              onOpenChange(false);
-              onConfirm();
-            }}
+            onClick={onConfirm}
           >
             {confirmLabel}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+          </AlertDialogClose>
+        </div>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }

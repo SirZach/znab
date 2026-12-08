@@ -9,7 +9,6 @@ import { currentMonthParam, dateToMonthParam, monthParamToDate, cn } from "@/lib
 import { SplitSettings } from "@/components/balancing/split-settings";
 import { SplitTable } from "@/components/balancing/split-table";
 import { Button } from "@ui-sdk/react/button";
-import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const Route = createFileRoute("/budgets/balancing")({
   validateSearch: budgetSearchSchema,
@@ -40,10 +39,10 @@ function BalancingPage() {
           <span>Budgets</span>
         </Button>
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg font-semibold">Household Balancing</CardTitle>
-            <CardAction className="flex items-center gap-1">
+        <section data-slot="zs-card" className="gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-semibold">Household Balancing</h2>
+            <div className="flex items-center gap-1">
               <Button
                 data-variant="ghost"
                 data-size="sm"
@@ -73,10 +72,12 @@ function BalancingPage() {
               >
                 <Settings />
               </Button>
-            </CardAction>
-          </CardHeader>
+            </div>
+          </div>
 
-          <CardContent className="gap-4">
+          {/* Wrapped so the theme's rule for a card holding a bare table, which
+              drops the padding, does not catch this one. */}
+          <div className="flex flex-col gap-4">
             {split?.configured && <SplitTable split={split} />}
 
             {settings && split && (showSettings || !configured) && (
@@ -87,8 +88,8 @@ function BalancingPage() {
                 prompt={!configured}
               />
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </section>
       </div>
     </div>
   );

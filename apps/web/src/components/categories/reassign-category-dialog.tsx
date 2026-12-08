@@ -1,16 +1,15 @@
 import { useState } from "react";
 import { CategoryPicker } from "@/components/common/category-picker";
 import { Button } from "@ui-sdk/react/button";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Checkbox, CheckboxIndicator } from "@ui-sdk/react/checkbox";
 import {
   Dialog,
+  DialogBackdrop,
   DialogContent,
   DialogDescription,
-  DialogFooter,
-  DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
+} from "@ui-sdk/react/dialog";
+import { Label } from "@ui-sdk/react/label";
 import type { CategoryOption } from "@/lib/category-options";
 import { describeTbbChanges } from "@/lib/tbb-impact";
 import { trpc } from "@/trpc";
@@ -63,15 +62,16 @@ export function ReassignCategoryDialog({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onCancel()}>
-      <DialogContent className="max-w-md">
-        <DialogHeader>
+      <DialogBackdrop />
+      <DialogContent>
+        <div className="flex flex-col gap-1.5">
           <DialogTitle>Delete this category?</DialogTitle>
           <DialogDescription>
             "{name}" has been budgeted to or spent from. Its transactions, scheduled transactions
             and budgeted amounts will move to the category you pick. Hiding it instead keeps it as
             it is.
           </DialogDescription>
-        </DialogHeader>
+        </div>
         <CategoryPicker options={options} categoryId={targetId} onChange={pick} />
 
         {targetId !== null && (
@@ -96,14 +96,20 @@ export function ReassignCategoryDialog({
               </p>
             )}
             {impact.length > 0 && (
-              <Label className="font-normal cursor-pointer">
-                <Checkbox checked={understood} onCheckedChange={setUnderstood} />I understand
+              <Label className="cursor-pointer">
+                <Checkbox
+                  checked={understood}
+                  onCheckedChange={(checked) => setUnderstood(checked === true)}
+                >
+                  <CheckboxIndicator />
+                </Checkbox>
+                I understand
               </Label>
             )}
           </div>
         )}
 
-        <DialogFooter>
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <Button data-variant="ghost" onClick={onCancel}>
             Cancel
           </Button>
@@ -114,7 +120,7 @@ export function ReassignCategoryDialog({
           >
             Move and delete
           </Button>
-        </DialogFooter>
+        </div>
       </DialogContent>
     </Dialog>
   );

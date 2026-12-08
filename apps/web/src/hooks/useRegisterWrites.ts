@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@ui-sdk/react/toast";
 import { trpc } from "@/trpc";
 import { invalidateMoney } from "@/lib/invalidate";
 import {

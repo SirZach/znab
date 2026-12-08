@@ -1,10 +1,16 @@
 import { type ComponentProps, useState } from "react";
-import { CalendarIcon } from "lucide-react";
-import { Calendar } from "@/components/ui/calendar";
+import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import {
+  Calendar,
+  CalendarGrid,
+  CalendarHeading,
+  CalendarNext,
+  CalendarPrevious,
+} from "@ui-sdk/react/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
 import { UnderlineInput } from "@/components/common/underline-input";
 import { offsetDays, parseDateEntry } from "@/lib/date-entry";
-import { cn, formatDateShort } from "@/lib/utils";
+import { cn, formatDateISO, formatDateShort } from "@/lib/utils";
 
 /**
  * A date typed the way a register takes one (see `parseDateEntry`), with the
@@ -67,17 +73,28 @@ export function DateEntryInput({
         >
           <CalendarIcon className="h-3.5 w-3.5 opacity-50" />
         </PopoverTrigger>
-        <PopoverContent className="p-0" align="start">
+        <PopoverContent align="start" initialFocus='[data-slot="calendar-day"][tabindex="0"]'>
           <Calendar
-            mode="single"
-            selected={value}
-            onSelect={(date) => {
+            // The popover is the frame; the calendar's own would double it.
+            className="border-0 p-0"
+            value={value ? formatDateISO(value) : null}
+            // Clicking the selected day again clears it, as it always has.
+            deselectable
+            onValueChange={(next) => {
               setDraft(null);
-              onChange(date);
+              onChange(typeof next === "string" ? new Date(`${next}T00:00:00`) : undefined);
               setOpen(false);
             }}
-            autoFocus
-          />
+          >
+            <CalendarPrevious>
+              <ChevronLeftIcon />
+            </CalendarPrevious>
+            <CalendarHeading />
+            <CalendarNext>
+              <ChevronRightIcon />
+            </CalendarNext>
+            <CalendarGrid />
+          </Calendar>
         </PopoverContent>
       </Popover>
     </div>

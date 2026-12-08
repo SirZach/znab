@@ -70,7 +70,7 @@ describe("EditCells", () => {
     await user.click(screen.getByRole("button", { name: "Delete transaction" }));
     expect(onDelete).not.toHaveBeenCalled();
 
-    const dialog = await screen.findByRole("dialog");
+    const dialog = await screen.findByRole("alertdialog");
     expect(within(dialog).getByText(/matching transaction in the other account/)).toBeTruthy();
     await user.click(within(dialog).getByRole("button", { name: "Delete" }));
     expect(onDelete).toHaveBeenCalledTimes(1);

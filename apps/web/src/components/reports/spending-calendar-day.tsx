@@ -3,15 +3,6 @@ import { X } from "lucide-react";
 import { trpc } from "@/trpc";
 import { cn, formatCurrency } from "@/lib/utils";
 import { Button } from "@ui-sdk/react/button";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableFooter,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 
 /** "Wed, Mar 10, 2025", read as the calendar day it names. */
 export const longDate = (date: string) =>
@@ -62,20 +53,20 @@ export function SpendingCalendarDay({
       ) : transactions.length === 0 ? (
         <p className="text-sm text-muted-foreground">Nothing was spent on this day.</p>
       ) : (
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Payee</TableHead>
-              <TableHead>Category</TableHead>
-              <TableHead>Account</TableHead>
-              <TableHead>Memo</TableHead>
-              <TableHead className="text-right">Spent</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
+        <table data-slot="zs-table">
+          <thead>
+            <tr>
+              <th>Payee</th>
+              <th>Category</th>
+              <th>Account</th>
+              <th>Memo</th>
+              <th data-numeric="">Spent</th>
+            </tr>
+          </thead>
+          <tbody>
             {transactions.map((t) => (
-              <TableRow key={t.subTransactionId === null ? t.transactionId : `s${t.subTransactionId}`}>
-                <TableCell>
+              <tr key={t.subTransactionId === null ? t.transactionId : `s${t.subTransactionId}`}>
+                <td>
                   <Link
                     to="/budgets/$budgetId/accounts/$accountId"
                     params={{ budgetId: String(budgetId), accountId: String(t.accountId) }}
@@ -85,23 +76,25 @@ export function SpendingCalendarDay({
                   >
                     {t.payeeName ?? "No payee"}
                   </Link>
-                </TableCell>
-                <TableCell>{t.category}</TableCell>
-                <TableCell className="text-muted-foreground">{t.accountName}</TableCell>
-                <TableCell className="max-w-64 truncate text-muted-foreground">{t.memo}</TableCell>
-                <TableCell className={cn("text-right tabular-nums", t.spent < 0 && "text-success")}>
+                </td>
+                <td>{t.category}</td>
+                <td data-muted="">{t.accountName}</td>
+                <td data-muted="" className="max-w-64 truncate">
+                  {t.memo}
+                </td>
+                <td data-numeric="" className={cn(t.spent < 0 && "text-success")}>
                   {formatCurrency(t.spent)}
-                </TableCell>
-              </TableRow>
+                </td>
+              </tr>
             ))}
-          </TableBody>
-          <TableFooter>
-            <TableRow>
-              <TableCell colSpan={4}>Total</TableCell>
-              <TableCell className="text-right tabular-nums">{formatCurrency(data?.total ?? 0)}</TableCell>
-            </TableRow>
-          </TableFooter>
-        </Table>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colSpan={4}>Total</td>
+              <td data-numeric="">{formatCurrency(data?.total ?? 0)}</td>
+            </tr>
+          </tfoot>
+        </table>
       )}
     </section>
   );

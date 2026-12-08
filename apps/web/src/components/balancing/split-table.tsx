@@ -1,13 +1,5 @@
 import type { HouseholdSplitOutputs } from "@/trpc";
-import { cn, formatCurrency } from "@/lib/utils";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { Money } from "@zsuite/ui/react";
 
 export type MonthSplit = Extract<HouseholdSplitOutputs["month"], { configured: true }>;
 
@@ -22,36 +14,44 @@ export function SplitTable({ split }: { split: MonthSplit }) {
 
   return (
     <div className="space-y-4">
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead />
-            <TableHead className="text-right">Income</TableHead>
-            <TableHead className="text-right">Master Budgets</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
+      <table data-slot="zs-table">
+        <thead>
+          <tr>
+            <th />
+            <th data-numeric="">Income</th>
+            <th data-numeric="">Master Budgets</th>
+          </tr>
+        </thead>
+        <tbody>
           {[split.primary, split.partner].map((p) => (
-            <TableRow key={p.budgetId}>
-              <TableCell>{p.name}</TableCell>
-              <TableCell className="text-right tabular-nums">{formatCurrency(p.income)}</TableCell>
-              <TableCell className="text-right tabular-nums">{formatCurrency(p.master)}</TableCell>
-            </TableRow>
+            <tr key={p.budgetId}>
+              <td>{p.name}</td>
+              <td data-numeric="">
+                <Money value={p.income} currency="USD" locale="en-US" />
+              </td>
+              <td data-numeric="">
+                <Money value={p.master} currency="USD" locale="en-US" />
+              </td>
+            </tr>
           ))}
-          <TableRow className="font-semibold">
-            <TableCell>Total</TableCell>
-            <TableCell className="text-right tabular-nums">{formatCurrency(split.incomeTotal)}</TableCell>
-            <TableCell className="text-right tabular-nums">{formatCurrency(split.masterTotal)}</TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>
+          <tr className="font-semibold">
+            <td>Total</td>
+            <td data-numeric="">
+              <Money value={split.incomeTotal} currency="USD" locale="en-US" />
+            </td>
+            <td data-numeric="">
+              <Money value={split.masterTotal} currency="USD" locale="en-US" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
 
       <dl className="space-y-1 text-sm">
         {summary.map(([label, amount]) => (
           <div key={label} className="flex justify-between">
             <dt className="text-muted-foreground">{label}</dt>
-            <dd className={cn("tabular-nums font-medium", amount < 0 && "text-destructive")}>
-              {formatCurrency(amount)}
+            <dd className="font-medium">
+              <Money value={amount} currency="USD" locale="en-US" />
             </dd>
           </div>
         ))}

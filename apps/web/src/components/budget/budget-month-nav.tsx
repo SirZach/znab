@@ -15,7 +15,7 @@ export function BudgetMonthNav({
       <button
         type="button"
         onClick={onPrev}
-        className="p-1 rounded hover:bg-accent text-muted-foreground hover:text-foreground"
+        className="p-1 hover:bg-accent text-muted-foreground hover:text-foreground"
       >
         <ChevronLeft size={20} />
       </button>
@@ -23,7 +23,7 @@ export function BudgetMonthNav({
       <button
         type="button"
         onClick={onNext}
-        className="p-1 rounded hover:bg-accent text-muted-foreground hover:text-foreground"
+        className="p-1 hover:bg-accent text-muted-foreground hover:text-foreground"
       >
         <ChevronRight size={20} />
       </button>

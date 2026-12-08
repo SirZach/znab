@@ -26,7 +26,7 @@ function ReportsLauncherPage() {
               params={{ budgetId, reportId: report.id }}
               className="flex items-start gap-4"
             >
-              <div className="rounded-lg bg-primary/10 p-2.5 text-primary">
+              <div className="bg-primary/10 p-2.5 text-primary">
                 <Icon size={20} />
               </div>
               <div>

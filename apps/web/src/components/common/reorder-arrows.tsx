@@ -25,7 +25,7 @@ export function ReorderArrows<T extends { id: number }>({
         disabled={!up || disabled}
         onClick={() => up && onMove(up)}
         aria-label={`Move ${label} up`}
-        className="rounded p-0.5 hover:bg-accent hover:text-foreground disabled:opacity-30 transition-colors"
+        className="p-0.5 hover:bg-accent hover:text-foreground disabled:opacity-30 transition-colors"
       >
         <ChevronUp size={14} />
       </button>
@@ -34,7 +34,7 @@ export function ReorderArrows<T extends { id: number }>({
         disabled={!down || disabled}
         onClick={() => down && onMove(down)}
         aria-label={`Move ${label} down`}
-        className="rounded p-0.5 hover:bg-accent hover:text-foreground disabled:opacity-30 transition-colors"
+        className="p-0.5 hover:bg-accent hover:text-foreground disabled:opacity-30 transition-colors"
       >
         <ChevronDown size={14} />
       </button>

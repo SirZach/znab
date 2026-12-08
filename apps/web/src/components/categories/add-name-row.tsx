@@ -39,7 +39,7 @@ export function AddNameRow({
         type="button"
         disabled={!ready}
         onClick={submit}
-        className="rounded border border-border px-3 py-1.5 text-sm hover:border-primary hover:bg-accent disabled:opacity-50 transition-colors"
+        className="border border-border px-3 py-1.5 text-sm hover:border-primary hover:bg-accent disabled:opacity-50 transition-colors"
       >
         {label}
       </button>

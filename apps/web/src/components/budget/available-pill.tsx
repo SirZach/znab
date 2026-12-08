@@ -32,7 +32,7 @@ export function AvailablePill({
   return (
     <span
       title={TITLE[status]}
-      className={cn("inline-block rounded px-2 py-0.5 font-medium tabular-nums", TONE[status])}
+      className={cn("inline-block px-2 py-0.5 font-medium tabular-nums", TONE[status])}
     >
       {formatCurrency(amount)}
     </span>

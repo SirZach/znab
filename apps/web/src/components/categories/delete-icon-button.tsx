@@ -7,7 +7,7 @@ export function DeleteIconButton({ label, onClick }: { label: string; onClick: (
       type="button"
       onClick={onClick}
       aria-label={`Delete ${label}`}
-      className="rounded p-0.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
+      className="p-0.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
     >
       <Trash2 size={13} />
     </button>

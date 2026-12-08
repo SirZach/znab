@@ -118,7 +118,7 @@ export function BudgetedCell({
             e.currentTarget.blur();
           }
         }}
-        className="w-24 text-right bg-transparent focus:bg-accent rounded px-1 py-0.5 tabular-nums"
+        className="w-24 text-right bg-transparent focus:bg-accent px-1 py-0.5 tabular-nums"
       />
     </div>
   );

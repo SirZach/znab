@@ -35,7 +35,7 @@ export function NameInput({
           e.currentTarget.blur();
         }
       }}
-      className="w-full bg-transparent rounded px-1 py-0.5 -mx-1 focus:bg-accent"
+      className="w-full bg-transparent px-1 py-0.5 -mx-1 focus:bg-accent"
     />
   );
 }

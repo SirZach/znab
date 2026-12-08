@@ -62,7 +62,7 @@ export function FlagCell({
                 onClick={() => choose(color)}
                 aria-label={color}
                 title={color}
-                className={cn("size-4 rounded-sm", FLAG_CLASS[color])}
+                className={cn("size-4", FLAG_CLASS[color])}
               />
             ))}
             <button
@@ -70,7 +70,7 @@ export function FlagCell({
               onClick={() => choose(null)}
               aria-label="No flag"
               title="No flag"
-              className="size-4 rounded-sm border border-border flex items-center justify-center text-muted-foreground hover:bg-accent"
+              className="size-4 border border-border flex items-center justify-center text-muted-foreground hover:bg-accent"
             >
               <X size={10} />
             </button>

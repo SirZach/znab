@@ -115,7 +115,7 @@ function AllAccountsRegister() {
             onClick={() =>
               navigate({ search: (prev) => ({ ...prev, offset: Math.max(0, offset - PAGE) }) })
             }
-            className="rounded px-2 py-1 hover:bg-accent disabled:opacity-40"
+            className="px-2 py-1 hover:bg-accent disabled:opacity-40"
           >
             Newer
           </button>
@@ -123,7 +123,7 @@ function AllAccountsRegister() {
             type="button"
             disabled={rows.length < PAGE}
             onClick={() => navigate({ search: (prev) => ({ ...prev, offset: offset + PAGE }) })}
-            className="rounded px-2 py-1 hover:bg-accent disabled:opacity-40"
+            className="px-2 py-1 hover:bg-accent disabled:opacity-40"
           >
             Older
           </button>

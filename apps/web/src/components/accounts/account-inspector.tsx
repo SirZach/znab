@@ -151,7 +151,7 @@ export function AccountInspector({
         <button
           type="button"
           onClick={() => onSetHidden(account.id, !account.hidden)}
-          className="w-full rounded border border-border px-3 py-1.5 text-sm hover:border-primary hover:bg-accent transition-colors"
+          className="w-full border border-border px-3 py-1.5 text-sm hover:border-primary hover:bg-accent transition-colors"
         >
           {account.hidden ? "Reopen account" : "Close account"}
         </button>

@@ -28,7 +28,7 @@ export function BudgetSummary({
     avail > 0 ? "text-success" : avail < 0 ? "text-destructive" : "text-muted-foreground";
 
   return (
-    <div className="flex flex-wrap items-stretch gap-x-4 md:gap-x-6 gap-y-3 rounded-lg border border-border bg-card px-3 md:px-4 py-3">
+    <div className="flex flex-wrap items-stretch gap-x-4 md:gap-x-6 gap-y-3 border border-border bg-card px-3 md:px-4 py-3">
       <BudgetStat label={`Not Budgeted in ${prevShort}`} text={formatCurrency(notBudgeted)} danger={notBudgeted < 0} />
       <BudgetStat label={`Overspent in ${prevShort}`} text={formatDeduction(overspentPrev)} warn={overspentPrev > 0} />
       <BudgetStat label={`Income for ${monthShort}`} text={formatIncome(income)} />

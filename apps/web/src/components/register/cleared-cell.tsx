@@ -30,7 +30,7 @@ export function ClearedCell({ cleared, onCycle }: { cleared: string; onCycle: ()
         {cleared === "Reconciled" ? (
           <Lock size={14} className="text-primary" />
         ) : cleared === "Cleared" ? (
-          <CheckCircle2 size={14} className="text-green-500" />
+          <CheckCircle2 size={14} className="text-success" />
         ) : (
           <Circle size={14} />
         )}

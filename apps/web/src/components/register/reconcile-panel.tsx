@@ -134,7 +134,7 @@ export function ReconcilePanel({
             <BalanceFigure
               label="Difference"
               value={difference}
-              className={cn("text-lg font-semibold", difference === 0 && "text-green-500")}
+              className={cn("text-lg font-semibold", difference === 0 && "text-success")}
             />
           ) : (
             <div>

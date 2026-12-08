@@ -215,13 +215,13 @@ export function SpendingCalendarReport({ budgetId }: { budgetId: number }) {
       />
       <div className="mt-2 flex items-center justify-end gap-1 text-xs text-muted-foreground">
         <span className="mr-auto">Click a day to see what was spent on it.</span>
-        <span className="mr-1 inline-block size-3 rounded-sm" style={{ background: EMPTY }} />
+        <span className="mr-1 inline-block size-3" style={{ background: EMPTY }} />
         None
         <span
           role="img"
           aria-label="Shaded from the year's least to its most spent days, by rank"
           title="Shaded by how each day ranks among the year's spending days"
-          className="ml-3 inline-block h-3 w-28 rounded-sm"
+          className="ml-3 inline-block h-3 w-28"
           style={{ background: `linear-gradient(to right, ${shadeColor(15)}, ${shadeColor(100)})` }}
         />
         Less to more

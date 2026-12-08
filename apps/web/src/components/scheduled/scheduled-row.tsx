@@ -35,7 +35,7 @@ export function ScheduledRow({
       <td className="px-6 py-2 whitespace-nowrap">
         {formatDate(row.date)}
         {row.isDue && (
-          <span className="ml-2 rounded bg-primary/15 px-1.5 py-0.5 text-xs text-primary">due</span>
+          <span className="ml-2 bg-primary/15 px-1.5 py-0.5 text-xs text-primary">due</span>
         )}
         {behind && <span className="block text-xs text-muted-foreground">{behind}</span>}
       </td>

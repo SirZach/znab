@@ -40,7 +40,7 @@ export function RenameRulesSection({
           {payee.renameRules.map((rule) => (
             <li
               key={rule.id}
-              className="flex items-center gap-2 rounded border border-border px-2 py-1 text-sm"
+              className="flex items-center gap-2 border border-border px-2 py-1 text-sm"
             >
               <span className="text-xs text-muted-foreground shrink-0">
                 {OPERATOR_LABELS[rule.operator]}
@@ -50,7 +50,7 @@ export function RenameRulesSection({
                 type="button"
                 onClick={() => onDelete(rule.id)}
                 aria-label={`Remove rule ${rule.operand}`}
-                className="ml-auto p-0.5 rounded text-muted-foreground hover:text-destructive"
+                className="ml-auto p-0.5 text-muted-foreground hover:text-destructive"
               >
                 <X size={13} />
               </button>
@@ -86,7 +86,7 @@ export function RenameRulesSection({
         type="button"
         disabled={!operand.trim() || isAdding}
         onClick={() => onAdd(payee.id, operator, operand.trim(), () => setOperand(""))}
-        className="w-full rounded border border-border px-3 py-1.5 text-sm hover:border-primary hover:bg-accent disabled:opacity-50 transition-colors"
+        className="w-full border border-border px-3 py-1.5 text-sm hover:border-primary hover:bg-accent disabled:opacity-50 transition-colors"
       >
         {isAdding ? "Adding…" : "Add rule"}
       </button>

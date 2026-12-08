@@ -87,7 +87,7 @@ export function RegisterSearch({
           }}
           className={cn(
             "h-7 w-72 rounded border border-border bg-transparent pl-7 pr-7 text-xs",
-            "placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+            "placeholder:text-muted-foreground"
           )}
         />
         {text && (

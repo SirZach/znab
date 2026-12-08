@@ -55,7 +55,7 @@ function UserPickerPage() {
               type="button"
               key={user.slug}
               onClick={() => handleSelect(user.slug)}
-              className="group flex items-center gap-4 rounded-xl border border-border bg-card p-6 text-left transition-all hover:border-primary hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group flex items-center gap-4 border border-border bg-card p-6 text-left transition-all hover:border-primary hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span className="text-3xl">{user.emoji}</span>
               <div>

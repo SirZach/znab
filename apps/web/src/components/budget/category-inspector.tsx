@@ -201,7 +201,7 @@ export function CategoryInspector({
                   type="button"
                   disabled={action.amount === undefined}
                   onClick={() => action.amount !== undefined && onSetBudgeted(action.amount)}
-                  className="flex w-full items-center justify-between gap-2 rounded border border-border px-2.5 py-1.5 text-sm hover:border-primary hover:bg-accent disabled:opacity-50 transition-colors"
+                  className="flex w-full items-center justify-between gap-2 border border-border px-2.5 py-1.5 text-sm hover:border-primary hover:bg-accent disabled:opacity-50 transition-colors"
                 >
                   <span>{action.label}</span>
                   <span className="tabular-nums text-muted-foreground">

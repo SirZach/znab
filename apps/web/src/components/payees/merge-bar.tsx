@@ -52,7 +52,7 @@ export function MergeBar({
         <button
           type="button"
           onClick={onClear}
-          className="rounded border border-border px-3 py-1.5 hover:bg-accent transition-colors"
+          className="border border-border px-3 py-1.5 hover:bg-accent transition-colors"
         >
           Clear
         </button>

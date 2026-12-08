@@ -10,12 +10,12 @@ import { cn } from "@/lib/utils";
  * here rather than built up, because Tailwind only ships the classes it can read.
  */
 const FLAG_CLASS: Record<FlagColor, string> = {
-  Red: "bg-red-500",
-  Orange: "bg-orange-500",
-  Yellow: "bg-yellow-400",
-  Green: "bg-green-500",
-  Blue: "bg-blue-500",
-  Purple: "bg-purple-500",
+  Red: "bg-danger",
+  Orange: "bg-chart-1",
+  Yellow: "bg-warning",
+  Green: "bg-chart-3",
+  Blue: "bg-chart-2",
+  Purple: "bg-chart-4",
 };
 
 /**
@@ -62,7 +62,7 @@ export function FlagCell({
                 onClick={() => choose(color)}
                 aria-label={color}
                 title={color}
-                className={cn("size-4 rounded-sm", FLAG_CLASS[color])}
+                className={cn("size-4", FLAG_CLASS[color])}
               />
             ))}
             <button
@@ -70,7 +70,7 @@ export function FlagCell({
               onClick={() => choose(null)}
               aria-label="No flag"
               title="No flag"
-              className="size-4 rounded-sm border border-border flex items-center justify-center text-muted-foreground hover:bg-accent"
+              className="size-4 border border-border flex items-center justify-center text-muted-foreground hover:bg-accent"
             >
               <X size={10} />
             </button>

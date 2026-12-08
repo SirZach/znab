@@ -5,8 +5,8 @@
 
 /** A bordered box: side panels, forms and pickers. */
 export const fieldClass =
-  "rounded border border-border bg-background px-2 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-ring";
+  "rounded border border-border bg-background px-2 py-1.5 text-sm";
 
 /** Only a bottom rule: inline in a register row or a panel band. */
 export const underlineFieldClass =
-  "bg-transparent border-b border-border focus:outline-none focus:border-primary text-sm w-full px-1 py-0.5";
+  "bg-transparent border-b border-border focus:border-primary text-sm w-full px-1 py-0.5";

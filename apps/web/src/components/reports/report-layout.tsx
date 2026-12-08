@@ -39,7 +39,7 @@ export function ReportLayout({
 
       <div className="flex flex-wrap gap-10">{stats}</div>
 
-      <div className="rounded-xl border border-border bg-card p-4">
+      <div className="border border-border bg-card p-4">
         {isLoading ? (
           <CenteredMessage className={messageClassName}>Loading…</CenteredMessage>
         ) : isEmpty ? (

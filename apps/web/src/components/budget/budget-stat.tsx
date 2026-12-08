@@ -10,7 +10,7 @@ export function BudgetStat({
   danger?: boolean;
   warn?: boolean;
 }) {
-  const color = warn ? "text-amber-500" : danger ? "text-destructive" : "text-foreground";
+  const color = warn ? "text-warning-text" : danger ? "text-destructive" : "text-foreground";
   return (
     <div className="flex flex-col items-end justify-center">
       <span className={`text-sm font-semibold tabular-nums ${color}`}>{text}</span>

@@ -57,7 +57,7 @@ export function HiddenCategoryRows({
                 <button
                   type="button"
                   onClick={() => onUnhide(cat.id)}
-                  className="text-xs px-1.5 py-0.5 rounded border border-border hover:text-foreground hover:bg-accent transition-colors"
+                  className="text-xs px-1.5 py-0.5 border border-border hover:text-foreground hover:bg-accent transition-colors"
                 >
                   Unhide
                 </button>

@@ -33,7 +33,7 @@ export function AdjustButton({
       <PopoverTrigger
         tabIndex={-1}
         aria-label={op === "+" ? "Add to budgeted amount" : "Subtract from budgeted amount"}
-        className="rounded p-0.5 text-muted-foreground hover:text-foreground hover:bg-accent"
+        className="p-0.5 text-muted-foreground hover:text-foreground hover:bg-accent"
       >
         {op === "+" ? <Plus size={12} /> : <Minus size={12} />}
       </PopoverTrigger>
@@ -72,7 +72,7 @@ export function AdjustButton({
               autoFocus
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
-              className="w-20 text-right bg-transparent focus:outline-none focus:ring-1 focus:ring-ring rounded px-1 py-0.5 tabular-nums"
+              className="w-20 text-right bg-transparent px-1 py-0.5 tabular-nums"
             />
           </div>
           <div className="flex justify-end gap-1">

@@ -29,7 +29,7 @@ export function InlineName({
       type="button"
       onClick={onEdit}
       title="Click to rename"
-      className="text-left rounded px-1 py-0.5 -mx-1 hover:bg-accent"
+      className="text-left px-1 py-0.5 -mx-1 hover:bg-accent"
     >
       {name}
     </button>

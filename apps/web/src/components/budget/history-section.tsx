@@ -23,7 +23,7 @@ export function HistorySection({
             <span className="w-14 shrink-0 text-xs text-muted-foreground tabular-nums">
               {h.month}
             </span>
-            <div className="flex-1 min-w-0 h-1.5 rounded bg-muted overflow-hidden">
+            <div className="flex-1 min-w-0 h-1.5 bg-muted overflow-hidden">
               <div
                 className="h-full bg-primary/70"
                 style={{ width: `${(h.spent / peak) * 100}%` }}

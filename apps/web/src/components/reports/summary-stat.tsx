@@ -23,7 +23,7 @@ export function SummaryStat({
           {line ? (
             <span className="inline-block h-0.5 w-4 bg-foreground" />
           ) : (
-            <span className="inline-block h-3 w-3 rounded-sm" style={{ backgroundColor: color }} />
+            <span className="inline-block h-3 w-3" style={{ backgroundColor: color }} />
           )}
           {label}
         </div>

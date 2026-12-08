@@ -78,7 +78,7 @@ export function PayeeTable({
           <button
             type="button"
             onClick={onShowMore}
-            className="rounded border border-border px-3 py-1.5 text-sm hover:border-primary hover:bg-accent transition-colors"
+            className="border border-border px-3 py-1.5 text-sm hover:border-primary hover:bg-accent transition-colors"
           >
             Show more ({matchCount - visible.length} remaining)
           </button>

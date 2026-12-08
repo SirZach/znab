@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@ui-sdk/react/button";
 import {
   Command,
   CommandEmpty,
@@ -48,7 +48,7 @@ export function FilterPicker({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
-        render={<Button variant="outline" size="sm" role="combobox" className="max-w-56 font-normal" />}
+        render={<Button data-size="sm" role="combobox" className="max-w-56 font-normal" />}
       >
         <span className="truncate">{summary}</span>
         <ChevronDown className="opacity-60" />

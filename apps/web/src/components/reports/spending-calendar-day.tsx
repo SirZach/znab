@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { trpc } from "@/trpc";
 import { cn, formatCurrency } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { Button } from "@ui-sdk/react/button";
 import {
   Table,
   TableBody,
@@ -53,7 +53,7 @@ export function SpendingCalendarDay({
             <span className="ml-3 font-normal text-muted-foreground tabular-nums">{formatCurrency(data.total)}</span>
           )}
         </h3>
-        <Button variant="ghost" size="icon-sm" aria-label="Close day" onClick={onClose}>
+        <Button data-variant="ghost" data-size="sm" aria-label="Close day" onClick={onClose}>
           <X />
         </Button>
       </div>

@@ -7,7 +7,7 @@ import { CHART_COLORS, formatCompactCurrency } from "@/lib/chart";
 import type { ComparisonPeriod } from "@znab/shared";
 import { currentAnchor, rangeLabel, stepAnchor } from "@/lib/comparison";
 import { NOTHING_SELECTED, useReportFilters } from "@/hooks/useReportFilters";
-import { Button } from "@/components/ui/button";
+import { Button } from "@ui-sdk/react/button";
 import {
   type ChartConfig,
   ChartContainer,
@@ -95,8 +95,8 @@ export function SpendingComparisonReport({ budgetId }: { budgetId: number }) {
           </ToggleGroup>
           <div className="flex items-center">
             <Button
-              variant="ghost"
-              size="icon-sm"
+              data-variant="ghost"
+              data-size="sm"
               aria-label={`Previous ${period}`}
               onClick={() => setAnchor(stepAnchor(period, anchor, -1))}
             >
@@ -104,8 +104,8 @@ export function SpendingComparisonReport({ budgetId }: { budgetId: number }) {
             </Button>
             <span className="min-w-36 text-center text-sm font-medium">{currentLabel}</span>
             <Button
-              variant="ghost"
-              size="icon-sm"
+              data-variant="ghost"
+              data-size="sm"
               aria-label={`Next ${period}`}
               disabled={anchor >= now}
               onClick={() => setAnchor(stepAnchor(period, anchor, 1))}

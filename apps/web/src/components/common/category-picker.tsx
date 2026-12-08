@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -30,11 +29,12 @@ export function CategoryPicker({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         render={
-          <Button
-            variant="outline"
+          <button
+            type="button"
             role="combobox"
+            aria-expanded={open}
             className={cn(
-              "justify-start text-left text-sm font-normal h-auto py-1.5 px-2",
+              "inline-flex items-center border border-input bg-background hover:bg-accent hover:text-accent-foreground justify-start text-left text-sm py-1.5 px-2",
               className
             )}
           />

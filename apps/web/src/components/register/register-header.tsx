@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button } from "@ui-sdk/react/button";
 import { AccountBalances } from "@/components/register/account-balances";
 import type { RegisterLookups } from "@/hooks/useRegisterLookups";
 import { formatCurrency, formatDate } from "@/lib/utils";
@@ -38,7 +38,7 @@ export function RegisterHeader({
       <div className="flex items-end gap-6">
         <AccountBalances cleared={clearedBalance} uncleared={unclearedBalance} working={balance} />
         {onReconcile && (
-          <Button variant="outline" size="sm" onClick={onReconcile}>
+          <Button data-size="sm" onClick={onReconcile}>
             Reconcile
           </Button>
         )}

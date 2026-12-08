@@ -1,6 +1,6 @@
 import { type ComponentProps, useState } from "react";
 import { CalendarIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@ui-sdk/react/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { UnderlineInput } from "@/components/common/underline-input";
@@ -63,9 +63,10 @@ export function DateEntryInput({
           render={
             <Button
               tabIndex={-1}
-              variant="ghost"
+              data-variant="ghost"
+              data-size="sm"
               aria-label="Pick a date from a calendar"
-              className="h-auto shrink-0 px-1 py-0.5"
+              className="shrink-0"
             />
           }
         >

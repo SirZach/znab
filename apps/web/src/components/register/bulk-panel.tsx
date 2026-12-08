@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@ui-sdk/react/button";
 import {
   Command,
   CommandEmpty,
@@ -95,7 +95,6 @@ export function RegisterBulkPanel({
           <PopoverTrigger
             render={
               <Button
-                variant="outline"
                 role="combobox"
                 disabled={isBusy || categorisable === 0}
                 className="w-full justify-start text-left text-sm font-normal text-muted-foreground"

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@ui-sdk/react/button";
 import {
   Dialog,
   DialogContent,
@@ -39,11 +39,11 @@ export function ConfirmDialog({
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="ghost" onClick={() => onOpenChange(false)}>
+          <Button data-variant="ghost" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
           <Button
-            variant={variant}
+            data-variant={variant === "default" ? "solid" : "destructive"}
             onClick={() => {
               onOpenChange(false);
               onConfirm();

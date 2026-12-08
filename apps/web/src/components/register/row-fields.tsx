@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import { Lock } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -224,12 +223,13 @@ export function RegisterRowFields({
                 if (!skip) setCategoryOpen(true);
               }}
               render={
-                <Button
+                <button
+                  type="button"
                   ref={categoryTriggerRef}
                   tabIndex={tab(3)}
-                  variant="ghost"
                   role="combobox"
-                  className="w-full justify-start text-left text-sm font-normal h-auto py-0.5 px-1 text-foreground"
+                  aria-expanded={categoryOpen}
+                  className="inline-flex items-center hover:bg-accent hover:text-accent-foreground w-full justify-start text-left text-sm py-0.5 px-1 text-foreground"
                 />
               }
             >

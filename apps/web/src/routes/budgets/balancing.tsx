@@ -8,7 +8,7 @@ import { requireUser } from "@/lib/require-user";
 import { currentMonthParam, dateToMonthParam, monthParamToDate, cn } from "@/lib/utils";
 import { SplitSettings } from "@/components/balancing/split-settings";
 import { SplitTable } from "@/components/balancing/split-table";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@ui-sdk/react/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const Route = createFileRoute("/budgets/balancing")({
@@ -35,18 +35,18 @@ function BalancingPage() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-6">
       <div className="w-full max-w-2xl space-y-4">
-        <Link to="/budgets" className={buttonVariants({ variant: "ghost", size: "sm" })}>
+        <Button render={<Link to="/budgets" />} data-variant="ghost" data-size="sm">
           <ArrowLeft />
-          Budgets
-        </Link>
+          <span>Budgets</span>
+        </Button>
 
         <Card>
           <CardHeader>
             <CardTitle className="text-lg font-semibold">Household Balancing</CardTitle>
             <CardAction className="flex items-center gap-1">
               <Button
-                variant="ghost"
-                size="icon-sm"
+                data-variant="ghost"
+                data-size="sm"
                 aria-label="Previous month"
                 onClick={() => go(subMonths(currentDate, 1))}
               >
@@ -56,16 +56,16 @@ function BalancingPage() {
                 {format(currentDate, "MMMM yyyy")}
               </span>
               <Button
-                variant="ghost"
-                size="icon-sm"
+                data-variant="ghost"
+                data-size="sm"
                 aria-label="Next month"
                 onClick={() => go(addMonths(currentDate, 1))}
               >
                 <ChevronRight />
               </Button>
               <Button
-                variant="ghost"
-                size="icon-sm"
+                data-variant="ghost"
+                data-size="sm"
                 aria-label="Household balancing settings"
                 aria-expanded={showSettings}
                 onClick={() => setShowSettings((s) => !s)}

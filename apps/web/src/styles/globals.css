@@ -23,8 +23,12 @@
   --color-group-foreground: var(--ui-foreground);
 }
 
-* {
-  border-color: var(--ui-border);
+/* In base, so a part's own edge colour wins: the theme's transparent edges
+   (ghost buttons, nav items) would otherwise show this grey. */
+@layer base {
+  * {
+    border-color: var(--ui-border);
+  }
 }
 
 /* A register row just saved, tinted and faded out so it can be seen where it

@@ -5,7 +5,6 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
   SidebarMenuSub,
-  SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
 import { cn, formatCurrency } from "@/lib/utils";
@@ -49,24 +48,20 @@ export function SidebarAccountGroup({
         <SidebarMenuSub className="mr-0 pr-0">
           {accounts.map((account) => (
             <SidebarMenuSubItem key={account.id}>
-              <SidebarMenuSubButton
-                render={
-                  <Link
-                    to="/budgets/$budgetId/accounts/$accountId"
-                    params={{ budgetId, accountId: String(account.id) }}
-                    // The register applies defaults for its filter and its sort, so its
-                    // URL always carries search parameters this link does not, and a
-                    // match that counted them would never hold.
-                    activeOptions={{ includeSearch: false }}
-                    activeProps={{ "data-active": true }}
-                  />
-                }
+              <Link
+                data-slot="zs-nav-item"
+                to="/budgets/$budgetId/accounts/$accountId"
+                params={{ budgetId, accountId: String(account.id) }}
+                // The register applies defaults for its filter and its sort, so its
+                // URL always carries search parameters this link does not, and a
+                // match that counted them would never hold.
+                activeOptions={{ includeSearch: false }}
               >
                 <span className="truncate">{account.name}</span>
                 <span className="ml-auto shrink-0 text-xs tabular-nums opacity-70">
                   {formatCurrency(account.balance)}
                 </span>
-              </SidebarMenuSubButton>
+              </Link>
             </SidebarMenuSubItem>
           ))}
         </SidebarMenuSub>

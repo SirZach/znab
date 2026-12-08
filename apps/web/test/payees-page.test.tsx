@@ -99,7 +99,8 @@ describe("payees page", () => {
     const { user, inputsTo } = await openPage();
 
     await user.click(screen.getByText("Unused").closest("tr")!);
-    const panel = screen.getByRole("complementary");
+    // The shell sidebar is an aside too, so the panel is the one inside the page.
+    const panel = within(screen.getByRole("main")).getByRole("complementary");
     await user.selectOptions(within(panel).getByLabelText("Autofill category"), "100");
     expect(within(panel).queryByLabelText("Autofill amount")).toBeNull();
     await user.type(within(panel).getByLabelText("Autofill memo"), " weekly ");

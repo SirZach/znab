@@ -1,13 +1,7 @@
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/react/collapsible";
 import { ChevronDown } from "lucide-react";
-import {
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarMenuSub,
-  SidebarMenuSubItem,
-} from "@/components/ui/sidebar";
-import { cn, formatCurrency } from "@/lib/utils";
+import { formatCurrency } from "@/lib/utils";
 
 export type SidebarAccount = { id: number; name: string; balance: number };
 
@@ -23,49 +17,41 @@ export function SidebarAccountGroup({
   budgetId: string;
   defaultOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
-
   // What the section is worth, which is the figure the sidebar was missing.
   // Summed from the same balances the rows show, so the two cannot disagree.
   const total = accounts.reduce((sum, a) => sum + a.balance, 0);
 
   return (
-    <SidebarGroup className="py-0">
-      <SidebarGroupLabel
-        render={<button type="button" onClick={() => setOpen((o) => !o)} />}
-        className="w-full gap-1 font-semibold uppercase tracking-wider hover:text-sidebar-foreground"
-      >
-        <ChevronDown className={cn("transition-transform", !open && "-rotate-90")} />
+    <Collapsible defaultOpen={defaultOpen} className="mt-3 flex flex-col gap-1">
+      <CollapsibleTrigger className="w-full gap-1 px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground [&:not([data-open])>svg]:-rotate-90">
+        <ChevronDown className="size-3.5 shrink-0 transition-transform" />
         <span className="truncate">{label}</span>
         {/* Kept on the header while the section is shut, since a closed group
             that still says what it holds is the point of collapsing one. */}
         <span className="ml-auto shrink-0 tabular-nums normal-case tracking-normal">
           {formatCurrency(total)}
         </span>
-      </SidebarGroupLabel>
+      </CollapsibleTrigger>
 
-      {open && (
-        <SidebarMenuSub className="mr-0 pr-0">
-          {accounts.map((account) => (
-            <SidebarMenuSubItem key={account.id}>
-              <Link
-                data-slot="zs-nav-item"
-                to="/budgets/$budgetId/accounts/$accountId"
-                params={{ budgetId, accountId: String(account.id) }}
-                // The register applies defaults for its filter and its sort, so its
-                // URL always carries search parameters this link does not, and a
-                // match that counted them would never hold.
-                activeOptions={{ includeSearch: false }}
-              >
-                <span className="truncate">{account.name}</span>
-                <span className="ml-auto shrink-0 text-xs tabular-nums opacity-70">
-                  {formatCurrency(account.balance)}
-                </span>
-              </Link>
-            </SidebarMenuSubItem>
-          ))}
-        </SidebarMenuSub>
-      )}
-    </SidebarGroup>
+      <CollapsiblePanel className="flex flex-col gap-1">
+        {accounts.map((account) => (
+          <Link
+            key={account.id}
+            data-slot="zs-nav-item"
+            to="/budgets/$budgetId/accounts/$accountId"
+            params={{ budgetId, accountId: String(account.id) }}
+            // The register applies defaults for its filter and its sort, so its
+            // URL always carries search parameters this link does not, and a
+            // match that counted them would never hold.
+            activeOptions={{ includeSearch: false }}
+          >
+            <span className="truncate">{account.name}</span>
+            <span className="ml-auto shrink-0 text-xs tabular-nums opacity-70">
+              {formatCurrency(account.balance)}
+            </span>
+          </Link>
+        ))}
+      </CollapsiblePanel>
+    </Collapsible>
   );
 }

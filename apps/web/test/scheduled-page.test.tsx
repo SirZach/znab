@@ -88,7 +88,8 @@ describe("scheduled page", () => {
     const { user, inputsTo } = await openPage();
 
     await user.click(within(rowOf("Landlord")).getByRole("button", { name: "Edit" }));
-    const panel = screen.getByRole("complementary");
+    // The shell sidebar is an aside too, so the panel is the one inside the page.
+    const panel = within(screen.getByRole("main")).getByRole("complementary");
     expect(within(panel).getByText(/Monthly, next/)).toBeTruthy();
     await user.click(within(panel).getByRole("button", { name: "Save changes" }));
 
@@ -101,7 +102,7 @@ describe("scheduled page", () => {
     });
 
     await user.click(within(panel).getByRole("button", { name: "Close" }));
-    expect(screen.queryByRole("complementary")).toBeNull();
+    expect(within(screen.getByRole("main")).queryByRole("complementary")).toBeNull();
   });
 
   test("deleting asks first, then removes", async () => {

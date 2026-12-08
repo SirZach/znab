@@ -1,6 +1,6 @@
+import { Button } from "@ui-sdk/react/button";
 import { Download } from "lucide-react";
 import { create } from "zustand";
-import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
 
 type InstallPrompt = Event & { prompt: () => Promise<void> };
 
@@ -14,24 +14,23 @@ window.addEventListener("beforeinstallprompt", (e) => {
 });
 window.addEventListener("appinstalled", () => useInstallPrompt.setState({ event: null }));
 
-/** "Install app", shown only while the browser offers to install ZNAB. */
+/** "Install app", shown only while the browser offers to install znab. */
 export function InstallAppItem() {
   const event = useInstallPrompt((s) => s.event);
   if (!event) return null;
 
   return (
-    <SidebarMenuItem>
-      <SidebarMenuButton
-        className="text-sidebar-foreground/70"
-        onClick={async () => {
-          await event.prompt();
-          // A prompt can only be used once, whatever the answer.
-          useInstallPrompt.setState({ event: null });
-        }}
-      >
-        <Download />
-        <span>Install app</span>
-      </SidebarMenuButton>
-    </SidebarMenuItem>
+    <Button
+      data-variant="ghost"
+      className="justify-start text-muted-foreground"
+      onClick={async () => {
+        await event.prompt();
+        // A prompt can only be used once, whatever the answer.
+        useInstallPrompt.setState({ event: null });
+      }}
+    >
+      <Download />
+      Install app
+    </Button>
   );
 }

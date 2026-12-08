@@ -45,7 +45,7 @@ export function SidebarAccountGroup({
             // match that counted them would never hold.
             activeOptions={{ includeSearch: false }}
           >
-            <span className="truncate">{account.name}</span>
+            <span className="min-w-0 truncate">{account.name}</span>
             <span className="ml-auto shrink-0 text-xs tabular-nums opacity-70">
               {formatCurrency(account.balance)}
             </span>

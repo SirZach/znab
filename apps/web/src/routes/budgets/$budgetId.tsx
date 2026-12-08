@@ -7,6 +7,7 @@ import { AppShell } from "@zsuite/ui/react";
 import { ChevronLeft } from "lucide-react";
 import { useBudgetLayout } from "@/hooks/useBudgetLayout";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useSidebarCollapsed } from "@/hooks/useSidebarCollapsed";
 import { requireUser } from "@/lib/require-user";
 import { BudgetNav, BudgetSidebarFooter } from "@/components/layout/budget-sidebar";
 import { AppLoader } from "@/components/layout/app-loader";
@@ -22,6 +23,8 @@ function BudgetLayout() {
     useBudgetLayout({ budgetId: Number(budgetId) });
   // A phone has room for the budget and the reports only; the rest wants a desktop.
   const isMobile = useIsMobile();
+  // The icon rail, chosen per device; a tablet starts there.
+  const { collapsed, onCollapsedChange } = useSidebarCollapsed();
 
   return (
     <>
@@ -30,6 +33,8 @@ function BudgetLayout() {
       {isLoading && <AppLoader />}
       <AppShell
         app="znab"
+        collapsed={collapsed}
+        onCollapsedChange={onCollapsedChange}
         header={
           <div className="flex items-center gap-1">
             {/* Back to the budget picker, one step short of Switch user */}

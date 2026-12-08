@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { defaultFilter } from "cmdk";
 import { Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -112,14 +111,15 @@ export function PayeePicker<P extends Payee>({
           setOpen(true);
         }}
         render={
-          <Button
+          <button
+            type="button"
             ref={triggerRef}
             tabIndex={tabIndex}
-            variant={variant}
             role="combobox"
+            aria-expanded={open}
             className={cn(
-              "w-full justify-start text-left text-sm font-normal h-auto text-foreground",
-              variant === "ghost" ? "py-0.5 px-1" : "py-1.5 px-2",
+              "inline-flex w-full items-center justify-start text-left text-sm text-foreground hover:bg-accent hover:text-accent-foreground",
+              variant === "ghost" ? "py-0.5 px-1" : "border border-input bg-background py-1.5 px-2",
               className
             )}
           />

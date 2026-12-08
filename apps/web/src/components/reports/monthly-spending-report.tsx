@@ -20,7 +20,7 @@ import {
   formatMonthTick,
   linearTrend,
 } from "@/lib/chart";
-import { Button } from "@/components/ui/button";
+import { Button } from "@ui-sdk/react/button";
 import { NOTHING_SELECTED } from "@/hooks/useReportFilters";
 import { ReportLayout } from "@/components/reports/report-layout";
 import { SummaryStat } from "@/components/reports/summary-stat";
@@ -66,7 +66,7 @@ export function MonthlySpendingReport({
     <ReportLayout
       title={
         <span className="flex items-center gap-2">
-          <Button variant="ghost" size="icon-sm" onClick={onBack} aria-label={backLabel}>
+          <Button data-variant="ghost" data-size="sm" onClick={onBack} aria-label={backLabel}>
             <ChevronLeft />
           </Button>
           {title}

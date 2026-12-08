@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Button } from "@/components/ui/button";
+import { Button } from "@ui-sdk/react/button";
 
 /**
  * One of the two +/- buttons on a Budgeted cell, and the small popup it opens.
@@ -77,9 +77,9 @@ export function AdjustButton({
           </div>
           <div className="flex justify-end gap-1">
             <Button
-              size="sm"
-              variant="ghost"
-              className="h-7 text-muted-foreground"
+              data-size="sm"
+              data-variant="ghost"
+              className="text-muted-foreground"
               onClick={() => {
                 onOpenChange(false);
                 setTyped("");
@@ -87,7 +87,7 @@ export function AdjustButton({
             >
               Cancel
             </Button>
-            <Button size="sm" className="h-7" onClick={() => onApply(typed)}>
+            <Button data-variant="solid" data-size="sm" onClick={() => onApply(typed)}>
               {op === "+" ? "Add" : "Subtract"}
             </Button>
           </div>

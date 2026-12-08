@@ -2,7 +2,7 @@ import { useState } from "react";
 import { trpc, type HouseholdSplitOutputs } from "@/trpc";
 import { validSplitSettings } from "@/lib/household-split";
 import { BudgetSelect } from "@/components/balancing/budget-select";
-import { Button } from "@/components/ui/button";
+import { Button } from "@ui-sdk/react/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -78,7 +78,8 @@ export function SplitSettings({
       <div className="flex items-center justify-end gap-3">
         {update.error && <p className="text-xs text-destructive">{update.error.message}</p>}
         <Button
-          size="sm"
+          data-variant="solid"
+          data-size="sm"
           disabled={!canSave || update.isPending}
           onClick={() =>
             update.mutate({

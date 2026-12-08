@@ -10,7 +10,7 @@ import { formatCurrency } from "@/lib/utils";
 import { CHART_COLORS } from "@/lib/chart";
 import { type CalendarDay, calendarDays, monthStarts, shadeFor } from "@/lib/spending-calendar";
 import { NOTHING_SELECTED, useReportFilters } from "@/hooks/useReportFilters";
-import { Button } from "@/components/ui/button";
+import { Button } from "@ui-sdk/react/button";
 import { ReportFilters } from "@/components/reports/report-filters";
 import { longDate, SpendingCalendarDay } from "@/components/reports/spending-calendar-day";
 import { ReportLayout } from "@/components/reports/report-layout";
@@ -149,8 +149,8 @@ export function SpendingCalendarReport({ budgetId }: { budgetId: number }) {
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center">
             <Button
-              variant="ghost"
-              size="icon-sm"
+              data-variant="ghost"
+              data-size="sm"
               aria-label="Previous year"
               disabled={year <= EARLIEST_YEAR}
               onClick={() => setYear(year - 1)}
@@ -159,8 +159,8 @@ export function SpendingCalendarReport({ budgetId }: { budgetId: number }) {
             </Button>
             <span className="min-w-12 text-center text-sm font-medium">{data?.year ?? year}</span>
             <Button
-              variant="ghost"
-              size="icon-sm"
+              data-variant="ghost"
+              data-size="sm"
               aria-label="Next year"
               disabled={year >= thisYear}
               onClick={() => setYear(year + 1)}

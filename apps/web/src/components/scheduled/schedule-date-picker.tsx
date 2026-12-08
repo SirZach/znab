@@ -1,5 +1,4 @@
 import { CalendarIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn, formatDateShort } from "@/lib/utils";
@@ -18,9 +17,9 @@ export function ScheduleDatePicker({
     <Popover>
       <PopoverTrigger
         render={
-          <Button
-            variant="outline"
-            className={cn("justify-start text-sm font-normal h-auto py-1.5 px-2", className)}
+          <button
+            type="button"
+            className={cn("inline-flex items-center border border-input bg-background hover:bg-accent hover:text-accent-foreground justify-start text-sm py-1.5 px-2", className)}
           />
         }
       >

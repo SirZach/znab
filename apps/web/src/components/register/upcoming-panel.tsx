@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowLeftRight, ChevronDown, ChevronRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@ui-sdk/react/button";
 import {
   canSkip,
   frequencyLabel,
@@ -103,8 +103,7 @@ export function UpcomingPanel({
                 {row.enterable && (
                   <>
                     <Button
-                      variant="outline"
-                      size="xs"
+                      data-size="sm"
                       disabled={isBusy}
                       onClick={() => onEnter(row.scheduledTransactionId)}
                     >
@@ -112,8 +111,8 @@ export function UpcomingPanel({
                     </Button>
                     {canSkip(row.frequency) && (
                       <Button
-                        variant="ghost"
-                        size="xs"
+                        data-variant="ghost"
+                        data-size="sm"
                         disabled={isBusy}
                         onClick={() => onSkip(row.scheduledTransactionId)}
                       >

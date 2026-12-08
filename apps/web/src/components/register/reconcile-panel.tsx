@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@ui-sdk/react/button";
 import { BalanceFigure } from "@/components/register/balance-figure";
 import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { DateEntryInput } from "@/components/common/date-entry-input";
@@ -153,11 +153,12 @@ export function ReconcilePanel({
               {blocker}
             </p>
           )}
-          <Button variant="ghost" size="sm" onClick={onCancel}>
+          <Button data-variant="ghost" data-size="sm" onClick={onCancel}>
             Cancel
           </Button>
           <Button
-            size="sm"
+            data-variant="solid"
+            data-size="sm"
             aria-describedby={blocker ? "finish-blocker" : undefined}
             disabled={difference === null || isBusy}
             onClick={() => (difference === 0 ? finish(false) : setConfirming(true))}

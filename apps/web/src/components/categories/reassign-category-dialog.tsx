@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { CategoryPicker } from "@/components/common/category-picker";
-import { Button } from "@/components/ui/button";
+import { Button } from "@ui-sdk/react/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
@@ -104,11 +104,11 @@ export function ReassignCategoryDialog({
         )}
 
         <DialogFooter>
-          <Button variant="ghost" onClick={onCancel}>
+          <Button data-variant="ghost" onClick={onCancel}>
             Cancel
           </Button>
           <Button
-            variant="destructive"
+            data-variant="destructive"
             disabled={!ready}
             onClick={() => targetId !== null && onConfirm(targetId, impact.length > 0)}
           >

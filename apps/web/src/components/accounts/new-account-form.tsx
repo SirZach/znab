@@ -5,7 +5,6 @@ import { ActionButton } from "@/components/common/action-button";
 import { FieldInput } from "@/components/common/field-input";
 import { FieldSelect } from "@/components/common/field-select";
 import { LabeledField } from "@/components/common/labeled-field";
-import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import type { NewAccount } from "@/hooks/useAccounts";
@@ -128,7 +127,7 @@ export function NewAccountForm({
           <Popover>
             <PopoverTrigger
               render={
-                <Button variant="outline" className="text-sm font-normal h-auto py-1.5 px-2" />
+                <button type="button" className="inline-flex items-center border border-input bg-background hover:bg-accent hover:text-accent-foreground text-sm py-1.5 px-2" />
               }
             >
               <CalendarIcon className="mr-2 h-3.5 w-3.5 opacity-50" />

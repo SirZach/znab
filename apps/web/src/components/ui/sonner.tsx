@@ -5,7 +5,7 @@ import { Toaster as Sonner, type ToasterProps } from "sonner";
 const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
-      theme="dark"
+      theme="system"
       className="toaster group"
       icons={{
         success: <CircleCheckIcon className="size-4" />,
@@ -16,10 +16,10 @@ const Toaster = ({ ...props }: ToasterProps) => {
       }}
       style={
         {
-          "--normal-bg": "hsl(var(--popover))",
-          "--normal-text": "hsl(var(--popover-foreground))",
-          "--normal-border": "hsl(var(--border))",
-          "--border-radius": "var(--radius)",
+          "--normal-bg": "var(--ui-background)",
+          "--normal-text": "var(--ui-foreground)",
+          "--normal-border": "var(--ui-border)",
+          "--border-radius": "0",
         } as React.CSSProperties
       }
       {...props}

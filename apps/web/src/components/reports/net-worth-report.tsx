@@ -24,7 +24,7 @@ import { ReportLayout } from "@/components/reports/report-layout";
 import { SummaryStat } from "@/components/reports/summary-stat";
 
 const ASSETS_COLOR = CHART_COLORS.blue;
-const DEBTS_COLOR = CHART_COLORS.red;
+const DEBTS_COLOR = CHART_COLORS.orange;
 
 export function NetWorthReport({ budgetId }: { budgetId: number }) {
   const filters = useReportFilters("all");

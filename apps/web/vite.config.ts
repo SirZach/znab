@@ -24,9 +24,9 @@ export default defineConfig({
         theme_color: "#020817",
         background_color: "#020817",
         icons: [
-          { src: "pwa-192x192.png", sizes: "192x192", type: "image/png" },
-          { src: "pwa-512x512.png", sizes: "512x512", type: "image/png" },
-          { src: "maskable-512x512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+          { src: "znab-192.png", sizes: "192x192", type: "image/png" },
+          { src: "znab-512.png", sizes: "512x512", type: "image/png" },
+          { src: "znab-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
       },
       workbox: {

@@ -1,32 +1,32 @@
 /**
- * What every report chart shares: the series colors (theme tokens in
- * `styles/globals.css`), the axis, grid and tooltip styling, and the tick
+ * What every report chart shares: the series colors (the @zsuite/ui chart
+ * tokens), the axis, grid and tooltip styling, and the tick
  * formatters.
  */
 
 export const CHART_COLORS = {
-  blue: "var(--chart-1)",
-  red: "var(--chart-2)",
-  green: "var(--chart-3)",
-  purple: "var(--chart-4)",
+  orange: "var(--zs-chart-1)",
+  blue: "var(--zs-chart-2)",
+  green: "var(--zs-chart-3)",
+  purple: "var(--zs-chart-4)",
   /** The net line drawn over the bars or areas. */
-  line: "hsl(var(--foreground))",
+  line: "var(--ui-foreground)",
 } as const;
 
 /** Spread onto `CartesianGrid`, with `vertical` or `horizontal` turned off. */
-export const chartGridProps = { strokeDasharray: "3 3", stroke: "hsl(var(--border))" } as const;
+export const chartGridProps = { strokeDasharray: "3 3", stroke: "var(--ui-border)" } as const;
 
 /** Spread onto `XAxis` and `YAxis`. */
 export const chartAxisProps = {
-  tick: { fontSize: 12, fill: "hsl(var(--muted-foreground))" },
-  stroke: "hsl(var(--border))",
+  tick: { fontSize: 12, fill: "var(--ui-muted-foreground)" },
+  stroke: "var(--ui-border)",
 } as const;
 
 /** The `contentStyle` of a `Tooltip`. */
 export const chartTooltipStyle = {
-  background: "hsl(var(--card))",
-  border: "1px solid hsl(var(--border))",
-  borderRadius: 8,
+  background: "var(--zs-surface-raised)",
+  border: "1px solid var(--ui-border)",
+  borderRadius: 0,
   fontSize: 12,
 } as const;
 

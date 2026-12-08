@@ -24,7 +24,7 @@ import { ReportLayout } from "@/components/reports/report-layout";
 import { SummaryStat } from "@/components/reports/summary-stat";
 
 const INCOME_COLOR = CHART_COLORS.green;
-const EXPENSE_COLOR = CHART_COLORS.red;
+const EXPENSE_COLOR = CHART_COLORS.orange;
 
 export function IncomeVsExpenseReport({ budgetId }: { budgetId: number }) {
   const filters = useReportFilters("last12");

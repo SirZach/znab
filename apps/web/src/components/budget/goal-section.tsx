@@ -114,7 +114,7 @@ export function GoalSection({
             <span
               className={cn(
                 "tabular-nums",
-                goal.underFunded > 0 ? "text-warning" : "text-muted-foreground"
+                goal.underFunded > 0 ? "text-warning-text" : "text-muted-foreground"
               )}
             >
               {goal.underFunded > 0

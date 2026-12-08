@@ -1,17 +1,19 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" data-density="compact" data-color-scheme="system">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#020817" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#020817" media="(prefers-color-scheme: dark)" />
     <title>ZNAB</title>
     <style>
       html {
-        color-scheme: dark;
-        background-color: hsl(222.2 84% 4.9%);
+        color-scheme: light dark;
+        background-color: light-dark(#eef1f5, #020817);
       }
       /* App loader: painted from this file before the bundle runs, and reused
          by the AppLoader component while the first data loads. */
@@ -22,7 +24,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background-color: hsl(222.2 84% 4.9%);
+        background-color: light-dark(#eef1f5, #020817);
       }
       .app-loader img {
         width: 64px;

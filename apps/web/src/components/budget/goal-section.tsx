@@ -102,7 +102,7 @@ export function GoalSection({
             aria-label={`${Math.round(goal.percent * 100)} percent of goal`}
           >
             <div
-              className={cn("h-full", goal.underFunded > 0 ? "bg-amber-500" : "bg-green-600")}
+              className={cn("h-full", goal.underFunded > 0 ? "bg-warning" : "bg-success")}
               style={{ width: `${Math.round(goal.percent * 100)}%` }}
             />
           </div>

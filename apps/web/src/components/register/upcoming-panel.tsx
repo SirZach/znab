@@ -71,7 +71,7 @@ export function UpcomingPanel({
             >
               <span className="w-9 shrink-0">
                 {row.due && (
-                  <span className="rounded bg-amber-500/15 px-1 py-0.5 text-[10px] font-medium text-warning-text">
+                  <span className="rounded bg-warning-soft px-1 py-0.5 text-[10px] font-medium text-warning-soft-foreground">
                     Due
                   </span>
                 )}

@@ -44,7 +44,7 @@ export function TransactionCells({
       <td className="px-4 py-2 text-right tabular-nums">
         {!isInflow ? formatCurrency(Math.abs(amount)) : ""}
       </td>
-      <td className="px-4 py-2 text-right tabular-nums text-green-500">
+      <td className="px-4 py-2 text-right tabular-nums text-success">
         {isInflow ? formatCurrency(amount) : ""}
       </td>
       <ClearedCell cleared={txn.cleared} onCycle={onCycleCleared} />

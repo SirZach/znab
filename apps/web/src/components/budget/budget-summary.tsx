@@ -25,7 +25,7 @@ export function BudgetSummary({
     availableToBudget: avail,
   } = summary;
   const availColor =
-    avail > 0 ? "text-green-500" : avail < 0 ? "text-destructive" : "text-muted-foreground";
+    avail > 0 ? "text-success" : avail < 0 ? "text-destructive" : "text-muted-foreground";
 
   return (
     <div className="flex flex-wrap items-stretch gap-x-4 md:gap-x-6 gap-y-3 rounded-lg border border-border bg-card px-3 md:px-4 py-3">

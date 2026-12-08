@@ -23,7 +23,7 @@ export function GoalDot({
       aria-label={`Goal ${pct} percent funded`}
       className={cn(
         "inline-block size-2 rounded-full shrink-0",
-        behind ? "bg-amber-500" : "bg-green-600 dark:bg-green-500"
+        behind ? "bg-warning" : "bg-success"
       )}
     />
   );

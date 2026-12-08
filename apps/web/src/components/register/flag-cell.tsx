@@ -10,12 +10,12 @@ import { cn } from "@/lib/utils";
  * here rather than built up, because Tailwind only ships the classes it can read.
  */
 const FLAG_CLASS: Record<FlagColor, string> = {
-  Red: "bg-red-500",
-  Orange: "bg-orange-500",
-  Yellow: "bg-yellow-400",
-  Green: "bg-green-500",
-  Blue: "bg-blue-500",
-  Purple: "bg-purple-500",
+  Red: "bg-danger",
+  Orange: "bg-chart-1",
+  Yellow: "bg-warning",
+  Green: "bg-chart-3",
+  Blue: "bg-chart-2",
+  Purple: "bg-chart-4",
 };
 
 /**

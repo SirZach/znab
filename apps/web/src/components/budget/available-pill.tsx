@@ -3,9 +3,9 @@ import { availableStatus, type AvailableStatus } from "@/lib/budget-grid";
 import { cn, formatCurrency } from "@/lib/utils";
 
 const TONE: Record<AvailableStatus, string> = {
-  confined: "bg-amber-500/15 text-amber-600 dark:text-amber-400",
+  confined: "bg-warning-soft text-warning-soft-foreground",
   overspent: "bg-destructive/15 text-destructive",
-  funded: "text-green-600 dark:text-green-500",
+  funded: "text-success",
   empty: "text-muted-foreground",
 };
 

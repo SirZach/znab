@@ -8,7 +8,7 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
 import { MoneyInput } from "@/components/common/money-input";
 import { UnderlineInput } from "@/components/common/underline-input";
 import { FlagCell } from "@/components/register/flag-cell";
@@ -229,6 +229,8 @@ export function RegisterRowFields({
                   tabIndex={tab(3)}
                   role="combobox"
                   aria-expanded={categoryOpen}
+                  // A value shown as a field, not the theme's popover-trigger button.
+                  data-slot="field-trigger"
                   className="inline-flex items-center hover:bg-accent hover:text-accent-foreground w-full justify-start text-left text-sm py-0.5 px-1 text-foreground"
                 />
               }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
 import { Button } from "@ui-sdk/react/button";
 
 /**
@@ -32,13 +32,15 @@ export function AdjustButton({
     >
       <PopoverTrigger
         tabIndex={-1}
+        // A small glyph in the cell, not the theme's popover-trigger button. The
+        // slot only replaces the part's own when it is set on the render element.
+        render={<button type="button" data-slot="field-trigger" />}
         aria-label={op === "+" ? "Add to budgeted amount" : "Subtract from budgeted amount"}
         className="p-0.5 text-muted-foreground hover:text-foreground hover:bg-accent"
       >
         {op === "+" ? <Plus size={12} /> : <Minus size={12} />}
       </PopoverTrigger>
       <PopoverContent
-        className="w-auto p-2"
         align="center"
         // Portalled out of the row in the DOM, but a React event still travels
         // the tree it was rendered in, so without this a click in here would

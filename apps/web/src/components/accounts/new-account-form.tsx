@@ -6,7 +6,7 @@ import { FieldInput } from "@/components/common/field-input";
 import { FieldSelect } from "@/components/common/field-select";
 import { LabeledField } from "@/components/common/labeled-field";
 import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
 import type { NewAccount } from "@/hooks/useAccounts";
 import { accountTypeLabel, TRACKING_NOTE } from "@/lib/accounts";
 import { formatDateISO, formatDateShort, parseAmountExpression } from "@/lib/utils";
@@ -127,13 +127,14 @@ export function NewAccountForm({
           <Popover>
             <PopoverTrigger
               render={
-                <button type="button" className="inline-flex items-center border border-input bg-background hover:bg-accent hover:text-accent-foreground text-sm py-1.5 px-2" />
+                // A value shown as a field, not the theme's popover-trigger button.
+                <button type="button" data-slot="field-trigger" className="inline-flex items-center border border-input bg-background hover:bg-accent hover:text-accent-foreground text-sm py-1.5 px-2" />
               }
             >
               <CalendarIcon className="mr-2 h-3.5 w-3.5 opacity-50" />
               {formatDateShort(date)}
             </PopoverTrigger>
-            <PopoverContent className="w-auto p-0" align="start">
+            <PopoverContent className="p-0" align="start">
               <Calendar
                 mode="single"
                 selected={date}

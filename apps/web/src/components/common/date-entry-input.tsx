@@ -1,8 +1,7 @@
 import { type ComponentProps, useState } from "react";
 import { CalendarIcon } from "lucide-react";
-import { Button } from "@ui-sdk/react/button";
 import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
 import { UnderlineInput } from "@/components/common/underline-input";
 import { offsetDays, parseDateEntry } from "@/lib/date-entry";
 import { cn, formatDateShort } from "@/lib/utils";
@@ -60,19 +59,15 @@ export function DateEntryInput({
       />
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
-          render={
-            <Button
-              tabIndex={-1}
-              data-variant="ghost"
-              data-size="sm"
-              aria-label="Pick a date from a calendar"
-              className="shrink-0"
-            />
-          }
+          tabIndex={-1}
+          data-variant="ghost"
+          data-size="sm"
+          aria-label="Pick a date from a calendar"
+          className="shrink-0"
         >
           <CalendarIcon className="h-3.5 w-3.5 opacity-50" />
         </PopoverTrigger>
-        <PopoverContent className="w-auto p-0" align="start">
+        <PopoverContent className="p-0" align="start">
           <Calendar
             mode="single"
             selected={value}

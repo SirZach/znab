@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 import { FLAG_COLORS, type FlagColor } from "@znab/shared";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
 import { cn } from "@/lib/utils";
 
 /**
@@ -46,6 +46,9 @@ export function FlagCell({
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
           tabIndex={tabIndex}
+          // A colour swatch, not the theme's popover-trigger button. The slot
+          // only replaces the part's own when it is set on the render element.
+          render={<button type="button" data-slot="field-trigger" />}
           aria-label={value ? `Flagged ${value}` : "Not flagged"}
           title={value ?? "No flag"}
           className={cn(
@@ -53,7 +56,7 @@ export function FlagCell({
             value ? FLAG_CLASS[value] : "border border-border hover:bg-accent"
           )}
         />
-        <PopoverContent className="w-auto p-1.5" align="start">
+        <PopoverContent align="start">
           <div className="flex items-center gap-1.5">
             {FLAG_COLORS.map((color) => (
               <button

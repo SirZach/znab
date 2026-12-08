@@ -9,7 +9,7 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
 import { cn } from "@/lib/utils";
 
 type Payee = { id: number; name: string };
@@ -117,6 +117,8 @@ export function PayeePicker<P extends Payee>({
             tabIndex={tabIndex}
             role="combobox"
             aria-expanded={open}
+            // A value shown as a field, not the theme's popover-trigger button.
+            data-slot="field-trigger"
             className={cn(
               "inline-flex w-full items-center justify-start text-left text-sm text-foreground hover:bg-accent hover:text-accent-foreground",
               variant === "ghost" ? "py-0.5 px-1" : "border border-input bg-background py-1.5 px-2",

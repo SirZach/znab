@@ -72,7 +72,7 @@ export function AdjustButton({
               autoFocus
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
-              className="w-20 text-right bg-transparent focus:outline-none focus:ring-1 focus:ring-ring rounded px-1 py-0.5 tabular-nums"
+              className="w-20 text-right bg-transparent rounded px-1 py-0.5 tabular-nums"
             />
           </div>
           <div className="flex justify-end gap-1">

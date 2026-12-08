@@ -112,7 +112,7 @@ describe("scheduled page", () => {
     expect(await screen.findByText("Delete this scheduled transaction?")).toBeTruthy();
     expect(inputsTo("scheduledTransaction.remove")).toHaveLength(0);
 
-    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Delete" }));
+    await user.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "Delete" }));
     await waitFor(() => expect(inputsTo("scheduledTransaction.remove")).toHaveLength(1));
     expect(inputsTo("scheduledTransaction.remove")[0]).toEqual({ id: 2 });
   });

@@ -3,9 +3,10 @@ import { trpc, type HouseholdSplitOutputs } from "@/trpc";
 import { validSplitSettings } from "@/lib/household-split";
 import { BudgetSelect } from "@/components/balancing/budget-select";
 import { Button } from "@ui-sdk/react/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Checkbox, CheckboxIndicator } from "@ui-sdk/react/checkbox";
+import { Field, FieldLabel } from "@ui-sdk/react/field";
+import { Input } from "@ui-sdk/react/input";
+import { Label } from "@ui-sdk/react/label";
 
 /**
  * Which two budgets are split, the savings percent, and which of each budget's
@@ -45,34 +46,29 @@ export function SplitSettings({
 
       <div className="grid gap-3 sm:grid-cols-3">
         <BudgetSelect
-          id="primary-budget"
           label="Primary budget"
           items={budgetItems}
           value={primaryId}
           onChange={setPrimaryId}
         />
         <BudgetSelect
-          id="partner-budget"
           label="Partner budget"
           items={budgetItems}
           value={partnerId}
           onChange={setPartnerId}
         />
-        <div className="space-y-1.5">
-          <Label htmlFor="savings-percent" className="text-muted-foreground">
-            Savings percent
-          </Label>
+        <Field>
+          <FieldLabel>Savings percent</FieldLabel>
           <Input
-            id="savings-percent"
             type="number"
             min={0}
             max={100}
             step="any"
             value={percent}
-            onChange={(e) => setPercent(e.target.value)}
+            onValueChange={setPercent}
             className="text-right tabular-nums"
           />
-        </div>
+        </Field>
       </div>
 
       <div className="flex items-center justify-end gap-3">
@@ -99,14 +95,20 @@ export function SplitSettings({
             <fieldset key={b.id} className="space-y-2">
               <legend className="mb-1 text-sm font-medium">{b.name} master budgets</legend>
               {b.groups.map((g) => (
-                <Label key={g.id} className="font-normal cursor-pointer">
+                <Label key={g.id} className="flex cursor-pointer">
                   <Checkbox
                     checked={g.inMasterBudgets}
                     disabled={setFlag.isPending}
                     onCheckedChange={(checked) =>
-                      setFlag.mutate({ budgetId: b.id, groupId: g.id, inMasterBudgets: checked })
+                      setFlag.mutate({
+                        budgetId: b.id,
+                        groupId: g.id,
+                        inMasterBudgets: checked === true,
+                      })
                     }
-                  />
+                  >
+                    <CheckboxIndicator />
+                  </Checkbox>
                   {g.name}
                 </Label>
               ))}

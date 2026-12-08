@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Button } from "@ui-sdk/react/button";
 import {
   Command,
   CommandEmpty,
@@ -8,7 +7,7 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
 import { fromCents, type TransactionCategoryId, toCents } from "@znab/shared";
 import type { RegisterCategoryOption } from "@/lib/category-options";
 import { formatCurrency, formatDateShort } from "@/lib/utils";
@@ -93,13 +92,9 @@ export function RegisterBulkPanel({
       <SidePanelSection title="Categorise them">
         <Popover open={categoryOpen} onOpenChange={setCategoryOpen}>
           <PopoverTrigger
-            render={
-              <Button
-                role="combobox"
-                disabled={isBusy || categorisable === 0}
-                className="w-full justify-start text-left text-sm font-normal text-muted-foreground"
-              />
-            }
+            role="combobox"
+            disabled={isBusy || categorisable === 0}
+            className="w-full justify-start text-left text-sm font-normal text-muted-foreground"
           >
             Choose a category
           </PopoverTrigger>

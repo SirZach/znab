@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { PayeePicker } from "./payee-picker";
 
@@ -8,7 +8,7 @@ const payees = [
   { id: 2, name: "Warehouse Club" },
   { id: 3, name: "A Savvy Choice" },
   { id: 4, name: "Transfer : Savings" },
-  // Imported names can carry stray spaces, which cmdk trims from its values.
+  // Imported names can carry stray spaces.
   { id: 5, name: " Maple Lane Fuel" },
 ];
 
@@ -73,5 +73,7 @@ describe("PayeePicker", () => {
     const { onPick, onCreate } = await typeInPicker("ambe{Escape}");
     expect(onPick).not.toHaveBeenCalled();
     expect(onCreate).not.toHaveBeenCalled();
+    await waitFor(() => expect(screen.queryByPlaceholderText("Search payees...")).toBeNull());
+    expect(document.activeElement).toBe(screen.getByRole("combobox"));
   });
 });

@@ -45,6 +45,16 @@ describe("ReportFilters", () => {
     );
   });
 
+  test("Enter toggles the searched account and the picker stays open", async () => {
+    const { router } = await renderRoute("/budgets/1/reports/spending", { fixtures });
+
+    await userEvent.click(await screen.findByText("All accounts"));
+    await userEvent.type(await screen.findByPlaceholderText("Search accounts..."), "visa{Enter}");
+
+    await waitFor(() => expect(router.state.location.search).toEqual({ accounts: [1, 4] }));
+    expect(screen.getByPlaceholderText("Search accounts...")).toBeTruthy();
+  });
+
   test("All turns every account off, asking for nothing, so one can be picked alone", async () => {
     const { inputsTo, router } = await renderRoute("/budgets/1/reports/spending", { fixtures });
 

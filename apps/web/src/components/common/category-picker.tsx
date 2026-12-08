@@ -1,15 +1,10 @@
 import { useState } from "react";
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command";
+import { Command, CommandEmpty, CommandInput, CommandList } from "@ui-sdk/react/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
 import type { CategoryOption } from "@/lib/category-options";
 import { cn } from "@/lib/utils";
+import { useSearchPicker } from "@/hooks/useSearchPicker";
+import { searchFilter } from "@/lib/search-filter";
 
 /** Picks a category from a searchable list: where a schedule files its money, or where a deleted category's history goes. */
 export function CategoryPicker({
@@ -24,9 +19,10 @@ export function CategoryPicker({
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const picker = useSearchPicker();
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover controller={picker.popover} open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         render={
           <button
@@ -49,25 +45,23 @@ export function CategoryPicker({
         )}
       </PopoverTrigger>
       <PopoverContent className="w-72 p-0" align="start">
-        <Command>
-          <CommandInput placeholder="Search categories..." />
-          <CommandList>
-            <CommandEmpty>No categories found.</CommandEmpty>
-            <CommandGroup>
-              {options.map((c) => (
-                <CommandItem
-                  key={c.id}
-                  value={c.label}
-                  onSelect={() => {
-                    onChange(c.id);
-                    setOpen(false);
-                  }}
-                >
-                  {c.label}
-                </CommandItem>
-              ))}
-            </CommandGroup>
-          </CommandList>
+        <Command
+          controller={picker.command}
+          filter={searchFilter}
+          items={options.map((c) => ({ value: String(c.id), label: c.label }))}
+          onAction={(value) => {
+            onChange(Number(value));
+            setOpen(false);
+          }}
+          className="w-full border-0"
+        >
+          <CommandInput
+            aria-label="Search categories"
+            placeholder="Search categories..."
+            onKeyDown={picker.onSearchKeyDown}
+          />
+          <CommandEmpty>No categories found.</CommandEmpty>
+          <CommandList />
         </Command>
       </PopoverContent>
     </Popover>

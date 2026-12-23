@@ -164,7 +164,10 @@ export function computeBudgetMonth(args: {
   const endIdx = Math.max(targetIdx, ...allMonths.map(monthIndex));
   let result: { summary: Omit<MonthSummary, "budgetedFuture" | "availableToBudget">; categories: Map<number, CategoryMonth> } | undefined;
   let targetAvailable = 0;
-  let minLater = Infinity; // lowest raw Available(k) over months after the target
+  // Available carried past the target month by later income and budgeting alone.
+  // Overspending is left out: it is not money budgeted in a later month.
+  let later = 0;
+  let minLater = Infinity; // lowest `later` over months after the target
 
   for (let idx = startIdx; idx <= endIdx; idx++) {
     const m = monthFromIndex(idx);
@@ -209,6 +212,7 @@ export function computeBudgetMonth(args: {
         });
       }
       targetAvailable = available;
+      later = available;
       result = {
         summary: {
           month: targetMonth,
@@ -220,7 +224,8 @@ export function computeBudgetMonth(args: {
         categories,
       };
     } else if (idx > targetIdx) {
-      minLater = Math.min(minLater, available);
+      later += inc - bud;
+      minLater = Math.min(minLater, later);
     }
 
     // Roll category balances forward and tally overspending, which is deducted

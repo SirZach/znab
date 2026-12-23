@@ -240,6 +240,36 @@ describe("computeBudgetMonth: later months that cover themselves", () => {
     expect(nov.notBudgeted).toBe(5287.61);
     expect(nov.availableToBudget).toBe(13311.26);
   });
+
+  test("overspending is not counted as budgeted in a later month", () => {
+    const args = {
+      income: [income("2026-01", 1000)],
+      budgeted: [budgeted("2026-01", 1, 100), budgeted("2026-02", 1, 200)],
+      activity: [activity("2026-01", 1, { cash: -150 }), activity("2026-02", 1, { cash: -230 })],
+    };
+
+    // January's 50 and February's 30 overspent each come out of the month after.
+    const jan = computeBudgetMonth({ ...args, targetMonth: "2026-01" }).summary;
+    expect(jan.budgetedFuture).toBe(200);
+    expect(jan.availableToBudget).toBe(700);
+
+    const feb = computeBudgetMonth({ ...args, targetMonth: "2026-02" }).summary;
+    expect(feb.overspentPrev).toBe(50);
+    expect(feb.budgetedFuture).toBe(0);
+    expect(feb.availableToBudget).toBe(650);
+  });
+
+  test("moving money between categories never changes the month's total", () => {
+    const month = (from: number, to: number) =>
+      computeBudgetMonth({
+        income: [income("2026-01", 1000)],
+        budgeted: [budgeted("2026-01", 1, from), budgeted("2026-01", 2, to), budgeted("2026-02", 1, 200)],
+        activity: [activity("2026-01", 1, { cash: -100 })],
+        targetMonth: "2026-01",
+      }).summary;
+
+    expect(month(70, 30)).toEqual(month(100, 0));
+  });
 });
 
 describe("computeQuickBudget", () => {

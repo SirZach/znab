@@ -74,12 +74,6 @@ export function CategoryInspector({
     // Only feeds the Quick Budget buttons, which a read-only panel leaves out
     { enabled: !readOnly }
   );
-  const { data: history } = trpc.budget.categoryHistory.useQuery({
-    budgetId,
-    categoryId: category.id,
-    month,
-    months: 12,
-  });
 
   const shortfall = category.available < 0 ? -category.available : 0;
   const surplus = category.available > 0 ? category.available : 0;
@@ -175,14 +169,14 @@ export function CategoryInspector({
         <>
           {/* Quick Budget */}
           <SidePanelSection title="Quick Budget">
-            <div className="space-y-1">
+            <div className="border border-border divide-y divide-border">
               {quickActions.map((action) => (
                 <button
                   key={action.label}
                   type="button"
                   disabled={action.amount === undefined}
                   onClick={() => action.amount !== undefined && onSetBudgeted(action.amount)}
-                  className="flex w-full items-center justify-between gap-2 border border-border px-2.5 py-1.5 text-sm hover:border-primary hover:bg-accent disabled:opacity-50 transition-colors"
+                  className="flex w-full items-center justify-between gap-2 px-2.5 py-1 text-sm hover:bg-accent disabled:opacity-50 transition-colors"
                 >
                   <span>{action.label}</span>
                   <span className="tabular-nums text-muted-foreground">
@@ -251,41 +245,40 @@ export function CategoryInspector({
         </>
       )}
 
-      <HistorySection history={history} />
-
       {!readOnly && (
-        <>
-          {/* Overspending handling */}
-          <SidePanelSection>
-            <label className="flex items-start gap-2 text-sm cursor-pointer">
-              <input
-                id={`confine-${category.id}`}
-                type="checkbox"
-                checked={category.confined}
-                onChange={(e) => onSetConfined(e.target.checked)}
-                className="mt-0.5"
-              />
-              <span>
-                Confine overspending to this category
-                <span className="block text-xs text-muted-foreground mt-0.5">
-                  Keeps a shortfall here instead of taking it out of next month's
-                  To be Budgeted.
-                </span>
-              </span>
-            </label>
-          </SidePanelSection>
-
-          <SidePanelSection bordered={false}>
-            <ActionButton variant="outline" onClick={onHide} className="w-full">
-              Hide this category
-            </ActionButton>
-            <p className="text-xs text-muted-foreground mt-2">
-              It moves to Hidden Categories at the foot of the grid. Past months keep
-              whatever was budgeted and spent here.
-            </p>
-          </SidePanelSection>
-        </>
+        <SidePanelSection className="flex items-center justify-between gap-2">
+          <label
+            title="Keeps a shortfall in this category instead of taking it out of next month's To be Budgeted."
+            className="flex items-center gap-2 text-sm cursor-pointer"
+          >
+            <input
+              id={`confine-${category.id}`}
+              type="checkbox"
+              checked={category.confined}
+              onChange={(e) => onSetConfined(e.target.checked)}
+            />
+            Confine overspending
+          </label>
+          <ActionButton
+            variant="outline"
+            onClick={onHide}
+            aria-label="Hide this category"
+            title="Hide this category. It moves to Hidden Categories at the foot of the grid, and past months keep whatever was budgeted and spent here."
+            className="shrink-0 py-1"
+          >
+            Hide
+          </ActionButton>
+        </SidePanelSection>
       )}
+
+      {/* Last, so opening it pushes nothing down. A phone's panel has little
+          else in it, so there it starts open. */}
+      <HistorySection
+        budgetId={budgetId}
+        categoryId={category.id}
+        month={month}
+        defaultOpen={readOnly}
+      />
     </aside>
   );
 }

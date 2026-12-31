@@ -129,6 +129,12 @@ export const budgetSearchSchema = z.object({
   month: z.string().regex(/^\d{2}\/\d{4}$/).optional(),
 });
 
+// The manage accounts screen. `add` opens the new account form, so the
+// sidebar's Add account link can land on it.
+export const accountsSearchSchema = z.object({
+  add: z.boolean().optional().catch(undefined),
+});
+
 export const accountRegisterSearchSchema = z.object({
   // A register opens on what is still to be reconciled, since that is the
   // part anybody works on; All is one click away and stays in the URL once

@@ -1,8 +1,8 @@
 import {
-  pgTable, serial, text, timestamp, integer, boolean, numeric, date, unique, check,
+  pgTable, serial, text, timestamp, integer, boolean, unique, check,
 } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
-import { CATEGORY_TYPES, GOAL_TYPES, oneOf } from "./checks";
+import { CATEGORY_TYPES, oneOf } from "./checks";
 import { budgets } from "./budgets";
 import { monthlyBudgets } from "./monthly-budgets";
 import { transactions } from "./transactions";
@@ -42,17 +42,12 @@ export const categories = pgTable("categories", {
   name: text("name").notNull(),
   type: text("type").notNull().default("OUTFLOW"),
   sortOrder: integer("sort_order").notNull().default(0),
-  // No longer read or written: znab dropped category goals
-  goalType: text("goal_type"),
-  goalTarget: numeric("goal_target", { precision: 12, scale: 2 }),
-  goalTargetMonth: date("goal_target_month"),
   deletedAt: timestamp("deleted_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow(),
 }, (t) => [
   unique().on(t.budgetId, t.ynabId),
   check("categories_type_check", oneOf(t.type, CATEGORY_TYPES)),
-  check("categories_goal_type_check", oneOf(t.goalType, GOAL_TYPES)),
 ]);
 
 export const categoryGroupsRelations = relations(categoryGroups, ({ one, many }) => ({

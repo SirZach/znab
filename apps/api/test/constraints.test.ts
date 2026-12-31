@@ -17,8 +17,8 @@ test("vocabulary columns reject values outside their vocabulary", async () => {
     };
 
     await rejects(
-      (t) => t.update(categories).set({ goalType: "XX" }).where(eq(categories.id, seed.categories.rent.id)),
-      "categories_goal_type_check"
+      (t) => t.update(categories).set({ type: "XX" }).where(eq(categories.id, seed.categories.rent.id)),
+      "categories_type_check"
     );
     const txn = { ynabId: crypto.randomUUID(), budgetId: seed.budgetId, accountId: checking, amount: "1.00", date: "2025-01-01" };
     await rejects((t) => t.insert(transactions).values({ ...txn, cleared: "Pending" }), "transactions_cleared_check");
@@ -38,7 +38,12 @@ test("vocabulary columns reject values outside their vocabulary", async () => {
     );
 
     // Nullable columns still take null
-    await tx.update(categories).set({ goalType: null }).where(eq(categories.id, seed.categories.rent.id));
+    await tx.insert(monthlyBudgets).values({
+      ynabId: crypto.randomUUID(),
+      budgetId: seed.budgetId,
+      month: "2025-01-01",
+      overspendingHandling: null,
+    });
 
     // Copied straight from YNAB 4 by the sync, which knows values znab does
     // not, so these stay unconstrained

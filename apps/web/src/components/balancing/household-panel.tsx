@@ -17,8 +17,8 @@ import { Money } from "@zsuite/ui/react";
 
 /**
  * The household split for the month being budgeted. Beside the grid on a wide
- * screen, always open. Narrower, it is one line over the grid with this
- * budget's amount left over, and `open` shows the rest.
+ * screen, always open. Narrower, it is one line over the grid with what
+ * this budget has to save, and `open` shows the rest.
  */
 export function HouseholdPanel({
   budgetId,
@@ -58,9 +58,10 @@ export function HouseholdPanel({
         <h3 className="flex-1 font-semibold">Household Balancing</h3>
         {split && (
           <span className="text-sm font-semibold lg:hidden">
+            Save{" "}
             <Money
               value={
-                split.primary.budgetId === budgetId ? split.primaryLeftOver : split.partnerLeftOver
+                split.primary.budgetId === budgetId ? split.primarySaving : split.partnerSaving
               }
               currency="USD"
               locale="en-US"

@@ -24,8 +24,10 @@ const split = {
   masterTotal: 4500,
   leftOver: 2500,
   saving: 1000,
-  primaryLeftOver: 1000.5,
-  partnerLeftOver: 499.5,
+  primarySaving: 900.5,
+  partnerSaving: 99.5,
+  primaryLeftOver: 750,
+  partnerLeftOver: 750,
 };
 
 const rent = {
@@ -85,13 +87,22 @@ describe("household split beside the budget", () => {
   });
 
   test.each([
-    [1, "$1,000.50"],
-    [2, "$499.50"],
-  ])("budget %i leads with its own amount left over", async (budgetId, amount) => {
+    [1, "$900.50"],
+    [2, "$99.50"],
+  ])("budget %i leads with what it has to save", async (budgetId, amount) => {
     await openBudget(budgetId);
     const panel = await findPanel();
     // Once in the narrow screen's line, once in the breakdown.
     await waitFor(() => expect(panel.getAllByText(amount)).toHaveLength(2));
+  });
+
+  test("shows what each budget has after saving", async () => {
+    await openBudget(1);
+    const panel = await findPanel();
+    for (const label of ["Alex After Saving", "Sam After Saving"]) {
+      const line = (await panel.findByText(label)).parentElement!;
+      expect(within(line).getByText("$750.00")).toBeTruthy();
+    }
   });
 
   test("stays up while a category is selected", async () => {

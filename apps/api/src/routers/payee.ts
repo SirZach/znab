@@ -4,7 +4,6 @@ import { TRPCError } from "@trpc/server";
 import { router, budgetProcedure } from "../trpc";
 import {
   payees,
-  payeeRenameRules,
   transactions,
   subTransactions,
   scheduledTransactions,
@@ -13,8 +12,6 @@ import {
 import {
   INCOME_CATEGORY_IDS,
   isIncomeCategoryId,
-  PAYEE_RENAME_OPERATORS,
-  type PayeeRenameOperator,
   type TransactionCategoryId,
 } from "@znab/shared";
 import { ownedBudgetIds, type AuthedContext } from "../lib/authz";
@@ -108,9 +105,8 @@ export const payeeRouter = router({
     }),
 
   // Everything the Manage Payees screen shows, for around a thousand payees a
-  // budget. Usage totals come back from one grouped join and the rename rules
-  // from one more query, stitched together here: a per-payee count query would
-  // be a thousand round trips for a screen that opens once.
+  // budget. Usage totals come back from one grouped join: a per-payee count
+  // query would be a thousand round trips for a screen that opens once.
   listForManage: budgetProcedure
     .input(
       z.object({
@@ -148,39 +144,10 @@ export const payeeRouter = router({
         .groupBy(payees.id)
         .orderBy(asc(payees.name));
 
-      const ruleRows = await ctx.db
-        .select({
-          id: payeeRenameRules.id,
-          payeeId: payeeRenameRules.payeeId,
-          operator: payeeRenameRules.operator,
-          operand: payeeRenameRules.operand,
-        })
-        .from(payeeRenameRules)
-        .where(
-          and(
-            eq(payeeRenameRules.budgetId, input.budgetId),
-            isNull(payeeRenameRules.deletedAt)
-          )
-        )
-        .orderBy(asc(payeeRenameRules.id));
-
-      type ManageRule = { id: number; operator: PayeeRenameOperator; operand: string };
-      const rulesByPayee = new Map<number, ManageRule[]>();
-      for (const rule of ruleRows) {
-        const forPayee = rulesByPayee.get(rule.payeeId) ?? [];
-        forPayee.push({
-          id: rule.id,
-          operator: rule.operator as PayeeRenameOperator,
-          operand: rule.operand,
-        });
-        rulesByPayee.set(rule.payeeId, forPayee);
-      }
-
       // Postgres counts are bigints, which the driver hands over as strings.
       return rows.map((row) => ({
         ...withAutofillCategory(row),
         transactionCount: Number(row.transactionCount),
-        renameRules: rulesByPayee.get(row.id) ?? [],
       }));
     }),
 
@@ -313,17 +280,6 @@ export const payeeRouter = router({
             )
           );
 
-        const movedRenameRules = await tx
-          .update(payeeRenameRules)
-          .set({ payeeId: input.targetId, updatedAt: new Date() })
-          .where(
-            and(
-              eq(payeeRenameRules.budgetId, input.budgetId),
-              inArray(payeeRenameRules.payeeId, sourceIds)
-            )
-          )
-          .returning({ id: payeeRenameRules.id, deletedAt: payeeRenameRules.deletedAt });
-
         await tx
           .update(payees)
           .set({ deletedAt: new Date(), updatedAt: new Date() })
@@ -336,7 +292,6 @@ export const payeeRouter = router({
         // asked of it.
         return {
           movedTransactions: movedTransactions.filter((t) => t.deletedAt === null).length,
-          movedRenameRules: movedRenameRules.filter((r) => r.deletedAt === null).length,
         };
       });
     }),
@@ -388,23 +343,6 @@ export const payeeRouter = router({
             message: `"${payee.name}" is still used by ${countOf(references, "transaction")}. Merge it into another payee instead.`,
           });
         }
-
-        // The rename rules go with the payee and are deliberately not part of
-        // the reference count above: a rule is the payee's own configuration
-        // rather than history the way a transaction is. Left behind it would
-        // be invisible, since the manage screen only hangs rules off live
-        // payees, while still holding its operand against every other payee
-        // through the clash check in `addRenameRule`.
-        await tx
-          .update(payeeRenameRules)
-          .set({ deletedAt: new Date(), updatedAt: new Date() })
-          .where(
-            and(
-              eq(payeeRenameRules.payeeId, payee.id),
-              eq(payeeRenameRules.budgetId, input.budgetId),
-              isNull(payeeRenameRules.deletedAt)
-            )
-          );
 
         const [deleted] = await tx
           .update(payees)
@@ -471,103 +409,5 @@ export const payeeRouter = router({
 
         return withAutofillCategory(updated!);
       });
-    }),
-
-  // A rename rule teaches the importer that one bank string means one payee.
-  // Two rules over the same text would make which payee wins depend on row
-  // order, so the second one is refused.
-  addRenameRule: budgetProcedure
-    .input(
-      z.object({
-        payeeId: z.number().int().positive(),
-        operator: z.enum(PAYEE_RENAME_OPERATORS),
-        operand: z.string().max(500),
-      })
-    )
-    .mutation(async ({ ctx, input }) => {
-      const operand = input.operand.trim();
-      if (!operand) {
-        throw new TRPCError({ code: "BAD_REQUEST", message: "Rule text cannot be empty" });
-      }
-
-      return ctx.db.transaction(async (tx) => {
-        const payee = await lockPayee(tx, ctx, input.payeeId, input.budgetId);
-
-        // Joined to payees so only a rule on a live payee can refuse this one.
-        // A rule stranded on a deleted payee has no screen that can clear it,
-        // so counting one would lock its operand away from the budget for good.
-        const [clash] = await tx
-          .select({ id: payeeRenameRules.id })
-          .from(payeeRenameRules)
-          .innerJoin(payees, eq(payees.id, payeeRenameRules.payeeId))
-          .where(
-            and(
-              eq(payeeRenameRules.budgetId, input.budgetId),
-              isNull(payeeRenameRules.deletedAt),
-              isNull(payees.deletedAt),
-              eq(payeeRenameRules.operator, input.operator),
-              // Trimmed to match how the matcher compares, which ignores
-              // padding on both sides. One imported operand is stored with a
-              // leading tab, so an untrimmed check here would accept a second
-              // rule that behaves identically to the first.
-              sql`lower(trim(${payeeRenameRules.operand})) = ${operand.toLowerCase()}`
-            )
-          )
-          .limit(1);
-        if (clash) {
-          throw new TRPCError({
-            code: "CONFLICT",
-            message: `A rule for "${operand}" already exists`,
-          });
-        }
-
-        // YNAB 4 calls these entities payeeStringCondition, so a rule authored
-        // here carries the same id shape as an imported one.
-        const [created] = await tx
-          .insert(payeeRenameRules)
-          .values({
-            ynabId: `PayeeStringCondition/${crypto.randomUUID()}`,
-            budgetId: input.budgetId,
-            payeeId: payee.id,
-            operator: input.operator,
-            operand,
-          })
-          .returning({
-            id: payeeRenameRules.id,
-            payeeId: payeeRenameRules.payeeId,
-            operator: payeeRenameRules.operator,
-            operand: payeeRenameRules.operand,
-          });
-
-        return created!;
-      });
-    }),
-
-  // Soft delete, like everything else here, so a rule dropped by accident is
-  // still on disk. The budget scope rides on the UPDATE itself, since a rule id
-  // on its own says nothing about who owns it.
-  deleteRenameRule: budgetProcedure
-    .input(
-      z.object({
-        id: z.number().int().positive(),
-      })
-    )
-    .mutation(async ({ ctx, input }) => {
-      const [deleted] = await ctx.db
-        .update(payeeRenameRules)
-        .set({ deletedAt: new Date(), updatedAt: new Date() })
-        .where(
-          and(
-            eq(payeeRenameRules.id, input.id),
-            eq(payeeRenameRules.budgetId, input.budgetId),
-            isNull(payeeRenameRules.deletedAt)
-          )
-        )
-        .returning({ id: payeeRenameRules.id });
-
-      if (!deleted) {
-        throw new TRPCError({ code: "NOT_FOUND", message: "Rename rule not found" });
-      }
-      return deleted;
     }),
 });

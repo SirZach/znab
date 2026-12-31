@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import { eq, inArray } from "drizzle-orm";
-import { payeeRenameRules, payees, scheduledTransactions, transactions } from "@znab/db";
+import { payees, scheduledTransactions, transactions } from "@znab/db";
 import { DEFERRED_INCOME } from "@znab/shared";
 import { expectTrpcError, withCaller } from "./harness";
 
 describe("payee.merge", () => {
-  test("repoints transactions, schedules and rename rules to the survivor", async () => {
+  test("repoints transactions and schedules to the survivor", async () => {
     await withCaller(async ({ tx, seed, caller }) => {
       const make = async (name: string) =>
         (
@@ -38,17 +38,14 @@ describe("payee.merge", () => {
         date: "2025-04-01",
         frequency: "Monthly",
       });
-      await caller.payee.addRenameRule({ budgetId: seed.budgetId, payeeId: a.id, operator: "Is", operand: "ACME*123" });
 
       const result = await caller.payee.merge({ budgetId: seed.budgetId, sourceIds: [a.id, b.id], targetId: target.id });
-      expect(result).toEqual({ movedTransactions: 2, movedRenameRules: 1 });
+      expect(result).toEqual({ movedTransactions: 2 });
 
       const txns = await tx.query.transactions.findMany({ where: inArray(transactions.id, [t1!.id, t2!.id]) });
       expect(txns.map((t) => t.payeeId)).toEqual([target.id, target.id]);
       const s = await tx.query.scheduledTransactions.findFirst({ where: eq(scheduledTransactions.id, sched.id) });
       expect(s!.payeeId).toBe(target.id);
-      const rules = await tx.query.payeeRenameRules.findMany({ where: eq(payeeRenameRules.budgetId, seed.budgetId) });
-      expect(rules.map((r) => r.payeeId)).toEqual([target.id]);
       const sources = await tx.query.payees.findMany({ where: inArray(payees.id, [a.id, b.id]) });
       for (const p of sources) expect(p.deletedAt).not.toBeNull();
     });
@@ -97,7 +94,7 @@ describe("payee writes run in one transaction against a locked payee", () => {
     });
   });
 
-  test("delete refuses a used payee and takes an unused one with its rename rules", async () => {
+  test("delete refuses a used payee and takes an unused one", async () => {
     await withCaller(async ({ tx, seed, caller }) => {
       await caller.transaction.create({
         budgetId: seed.budgetId,
@@ -113,28 +110,9 @@ describe("payee writes run in one transaction against a locked payee", () => {
         .insert(payees)
         .values({ ynabId: `Payee/${crypto.randomUUID()}`, budgetId: seed.budgetId, name: "Unused" })
         .returning();
-      const rule = await caller.payee.addRenameRule({
-        budgetId: seed.budgetId,
-        payeeId: unused!.id,
-        operator: "Contains",
-        operand: " UNUSED ",
-      });
-      expect(rule.operand).toBe("UNUSED");
-      await expectTrpcError(
-        caller.payee.addRenameRule({
-          budgetId: seed.budgetId,
-          payeeId: seed.payees.grocer.id,
-          operator: "Contains",
-          operand: "unused",
-        }),
-        "CONFLICT"
-      );
-
       expect(await caller.payee.delete({ budgetId: seed.budgetId, id: unused!.id })).toEqual({ id: unused!.id });
       const gone = await tx.query.payees.findFirst({ where: eq(payees.id, unused!.id) });
       expect(gone!.deletedAt).not.toBeNull();
-      const rules = await tx.query.payeeRenameRules.findMany({ where: eq(payeeRenameRules.id, rule.id) });
-      expect(rules[0]!.deletedAt).not.toBeNull();
     });
   });
 

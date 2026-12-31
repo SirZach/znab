@@ -24,7 +24,7 @@ type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
 /**
  * Two accounts and a transfer between them, a user and a system group, a split,
- * income, a tombstone, a rename rule, a confined month and a schedule. The
+ * income, a tombstone, a confined month and a schedule. The
  * diff renames an account and adds a transaction, so the package reader's
  * merge is part of what gets imported.
  */
@@ -36,10 +36,7 @@ const snapshot = {
     { entityType: "account", entityId: "acc-visa", entityVersion: "A-2", accountName: "Visa", accountType: "CreditCard", onBudget: true, hidden: false, sortableIndex: 20, lastReconciledBalance: -12.5, lastReconciledDate: "2025-01-31", lastEnteredCheckNumber: -1 },
   ],
   payees: [
-    {
-      entityType: "payee", entityId: "p-shop", entityVersion: "A-3", name: "Shop", enabled: true,
-      renameConditions: [{ entityType: "payeeStringCondition", entityId: "rc1", entityVersion: "A-4", parentPayeeId: "p-shop", operator: "Is", operand: "SHOP 123" }],
-    },
+    { entityType: "payee", entityId: "p-shop", entityVersion: "A-3", name: "Shop", enabled: true },
     { entityType: "payee", entityId: "Payee/Transfer:acc-visa", entityVersion: "A-5", name: "Transfer : Visa", enabled: true, targetAccountId: "acc-visa" },
     { entityType: "payee", entityId: "Payee/Transfer:acc-chk", entityVersion: "A-6", name: "Transfer : Checking", enabled: true, targetAccountId: "acc-chk" },
   ],
@@ -136,7 +133,6 @@ async function rowCounts(tx: Tx, budgetId: number) {
       (SELECT count(*) FROM category_groups WHERE budget_id = ${budgetId})::int AS category_groups,
       (SELECT count(*) FROM categories WHERE budget_id = ${budgetId})::int AS categories,
       (SELECT count(*) FROM payees WHERE budget_id = ${budgetId})::int AS payees,
-      (SELECT count(*) FROM payee_rename_rules WHERE budget_id = ${budgetId})::int AS payee_rename_rules,
       (SELECT count(*) FROM monthly_budgets WHERE budget_id = ${budgetId})::int AS monthly_budgets,
       (SELECT count(*) FROM transactions WHERE budget_id = ${budgetId})::int AS transactions,
       (SELECT count(*) FROM transactions WHERE budget_id = ${budgetId} AND deleted_at IS NOT NULL)::int AS deleted_transactions,
@@ -181,7 +177,6 @@ describe("YNAB 4 import", () => {
         category_groups: 2,
         categories: 2,
         payees: 3,
-        payee_rename_rules: 1,
         monthly_budgets: 2,
         transactions: 6,
         deleted_transactions: 1,

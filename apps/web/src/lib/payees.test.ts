@@ -8,7 +8,6 @@ import {
   mergePlan,
   mergeSummary,
   payeeCountLabel,
-  renameRulesTitle,
 } from "./payees";
 
 const blank = { autofillCategoryId: null, autofillMemo: null };
@@ -41,11 +40,6 @@ describe("labels", () => {
   test("the count says how many match only while searching", () => {
     expect(payeeCountLabel(2, 10, true)).toBe("2 of 10 payees");
     expect(payeeCountLabel(10, 10, false)).toBe("10 payees");
-  });
-
-  test("rename rules are counted in the singular and plural", () => {
-    expect(renameRulesTitle(1)).toBe("1 rename rule");
-    expect(renameRulesTitle(3)).toBe("3 rename rules");
   });
 });
 

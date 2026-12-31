@@ -113,6 +113,13 @@
       "when": 1798683753014,
       "tag": "0015_drop_category_goals",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1798684422912,
+      "tag": "0016_drop_payee_rename_rules",
+      "breakpoints": true
     }
   ]
 }

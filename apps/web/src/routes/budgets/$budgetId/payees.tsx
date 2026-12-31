@@ -33,16 +33,12 @@ function PayeesPage() {
     merge,
     remove,
     setAutofill,
-    addRenameRule,
-    deleteRenameRule,
     isMerging,
     isSavingAutofill,
-    isAddingRule,
     renameError,
     mergeError,
     deleteError,
     autofillError,
-    ruleError,
     mergeResult,
     resetStatus,
   } = usePayees({ budgetId: Number(budgetId), includeDisabled });
@@ -158,12 +154,8 @@ function PayeesPage() {
             payee={inspected}
             categoryOptions={categoryOptions}
             isSavingAutofill={isSavingAutofill}
-            isAddingRule={isAddingRule}
             autofillError={autofillError}
-            ruleError={ruleError}
             onSetAutofill={setAutofill}
-            onAddRule={addRenameRule}
-            onDeleteRule={deleteRenameRule}
             onDelete={remove}
             deleteError={deleteError}
             onClose={() => inspect(null)}

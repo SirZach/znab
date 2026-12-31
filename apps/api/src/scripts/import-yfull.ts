@@ -43,7 +43,6 @@ import {
   monthlyBudgetRows,
   payeeRows,
   type RowRefs,
-  renameRuleRows,
   scheduledTransactionRows,
   subCategoryCount,
   subTransactionRows,
@@ -225,15 +224,6 @@ async function importPayees(run: Run, refs: Pick<RowRefs, "accounts" | "resolveC
   return idsByYnabId(run.tx, schema.payees, run.ctx.budgetId);
 }
 
-async function importPayeeRenameRules(run: Run, payees: IdMap): Promise<void> {
-  const { rows, skipped } = renameRuleRows(run.data, run.ctx, payees);
-  // The operator is checked against the vocabulary the matcher knows, so a
-  // rule outside it would be one that can never fire
-  for (const c of skipped) console.warn(`  Skipping rename rule ${c.entityId}: unknown operator "${c.operator}"`);
-  const extra = skipped.length ? `, ${skipped.length} skipped for an unknown operator` : "";
-  await upsertStep(run, "payee rename rules", schema.payeeRenameRules, rows, rows.length, extra);
-}
-
 async function importMonthlyBudgets(run: Run, refs: Pick<RowRefs, "resolveCategory">): Promise<void> {
   const rows = monthlyBudgetRows(run.data, run.ctx, refs.resolveCategory);
   if (run.options.overwrite) await adoptMonthlyBudgetRows(run.tx, run.ctx.budgetId, rows);
@@ -319,7 +309,6 @@ export async function importBudgetData(
   const resolveCategory = categoryResolver(await importCategories(run, groups));
   const payees = await importPayees(run, { accounts, resolveCategory });
   const refs: RowRefs = { accounts, payees, resolveCategory };
-  await importPayeeRenameRules(run, payees);
   await importMonthlyBudgets(run, refs);
   const transactions = await importTransactions(run, refs);
   await importSubTransactions(run, transactions, refs);
@@ -344,7 +333,6 @@ async function removeZnabRows({ tx, data, ctx, stats }: Run) {
     categoryGroups: await ofBudget(schema.categoryGroups),
     categories: await ofBudget(schema.categories, { groupId: schema.categories.groupId }),
     payees: await ofBudget(schema.payees),
-    payeeRenameRules: await ofBudget(schema.payeeRenameRules, { payeeId: schema.payeeRenameRules.payeeId }),
     monthlyBudgets: await ofBudget(schema.monthlyBudgets, { categoryId: schema.monthlyBudgets.categoryId }),
     transactions: await ofBudget(schema.transactions, { accountId: schema.transactions.accountId }),
     scheduledTransactions: await ofBudget(schema.scheduledTransactions, { accountId: schema.scheduledTransactions.accountId }),
@@ -366,7 +354,6 @@ async function removeZnabRows({ tx, data, ctx, stats }: Run) {
   await remove("transactions", schema.transactions, schema.transactions.id, gone.transactions);
   await remove("scheduled transactions", schema.scheduledTransactions, schema.scheduledTransactions.id, gone.scheduledTransactions);
   await remove("monthly budgets", schema.monthlyBudgets, schema.monthlyBudgets.id, gone.monthlyBudgets);
-  await remove("payee rename rules", schema.payeeRenameRules, schema.payeeRenameRules.id, gone.payeeRenameRules);
   // Only YNAB's rows are left in these tables, and the upsert gave them YNAB's
   // references, so this should find nothing
   await record(

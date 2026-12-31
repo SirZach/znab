@@ -3,8 +3,7 @@ import { SidePanel } from "@/components/common/side-panel";
 import { SidePanelHeader } from "@/components/common/side-panel-header";
 import { AutofillSection } from "@/components/payees/autofill-section";
 import { PayeeRemovalSection } from "@/components/payees/payee-removal-section";
-import { RenameRulesSection } from "@/components/payees/rename-rules-section";
-import type { AddRenameRule, AutofillInput, ManagedPayee } from "@/hooks/usePayees";
+import type { AutofillInput, ManagedPayee } from "@/hooks/usePayees";
 import type { CategoryOption } from "@/lib/category-options";
 import { TRANSFER_NOTE } from "@/lib/payees";
 import { formatDate } from "@/lib/utils";
@@ -14,12 +13,8 @@ export function PayeeInspector({
   payee,
   categoryOptions,
   isSavingAutofill,
-  isAddingRule,
   autofillError,
-  ruleError,
   onSetAutofill,
-  onAddRule,
-  onDeleteRule,
   onDelete,
   deleteError,
   onClose,
@@ -27,12 +22,8 @@ export function PayeeInspector({
   payee: ManagedPayee;
   categoryOptions: CategoryOption[];
   isSavingAutofill: boolean;
-  isAddingRule: boolean;
   autofillError: string | null;
-  ruleError: string | null;
   onSetAutofill: (input: AutofillInput) => void;
-  onAddRule: AddRenameRule;
-  onDeleteRule: (id: number) => void;
   onDelete: (id: number) => void;
   deleteError: string | null;
   onClose: () => void;
@@ -64,14 +55,6 @@ export function PayeeInspector({
         isSaving={isSavingAutofill}
         error={autofillError}
         onSave={onSetAutofill}
-      />
-
-      <RenameRulesSection
-        payee={payee}
-        isAdding={isAddingRule}
-        error={ruleError}
-        onAdd={onAddRule}
-        onDelete={onDeleteRule}
       />
 
       <PayeeRemovalSection payee={payee} error={deleteError} onDelete={onDelete} />

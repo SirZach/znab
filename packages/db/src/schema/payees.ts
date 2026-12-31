@@ -7,7 +7,6 @@ import { oneOf } from "./checks";
 import { budgets } from "./budgets";
 import { accounts } from "./accounts";
 import { categories } from "./categories";
-import { payeeRenameRules } from "./payee-rename-rules";
 
 export const payees = pgTable("payees", {
   id: serial("id").primaryKey(),
@@ -36,11 +35,10 @@ export const payees = pgTable("payees", {
   check("payees_autofill_one_category_check", sql`${t.autofillCategoryId} IS NULL OR ${t.autofillIncome} IS NULL`),
 ]);
 
-export const payeesRelations = relations(payees, ({ one, many }) => ({
+export const payeesRelations = relations(payees, ({ one }) => ({
   budget: one(budgets, { fields: [payees.budgetId], references: [budgets.id] }),
   targetAccount: one(accounts, { fields: [payees.targetAccountId], references: [accounts.id] }),
   autofillCategory: one(categories, { fields: [payees.autofillCategoryId], references: [categories.id] }),
-  renameRules: many(payeeRenameRules),
 }));
 
 export type Payee = typeof payees.$inferSelect;

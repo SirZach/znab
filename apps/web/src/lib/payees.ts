@@ -1,8 +1,4 @@
-import {
-  isIncomeCategoryId,
-  type PayeeRenameOperator,
-  type TransactionCategoryId,
-} from "@znab/shared";
+import { isIncomeCategoryId, type TransactionCategoryId } from "@znab/shared";
 
 /**
  * How many rows are drawn at a time. A budget carries around a thousand payees,
@@ -10,13 +6,6 @@ import {
  * someone actually scrolls for it.
  */
 export const PAYEE_PAGE_SIZE = 100;
-
-export const OPERATOR_LABELS: Record<PayeeRenameOperator, string> = {
-  Is: "Is",
-  Contains: "Contains",
-  StartsWith: "Starts with",
-  EndsWith: "Ends with",
-};
 
 /** Transfer payees mirror an account, so the payees screen may only look at them. */
 export const TRANSFER_NOTE =
@@ -46,11 +35,6 @@ export function filterPayees<T extends { name: string }>(payees: T[], search: st
 /** The count under the page title. */
 export function payeeCountLabel(shown: number, total: number, searching: boolean): string {
   return searching ? `${shown} of ${total} payees` : `${total} payees`;
-}
-
-/** The tooltip on the rename rules badge. */
-export function renameRulesTitle(count: number): string {
-  return `${count} rename rule${count === 1 ? "" : "s"}`;
 }
 
 type MergeCandidate = { id: number; name: string; transactionCount: number };

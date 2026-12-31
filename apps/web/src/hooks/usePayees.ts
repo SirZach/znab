@@ -1,7 +1,7 @@
 import { toCategoryOptions } from "@/lib/category-options";
 import { invalidateMoney } from "@/lib/invalidate";
 import { trpc } from "@/trpc";
-import type { PayeeRenameOperator, TransactionCategoryId } from "@znab/shared";
+import type { TransactionCategoryId } from "@znab/shared";
 
 /**
  * One row of the manage list. Read back off the hook rather than off the router
@@ -15,9 +15,6 @@ export type AutofillInput = {
   categoryId: TransactionCategoryId | null;
   memo: string | null;
 };
-
-/** Stores a rename rule; `onDone` runs only once it is really stored. */
-export type AddRenameRule = ReturnType<typeof usePayees>["addRenameRule"];
 
 export function usePayees({
   budgetId,
@@ -34,9 +31,8 @@ export function usePayees({
   });
   const { data: categoryGroups } = trpc.category.list.useQuery({ budgetId });
 
-  // Autofill defaults, rename rules and deleting a payee nothing points at
-  // change no transaction already on the books, only the lists a payee is
-  // picked from.
+  // Autofill defaults and deleting a payee nothing points at change no
+  // transaction already on the books, only the lists a payee is picked from.
   const invalidateLists = () => utils.payee.invalidate();
 
   // A payee's name is printed on every register row and report it appears in,
@@ -55,13 +51,6 @@ export function usePayees({
   const autofillMutation = trpc.payee.setAutofill.useMutation({
     onSuccess: invalidateLists,
   });
-  const addRuleMutation = trpc.payee.addRenameRule.useMutation({
-    onSuccess: invalidateLists,
-  });
-  const deleteRuleMutation = trpc.payee.deleteRenameRule.useMutation({
-    onSuccess: invalidateLists,
-  });
-
   // An autofill category is the register's choice made ahead of time, so it
   // offers the register's list.
   const categoryOptions = toCategoryOptions(categoryGroups);
@@ -77,24 +66,9 @@ export function usePayees({
       mergeMutation.mutate({ budgetId, sourceIds, targetId }),
     remove: (id: number) => deleteMutation.mutate({ budgetId, id }),
     setAutofill: (args: AutofillInput) => autofillMutation.mutate({ budgetId, ...args }),
-    // onDone lets the form clear itself only once the rule is really stored, so
-    // a refused duplicate leaves the text there to correct.
-    addRenameRule: (
-      payeeId: number,
-      operator: PayeeRenameOperator,
-      operand: string,
-      onDone?: () => void
-    ): void =>
-      addRuleMutation.mutate(
-        { budgetId, payeeId, operator, operand },
-        { onSuccess: () => onDone?.() }
-      ),
-    deleteRenameRule: (id: number) =>
-      deleteRuleMutation.mutate({ budgetId, id }),
 
     isMerging: mergeMutation.isPending,
     isSavingAutofill: autofillMutation.isPending,
-    isAddingRule: addRuleMutation.isPending,
 
     // The API writes these for a reader ("... Merge the two payees instead."),
     // so they are shown as they arrive rather than flattened to one message.
@@ -102,8 +76,6 @@ export function usePayees({
     mergeError: mergeMutation.error?.message ?? null,
     deleteError: deleteMutation.error?.message ?? null,
     autofillError: autofillMutation.error?.message ?? null,
-    ruleError:
-      addRuleMutation.error?.message ?? deleteRuleMutation.error?.message ?? null,
 
     /** What the last merge actually moved, for reporting it back. */
     mergeResult: mergeMutation.data ?? null,
@@ -114,8 +86,6 @@ export function usePayees({
       mergeMutation.reset();
       deleteMutation.reset();
       autofillMutation.reset();
-      addRuleMutation.reset();
-      deleteRuleMutation.reset();
     },
   };
 }

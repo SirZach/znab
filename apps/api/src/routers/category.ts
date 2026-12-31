@@ -387,9 +387,8 @@ export const categoryRouter = router({
         }
 
         // A payee's autofill is that payee's own configuration rather than
-        // history the way an allocation is, the same line payee.delete draws
-        // around its rename rules. It follows the reassignment when there is
-        // one and is cleared when there is not.
+        // history the way an allocation is. It follows the reassignment when
+        // there is one and is cleared when there is not.
         await tx
           .update(payees)
           .set({ autofillCategoryId: target?.id ?? null, updatedAt: new Date() })

@@ -14,7 +14,6 @@ export interface MirrorRows {
   categoryGroups: Row[];
   categories: (Row & { groupId: number })[];
   payees: Row[];
-  payeeRenameRules: (Row & { payeeId: number })[];
   monthlyBudgets: (Row & { categoryId: number | null })[];
   transactions: (Row & { accountId: number })[];
   scheduledTransactions: (Row & { accountId: number })[];
@@ -33,7 +32,6 @@ export function knownYnabIds(data: YfullFile): Record<MirrorTable, Set<string>> 
     categoryGroups: ids(data.masterCategories),
     categories: ids(data.masterCategories.flatMap((mc) => mc.subCategories ?? [])),
     payees: ids(data.payees),
-    payeeRenameRules: ids(data.payees.flatMap((p) => p.renameConditions ?? [])),
     monthlyBudgets: ids(data.monthlyBudgets.flatMap((mb) => mb.monthlySubCategoryBudgets ?? [])),
     transactions: ids(data.transactions),
     scheduledTransactions: ids(data.scheduledTransactions),
@@ -54,7 +52,6 @@ export function planMirrorDeletes(rows: MirrorRows, known: Record<MirrorTable, S
   const payees = doomed("payees");
   const goneAccounts = new Set(accounts);
   const goneGroups = new Set(categoryGroups);
-  const gonePayees = new Set(payees);
   const categories = doomed<MirrorRows["categories"][number]>("categories", (r) => goneGroups.has(r.groupId));
   const goneCategories = new Set(categories);
 
@@ -63,7 +60,6 @@ export function planMirrorDeletes(rows: MirrorRows, known: Record<MirrorTable, S
     categoryGroups,
     categories,
     payees,
-    payeeRenameRules: doomed<MirrorRows["payeeRenameRules"][number]>("payeeRenameRules", (r) => gonePayees.has(r.payeeId)),
     monthlyBudgets: doomed<MirrorRows["monthlyBudgets"][number]>(
       "monthlyBudgets",
       (r) => r.categoryId != null && goneCategories.has(r.categoryId)

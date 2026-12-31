@@ -10,7 +10,7 @@ export function MergeStatus({
 }: {
   mergeError: string | null;
   renameError: string | null;
-  mergeResult: { movedTransactions: number; movedRenameRules: number } | null;
+  mergeResult: { movedTransactions: number } | null;
   /** The payee kept, while it is still selected. */
   targetName: string | null;
 }) {
@@ -22,8 +22,7 @@ export function MergeStatus({
       {mergeResult && (
         <p className="text-muted-foreground">
           Merged{targetName !== null ? ` into "${targetName}"` : ""}, moving{" "}
-          {mergeResult.movedTransactions} transactions and {mergeResult.movedRenameRules} rename
-          rules.
+          {mergeResult.movedTransactions} transactions.
         </p>
       )}
     </div>

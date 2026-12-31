@@ -12,7 +12,6 @@ function payee(over: Record<string, unknown>) {
     autofillMemo: null,
     transactionCount: 0,
     lastUsed: null,
-    renameRules: [],
     ...over,
   };
 }
@@ -29,7 +28,7 @@ const fixtures = {
     payee({ id: 3, name: "Unused" }),
     payee({ id: 4, name: "Transfer : Savings", targetAccountId: 11 }),
   ],
-  "payee.merge": { movedTransactions: 1, movedRenameRules: 0 },
+  "payee.merge": { movedTransactions: 1 },
 };
 
 async function openPage() {
@@ -95,7 +94,7 @@ describe("payees page", () => {
     expect(await screen.findByText(/Merged into "Grocer", moving 1 transactions/)).toBeTruthy();
   });
 
-  test("the inspector saves autofill defaults and adds a rename rule", async () => {
+  test("the inspector saves autofill defaults", async () => {
     const { user, inputsTo } = await openPage();
 
     await user.click(screen.getByText("Unused").closest("tr")!);
@@ -118,15 +117,5 @@ describe("payees page", () => {
     await user.click(within(panel).getByRole("button", { name: "Save autofill" }));
     await waitFor(() => expect(inputsTo("payee.setAutofill")).toHaveLength(2));
     expect(inputsTo("payee.setAutofill")[1]).toMatchObject({ categoryId: DEFERRED_INCOME });
-
-    await user.type(within(panel).getByLabelText("Rule text"), " ACME ");
-    await user.click(within(panel).getByRole("button", { name: "Add rule" }));
-    await waitFor(() => expect(inputsTo("payee.addRenameRule")).toHaveLength(1));
-    expect(inputsTo("payee.addRenameRule")[0]).toEqual({
-      budgetId: 1,
-      payeeId: 3,
-      operator: "Contains",
-      operand: "ACME",
-    });
   });
 });

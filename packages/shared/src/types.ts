@@ -61,12 +61,6 @@ export const FREQUENCY_VALUES = [
 ] as const;
 export type FrequencyValue = typeof FREQUENCY_VALUES[number];
 
-// The operators YNAB 4 offers for payee rename rules. Only "Is" appears in the
-// real exports, but the UI can author the other three, so the vocabulary is
-// carried whole.
-export const PAYEE_RENAME_OPERATORS = ["Is", "Contains", "StartsWith", "EndsWith"] as const;
-export type PayeeRenameOperator = typeof PAYEE_RENAME_OPERATORS[number];
-
 /** The two income categories YNAB 4 files money to be budgeted under. */
 export const IMMEDIATE_INCOME = "Category/__ImmediateIncome__";
 /** Income for next month: it lands in the month after the one it is dated. */

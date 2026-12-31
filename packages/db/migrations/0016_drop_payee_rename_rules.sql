@@ -1,0 +1,1 @@
+DROP TABLE "payee_rename_rules" CASCADE;

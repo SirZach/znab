@@ -12,7 +12,6 @@ import {
   mirrorRequested,
   monthlyBudgetRows,
   payeeRows,
-  renameRuleRows,
   type RowRefs,
   scheduledTransactionRows,
   SYSTEM_GROUP_RANK,
@@ -200,29 +199,7 @@ describe("payees", () => {
   });
 });
 
-describe("rename rules and monthly budgets", () => {
-  test("inert rules are dropped and unknown operators are reported", () => {
-    const { rows, skipped } = renameRuleRows(
-      data({
-        payees: [
-          {
-            entityId: "p1",
-            renameConditions: [
-              { entityId: "r1", parentPayeeId: "p1", operator: "Is", operand: "SHOP" },
-              { entityId: "r2", parentPayeeId: "p1", operator: "Is", operand: "  " },
-              { entityId: "r3", parentPayeeId: "pGone", operator: "Is", operand: "X" },
-              { entityId: "r4", parentPayeeId: "p1", operator: "Regex", operand: "X" },
-            ],
-          },
-        ],
-      }),
-      plain,
-      refs.payees
-    );
-    expect(rows.map((r) => r.ynabId)).toEqual(["r1"]);
-    expect(skipped.map((c) => c.entityId)).toEqual(["r4"]);
-  });
-
+describe("monthly budgets", () => {
   test("one row per category and month, the live entry winning", () => {
     const rows = monthlyBudgetRows(
       data({

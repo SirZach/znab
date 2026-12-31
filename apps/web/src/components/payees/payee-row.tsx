@@ -1,7 +1,7 @@
-import { Lock, Tag, Wand2 } from "lucide-react";
+import { Lock, Wand2 } from "lucide-react";
 import { InlineName } from "@/components/common/inline-name";
 import type { ManagedPayee } from "@/hooks/usePayees";
-import { TRANSFER_NOTE, hasAutofill, renameRulesTitle } from "@/lib/payees";
+import { TRANSFER_NOTE, hasAutofill } from "@/lib/payees";
 import { cn, formatDate } from "@/lib/utils";
 
 /** One payee in the manage list. Clicking the row inspects it; clicking the name renames it. */
@@ -67,18 +67,11 @@ export function PayeeRow({
       </td>
 
       <td className="px-2 py-2">
-        <span className="flex items-center gap-1.5 text-muted-foreground">
-          {hasAutofill(payee) && (
-            <span title="Has autofill defaults">
-              <Wand2 size={13} />
-            </span>
-          )}
-          {payee.renameRules.length > 0 && (
-            <span title={renameRulesTitle(payee.renameRules.length)}>
-              <Tag size={13} />
-            </span>
-          )}
-        </span>
+        {hasAutofill(payee) && (
+          <span title="Has autofill defaults" className="text-muted-foreground">
+            <Wand2 size={13} />
+          </span>
+        )}
       </td>
 
       <td className="text-right px-4 py-2 tabular-nums text-muted-foreground">

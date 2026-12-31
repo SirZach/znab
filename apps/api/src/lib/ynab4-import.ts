@@ -13,19 +13,13 @@ import type {
   NewCategoryGroup,
   NewMonthlyBudget,
   NewPayee,
-  NewPayeeRenameRule,
   NewScheduledTransaction,
   NewSubTransaction,
   NewTransaction,
 } from "@znab/db";
-import {
-  isIncomeCategoryId,
-  isSpecialCategoryId,
-  PAYEE_RENAME_OPERATORS,
-  SPLIT_CATEGORY_ID,
-} from "@znab/shared";
+import { isIncomeCategoryId, isSpecialCategoryId, SPLIT_CATEGORY_ID } from "@znab/shared";
 import { isSystemGroupYnabId } from "./category";
-import type { YfullFile, YnabRenameCondition } from "./ynab4-package";
+import type { YfullFile } from "./ynab4-package";
 
 export interface ImportContext {
   budgetId: number;
@@ -179,41 +173,6 @@ export function payeeRows(
     enabled: p.enabled,
     deletedAt: deletedAt(ctx, p),
   }));
-}
-
-/**
- * Payee rename rules, which YNAB 4 nests inside the payee they rename to. A
- * rule with no payee to rename to, or nothing to match on, is inert and left
- * out. One whose operator the matcher does not know could never fire, so it is
- * returned in `skipped` instead.
- */
-export function renameRuleRows(
-  data: YfullFile,
-  ctx: ImportContext,
-  payees: IdMap
-): { rows: NewPayeeRenameRule[]; skipped: YnabRenameCondition[] } {
-  const known = new Set<string>(PAYEE_RENAME_OPERATORS);
-  const rows: NewPayeeRenameRule[] = [];
-  const skipped: YnabRenameCondition[] = [];
-  for (const p of data.payees) {
-    for (const c of p.renameConditions ?? []) {
-      const payeeId = payees.get(c.parentPayeeId);
-      if (!payeeId || !c.operand?.trim()) continue;
-      if (!known.has(c.operator)) {
-        skipped.push(c);
-        continue;
-      }
-      rows.push({
-        ynabId: c.entityId,
-        budgetId: ctx.budgetId,
-        payeeId,
-        operator: c.operator,
-        operand: c.operand,
-        deletedAt: deletedAt(ctx, c),
-      });
-    }
-  }
-  return { rows, skipped };
 }
 
 /**

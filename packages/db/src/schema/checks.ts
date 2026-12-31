@@ -18,6 +18,3 @@ export const OVERSPENDING_HANDLING = ["Confined", "AffectsBuffer"] as const;
 
 /** What an audit log row records happening to the row it names. */
 export const AUDIT_ACTIONS = ["create", "update", "delete"] as const;
-
-/** The goal types the unused `categories.goal_type` column still holds. */
-export const GOAL_TYPES = ["TB", "TBD", "MF"] as const;

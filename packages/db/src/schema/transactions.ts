@@ -3,7 +3,7 @@ import {
 } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 import { CLEARED_VALUES } from "@znab/shared";
-import { FLAG_COLORS, oneOf } from "./checks";
+import { oneOf } from "./checks";
 import { budgets } from "./budgets";
 import { accounts } from "./accounts";
 import { categories } from "./categories";
@@ -29,8 +29,6 @@ export const transactions = pgTable("transactions", {
   cleared: text("cleared").notNull().default("Uncleared"),
   accepted: boolean("accepted").notNull().default(true),
   memo: text("memo"),
-  // No longer read or written: znab dropped transaction flags
-  flagColor: text("flag_color"),
   isTransfer: boolean("is_transfer").notNull().default(false),
   transferAccountId: integer("transfer_account_id").references(() => accounts.id),
   // ynab_id of the paired transfer transaction
@@ -51,7 +49,6 @@ export const transactions = pgTable("transactions", {
   index("transactions_payee_id_idx").on(t.payeeId),
   index("transactions_category_id_idx").on(t.categoryId),
   check("transactions_cleared_check", oneOf(t.cleared, CLEARED_VALUES)),
-  check("transactions_flag_color_check", oneOf(t.flagColor, FLAG_COLORS)),
 ]);
 
 export const subTransactions = pgTable("sub_transactions", {

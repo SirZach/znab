@@ -26,11 +26,10 @@
 export function RegisterColgroup() {
   return (
     <colgroup>
-      <col className="w-[2%]" />
       <col className="w-[13%]" />
       <col className="w-[23%]" />
       <col className="w-[23%]" />
-      <col className="w-[9%]" />
+      <col className="w-[11%]" />
       <col className="w-[9%]" />
       <col className="w-[9%]" />
       <col className="w-[3%]" />

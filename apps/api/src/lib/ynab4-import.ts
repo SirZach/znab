@@ -19,7 +19,6 @@ import type {
   NewTransaction,
 } from "@znab/db";
 import {
-  FLAG_COLORS,
   isIncomeCategoryId,
   isSpecialCategoryId,
   PAYEE_RENAME_OPERATORS,
@@ -32,7 +31,7 @@ export interface ImportContext {
   budgetId: number;
   /**
    * Mirror mode: rows also take the fields a plain import leaves to znab (an
-   * account note, a transaction flag, a schedule's pinned day).
+   * account note, a schedule's pinned day).
    */
   mirror: boolean;
   /** Stamped on every row YNAB tombstoned. */
@@ -256,7 +255,6 @@ export function monthlyBudgetRows(
 
 /** Transactions on an account that imported; the rest are left out. */
 export function transactionRows(data: YfullFile, ctx: ImportContext, refs: RowRefs): NewTransaction[] {
-  const flagColors = new Set<string>(FLAG_COLORS);
   return data.transactions
     .filter((t) => refs.accounts.has(t.accountId))
     .map((t) => ({
@@ -276,10 +274,6 @@ export function transactionRows(data: YfullFile, ctx: ImportContext, refs: RowRe
       transferTransactionId: t.transferTransactionId ?? null,
       isSplit: t.categoryId === SPLIT_CATEGORY_ID,
       dateFromSchedule: t.dateEnteredFromSchedule ?? null,
-      // YNAB leaves the flag out while there is none, which is every
-      // transaction these budgets hold, so only a mirror takes it over a flag
-      // set in znab
-      ...(ctx.mirror ? { flagColor: t.flag && flagColors.has(t.flag) ? t.flag : null } : {}),
       deletedAt: deletedAt(ctx, t),
     }));
 }

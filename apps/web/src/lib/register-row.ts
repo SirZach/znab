@@ -6,7 +6,7 @@
  * answer them the same way.
  */
 
-import type { FlagColor, TransactionCategoryId } from "@znab/shared";
+import type { TransactionCategoryId } from "@znab/shared";
 
 import { parseAmountExpression } from "./utils";
 
@@ -20,8 +20,6 @@ export type RegisterFields = MoneyFields & {
   payeeName: string;
   categoryId: TransactionCategoryId | null;
   memo: string;
-  /** The flag, which is a colour and nothing else, or none. */
-  flagColor: FlagColor | null;
   /**
    * Free text rather than a number, the way YNAB 4 has it: cheques are not the
    * only thing people write here. Empty means none, and the register sends that

@@ -19,7 +19,6 @@ export type CsvTransactionRow = {
   memo: string | null;
   amount: string;
   cleared: string;
-  flag: string | null;
   /** This line's place in its split, and how many parts the split has; 0 for none. */
   splitIndex: number;
   splitCount: number;
@@ -35,7 +34,6 @@ const HEADER = [
   "Outflow",
   "Inflow",
   "Cleared",
-  "Flag",
 ];
 
 // The labels the register's category picker gives income, which has no
@@ -85,7 +83,6 @@ export function csvLine(row: CsvTransactionRow): string {
     formatMoney(cents < 0 ? -cents : 0),
     formatMoney(cents > 0 ? cents : 0),
     CLEARED_LETTER[row.cleared] ?? row.cleared,
-    row.flag,
   ]
     .map(csvField)
     .join(",");
@@ -113,7 +110,6 @@ export async function loadCsvRows(db: AuthedContext["db"], budgetId: number) {
       CASE WHEN s.id IS NULL THEN t.memo ELSE s.memo END AS memo,
       CASE WHEN s.id IS NULL THEN t.amount ELSE s.amount END AS amount,
       t.cleared,
-      t.flag_color AS flag,
       CASE WHEN s.id IS NULL THEN 0
         ELSE (ROW_NUMBER() OVER (PARTITION BY t.id ORDER BY s.id))::int END AS "splitIndex",
       CASE WHEN s.id IS NULL THEN 0

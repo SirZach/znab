@@ -19,8 +19,6 @@ export function RegisterColumnHeader({
       <RegisterColgroup />
       <thead>
         <tr className="text-muted-foreground">
-          {/* The flag has nothing to label: it is a colour and no more. */}
-          <th className="pl-2 py-2" />
           <SortHeader column="date" label="Date" className="px-6" {...sortProps} />
           <SortHeader column="payee" label="Payee" className="px-4" {...sortProps} />
           <SortHeader column="category" label="Category" className="px-4" {...sortProps} />

@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
   accountRegisterSearchSchema,
-  type FlagColor,
   isCreditAccountType,
   type TransactionCategoryId,
 } from "@znab/shared";
@@ -184,16 +183,6 @@ function AccountRegisterPage() {
     }
   }
 
-  /**
-   * Flag a row where it sits. A colour is not a change to what the row says
-   * happened, so it is written the moment it is picked rather than made to wait
-   * for the row to be opened, and a reconciled row is not warned about either:
-   * nothing here can put an account out of step with its statement.
-   */
-  function flagRow(txn: RegisterTransaction, flagColor: FlagColor | null) {
-    writes.updateTransaction(txn, { ...fieldsFrom(txn), flagColor });
-  }
-
   const editError = writes.updateError ?? writes.deleteError ?? editBlocked;
 
   // A failed edit's message belongs to the row it was made against, so moving
@@ -237,7 +226,7 @@ function AccountRegisterPage() {
     selection.select(event, txn.id);
   }
 
-  // A category is written to a reconciled row the way a flag is: it moves
+  // A category is written to a reconciled row without a warning: it moves
   // budget activity, not what the account says it holds.
   function categoriseSelected(categoryId: TransactionCategoryId) {
     const plan = planBulkCategorise(selectedRows, (row) => !lockRow(row).category);
@@ -401,11 +390,7 @@ function AccountRegisterPage() {
                           columnForCategory={columnForCategory}
                         />
                       ) : (
-                        <TransactionCells
-                          txn={txn}
-                          onFlag={(flagColor) => flagRow(txn, flagColor)}
-                          onCycleCleared={onCycleCleared}
-                        />
+                        <TransactionCells txn={txn} onCycleCleared={onCycleCleared} />
                       )}
                     </RegisterRow>
                   );

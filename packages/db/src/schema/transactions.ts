@@ -2,8 +2,8 @@ import {
   pgTable, serial, text, timestamp, integer, boolean, numeric, date, unique, check, index,
 } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
-import { CLEARED_VALUES, FLAG_COLORS } from "@znab/shared";
-import { oneOf } from "./checks";
+import { CLEARED_VALUES } from "@znab/shared";
+import { FLAG_COLORS, oneOf } from "./checks";
 import { budgets } from "./budgets";
 import { accounts } from "./accounts";
 import { categories } from "./categories";
@@ -29,6 +29,7 @@ export const transactions = pgTable("transactions", {
   cleared: text("cleared").notNull().default("Uncleared"),
   accepted: boolean("accepted").notNull().default(true),
   memo: text("memo"),
+  // No longer read or written: znab dropped transaction flags
   flagColor: text("flag_color"),
   isTransfer: boolean("is_transfer").notNull().default(false),
   transferAccountId: integer("transfer_account_id").references(() => accounts.id),

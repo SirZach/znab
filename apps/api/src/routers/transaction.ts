@@ -134,7 +134,7 @@ export const transactionRouter = router({
               date: input.date,
               categoryId: input.categoryId,
               memo: input.memo,
-              near: { cleared: input.cleared, accepted: input.accepted, flagColor: input.flagColor },
+              near: { cleared: input.cleared, accepted: input.accepted },
             }
           );
         }
@@ -152,7 +152,6 @@ export const transactionRouter = router({
             cleared: input.cleared,
             accepted: input.accepted,
             memo: input.memo,
-            flagColor: input.flagColor,
           })
           .returning();
 
@@ -365,8 +364,8 @@ export const transactionRouter = router({
           )
           .returning();
 
-        // Only what both sides share crosses over. `cleared`, `accepted`,
-        // `memo` and `flagColor` stay on the row that was edited, since each
+        // Only what both sides share crosses over. `cleared`, `accepted`
+        // and `memo` stay on the row that was edited, since each
         // side clears and is filed in its own account. One genuinely
         // half-paired transfer survives in the imported data, so a counterpart
         // that cannot be found updates nothing rather than failing the edit.

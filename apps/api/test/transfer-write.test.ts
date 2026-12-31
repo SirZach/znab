@@ -25,7 +25,6 @@ describe("writeTransferPair through both call sites", () => {
         date: "2025-03-05",
         cleared: "Cleared",
         memo: "by hand",
-        flagColor: "Red",
       });
 
       const schedule = await caller.scheduledTransaction.create({
@@ -63,16 +62,14 @@ describe("writeTransferPair through both call sites", () => {
         // The far side has not seen the money yet, however the near side was entered.
         expect(far.cleared).toBe("Uncleared");
         expect(far.accepted).toBe(true);
-        expect(far.flagColor).toBeNull();
         expect(far.dateFromSchedule).toBe(near.dateFromSchedule);
       }
 
       // What only the near side carries, and only from its own path.
-      expect(manual).toMatchObject({ cleared: "Cleared", flagColor: "Red", dateFromSchedule: null });
+      expect(manual).toMatchObject({ cleared: "Cleared", dateFromSchedule: null });
       expect(scheduled).toMatchObject({
         amount: "-75.50",
         cleared: "Uncleared",
-        flagColor: null,
         dateFromSchedule: localDay(-1),
       });
     });

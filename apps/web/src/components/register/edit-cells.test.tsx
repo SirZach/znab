@@ -14,7 +14,6 @@ const txn = {
   categoryId: 100,
   category: { name: "Food" },
   memo: "milk",
-  flagColor: null,
   cleared: "Uncleared",
   isSplit: false,
   isTransfer: false,

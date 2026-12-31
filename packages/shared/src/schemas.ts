@@ -6,7 +6,6 @@ import {
   REGISTER_CLEARED_FILTERS,
   COMPARISON_ANCHOR,
   COMPARISON_PERIODS,
-  FLAG_COLORS,
   FREQUENCY_VALUES,
   INCOME_CATEGORY_IDS,
   REGISTER_SORTS,
@@ -47,9 +46,6 @@ export const createTransactionSchema = z.object({
   cleared: z.enum(ASSIGNABLE_CLEARED_VALUES).default("Uncleared"),
   accepted: z.boolean().default(true),
   memo: z.string().optional(),
-  // Nullable as well as optional: absent means leave it alone on an update,
-  // null means take the flag off, and the two are different answers.
-  flagColor: z.enum(FLAG_COLORS).nullable().optional(),
 });
 
 // `partial()` leaves the defaults on `cleared`/`accepted` intact in zod 4, so a

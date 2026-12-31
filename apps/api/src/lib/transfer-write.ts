@@ -28,7 +28,6 @@ export type TransferEntry = {
   near?: {
     cleared?: (typeof transactions.$inferInsert)["cleared"];
     accepted?: boolean;
-    flagColor?: string | null;
   };
   /** Set on both rows when the entry came from a schedule. */
   dateFromSchedule?: string;
@@ -138,7 +137,6 @@ export async function insertTransferPair(
       amount: String(entry.amount),
       cleared: entry.near?.cleared ?? "Uncleared",
       accepted: entry.near?.accepted ?? true,
-      flagColor: entry.near?.flagColor,
       transferAccountId: far.id,
       transferTransactionId: farYnabId,
     })

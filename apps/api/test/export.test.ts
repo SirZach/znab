@@ -41,7 +41,6 @@ describe("GET /export/:budgetId/transactions.csv", () => {
           amount: "-30",
           date: "2025-03-03",
           isSplit: true,
-          flagColor: "Blue",
         })
         .returning();
       await tx.insert(subTransactions).values([
@@ -56,10 +55,10 @@ describe("GET /export/:budgetId/transactions.csv", () => {
 
       const lines = (await res.text()).trimEnd().split("\r\n");
       expect(lines).toEqual([
-        "Account,Date,Payee,Category Group,Category,Memo,Outflow,Inflow,Cleared,Flag",
-        `Checking,2025-03-01,Corner Grocer,Everyday,Groceries,"eggs, ""free range""",$42.10,$0.00,U,`,
-        "Visa,2025-03-03,,Monthly Bills,Rent,(Split 1/2) half,$20.00,$0.00,U,Blue",
-        "Visa,2025-03-03,,Everyday,Fun,(Split 2/2),$10.00,$0.00,U,Blue",
+        "Account,Date,Payee,Category Group,Category,Memo,Outflow,Inflow,Cleared",
+        `Checking,2025-03-01,Corner Grocer,Everyday,Groceries,"eggs, ""free range""",$42.10,$0.00,U`,
+        "Visa,2025-03-03,,Monthly Bills,Rent,(Split 1/2) half,$20.00,$0.00,U",
+        "Visa,2025-03-03,,Everyday,Fun,(Split 2/2),$10.00,$0.00,U",
       ]);
     });
   });

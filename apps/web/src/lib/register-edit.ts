@@ -4,12 +4,7 @@
  * edited and the bulk panel can only answer these the same way.
  */
 
-import {
-  FLAG_COLORS,
-  type FlagColor,
-  isIncomeCategoryId,
-  transferCarriesCategory,
-} from "@znab/shared";
+import { isIncomeCategoryId, transferCarriesCategory } from "@znab/shared";
 import type { RegisterRowLocks } from "@/components/register/row-fields";
 import { amountToFields, fieldsToAmount, type RegisterFields } from "@/lib/register-row";
 import { formatDateISO } from "@/lib/utils";
@@ -45,18 +40,9 @@ export const emptyFields = (date: Date = new Date()): RegisterFields => ({
   payeeName: "",
   categoryId: null,
   memo: "",
-  flagColor: null,
   outflow: "",
   inflow: "",
 });
-
-/**
- * The flag as a colour this register knows how to draw. The column behind it is
- * free text and the imported data was never checked against anything, so a
- * value outside the six shows as no flag rather than as a swatch of nothing.
- */
-export const flagColorOf = (value: string | null): FlagColor | null =>
-  FLAG_COLORS.includes(value as FlagColor) ? (value as FlagColor) : null;
 
 /** The parts of a stored row an editor is seeded from. */
 export type EditableTransaction = {
@@ -67,7 +53,6 @@ export type EditableTransaction = {
   /** Where income is named, since it has no category row. */
   categoryYnabId?: string | null;
   memo: string | null;
-  flagColor: string | null;
   amount: string | number;
 };
 
@@ -81,7 +66,6 @@ export const fieldsFrom = (txn: EditableTransaction): RegisterFields => ({
   categoryId:
     txn.categoryId ?? (isIncomeCategoryId(txn.categoryYnabId) ? txn.categoryYnabId : null),
   memo: txn.memo ?? "",
-  flagColor: flagColorOf(txn.flagColor),
   ...amountToFields(txn.amount),
 });
 
@@ -165,7 +149,6 @@ export function buildTransactionCreate(
     amount,
     date: formatDateISO(fields.date),
     memo: fields.memo || undefined,
-    flagColor: fields.flagColor,
     cleared: "Uncleared" as const,
     accepted: true,
   };
@@ -207,7 +190,6 @@ export function buildTransactionUpdate(
     amount,
     date: formatDateISO(fields.date),
     memo: fields.memo,
-    flagColor: fields.flagColor,
     acknowledgeReconciled: isReconciled(txn),
   };
 }

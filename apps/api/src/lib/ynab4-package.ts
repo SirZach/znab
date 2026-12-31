@@ -114,8 +114,6 @@ export interface YnabTransaction {
   targetAccountId?: string | null;
   transferTransactionId?: string | null;
   dateEnteredFromSchedule?: string | null;
-  // Red | Orange | Yellow | Green | Blue | Purple, absent while unflagged
-  flag?: string | null;
   subTransactions?: YnabSubTransaction[] | null;
   isTombstone?: boolean;
 }

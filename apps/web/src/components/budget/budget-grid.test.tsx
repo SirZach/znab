@@ -51,7 +51,7 @@ const fixtures = {
   "householdSplit.month": { configured: false },
   "budget.monthBudget": monthBudget,
   "budget.quickBudget": null,
-  "budget.categoryHistory": [],
+  "budget.categoryHistory": [{ month: "Dec 25", spent: 40 }],
   "budget.categoryTransactions": [],
 };
 
@@ -133,5 +133,34 @@ describe("BudgetGrid", () => {
     await user.keyboard("{/Control}");
     expect(row("Rent").getAttribute("aria-selected")).toBe("false");
     expect(row("Games").getAttribute("aria-selected")).toBe("true");
+  });
+
+  test("the panel reads a category's history only once it is opened", async () => {
+    const { inputsTo, budgetId } = renderGrid();
+    await screen.findByText("Rent");
+    await userEvent.click(cell("Rent"));
+    const history = screen.getByRole("button", { name: "Spent in the last 12 months" });
+    expect(history.getAttribute("aria-expanded")).toBe("false");
+    expect(inputsTo("budget.categoryHistory")).toEqual([]);
+
+    await userEvent.click(history);
+    expect(await screen.findByText("Dec 25")).toBeTruthy();
+    expect(inputsTo("budget.categoryHistory")).toEqual([
+      { budgetId, categoryId: 10, month: "2026-01-01", months: 12 },
+    ]);
+  });
+
+  test("the panel confines overspending and hides the category", async () => {
+    const { inputsTo, budgetId } = renderGrid();
+    await screen.findByText("Rent");
+    await userEvent.click(cell("Rent"));
+
+    await userEvent.click(screen.getByLabelText("Confine overspending"));
+    expect(inputsTo("budget.setOverspendingHandling")).toHaveLength(1);
+
+    await userEvent.click(screen.getByRole("button", { name: "Hide this category" }));
+    expect(inputsTo("budget.setCategoryHidden")).toEqual([
+      { budgetId, categoryId: 10, hidden: true },
+    ]);
   });
 });

@@ -50,12 +50,33 @@ const rowOf = (text: string) => screen.getByText(text).closest("tr")!;
 
 describe("scheduled page", () => {
   test("lists schedules, offering only open accounts and no skip for a one off", async () => {
-    await openPage();
+    const { user } = await openPage();
+    await user.click(screen.getByRole("button", { name: "New schedule" }));
 
     expect(screen.getByText("3 occurrences due")).toBeTruthy();
     expect(within(rowOf("Gym")).queryByRole("button", { name: "Skip" })).toBeNull();
     expect(within(rowOf("Landlord")).getByRole("button", { name: "Skip" })).toBeTruthy();
+    expect(screen.getByRole("option", { name: "Checking" })).toBeTruthy();
     expect(screen.queryByRole("option", { name: "Old card" })).toBeNull();
+  });
+
+  test("the new schedule form stays shut until asked for, and shuts again", async () => {
+    const { user } = await openPage();
+    expect(screen.queryByRole("button", { name: "Add schedule" })).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "New schedule" }));
+    expect(screen.getByRole("button", { name: "Add schedule" })).toBeTruthy();
+
+    await user.click(screen.getByRole("button", { name: "Close form" }));
+    expect(screen.queryByRole("button", { name: "Add schedule" })).toBeNull();
+  });
+
+  test("a budget with no schedules shows the form straight away", async () => {
+    await renderRoute("/budgets/1/scheduled", {
+      fixtures: { ...fixtures, "scheduledTransaction.list": [] },
+    });
+    expect(await screen.findByRole("button", { name: "Add schedule" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Close form" })).toBeNull();
   });
 
   test("Enter all due sweeps the budget and reports back", async () => {
@@ -71,6 +92,7 @@ describe("scheduled page", () => {
   test("adding sends the new schedule with the budget", async () => {
     const { user, inputsTo } = await openPage();
 
+    await user.click(screen.getByRole("button", { name: "New schedule" }));
     await user.selectOptions(screen.getByLabelText("Account"), "10");
     await user.type(screen.getByLabelText("Amount"), "40");
     await user.click(screen.getByRole("button", { name: "Add schedule" }));

@@ -1,19 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { accountsSearchSchema } from "@znab/shared";
 import { useState } from "react";
 import { AccountInspector } from "@/components/accounts/account-inspector";
 import { AccountTable } from "@/components/accounts/account-table";
 import { NewAccountForm } from "@/components/accounts/new-account-form";
+import { ActionButton } from "@/components/common/action-button";
 import { CenteredMessage } from "@/components/common/centered-message";
 import { ErrorList } from "@/components/common/error-list";
 import { PageHeader } from "@/components/common/page-header";
 import { useAccounts } from "@/hooks/useAccounts";
 
 export const Route = createFileRoute("/budgets/$budgetId/accounts/")({
+  validateSearch: accountsSearchSchema,
   component: AccountsPage,
 });
 
 function AccountsPage() {
   const { budgetId } = Route.useParams();
+  const { add } = Route.useSearch();
+  const navigate = Route.useNavigate();
   const [inspectedId, setInspectedId] = useState<number | null>(null);
 
   const {
@@ -38,6 +43,14 @@ function AccountsPage() {
   } = useAccounts({ budgetId: Number(budgetId) });
 
   const closedCount = accounts.filter((a) => a.hidden).length;
+
+  // With no accounts there is nothing else to do here, so the form is just shown.
+  const adding = add === true || accounts.length === 0;
+
+  function toggleAdding() {
+    resetStatus();
+    navigate({ search: { add: adding ? undefined : true }, replace: true });
+  }
 
   // The open panel is resolved against the live list each render, so an account
   // that has just been deleted drops out of it by itself.
@@ -65,9 +78,20 @@ function AccountsPage() {
             {closedCount > 0 ? `, ${closedCount} closed` : ""}
           </>
         }
-      />
+        className="flex flex-wrap items-center justify-between gap-4"
+      >
+        {accounts.length > 0 && (
+          <ActionButton
+            variant={adding ? "outline" : "primary"}
+            aria-expanded={adding}
+            onClick={toggleAdding}
+          >
+            {adding ? "Close form" : "New account"}
+          </ActionButton>
+        )}
+      </PageHeader>
 
-      <NewAccountForm onCreate={create} isCreating={isCreating} error={createError} />
+      {adding && <NewAccountForm onCreate={create} isCreating={isCreating} error={createError} />}
 
       <ErrorList messages={[renameError, reorderError]} />
 

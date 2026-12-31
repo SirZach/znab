@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { ActionButton } from "@/components/common/action-button";
 import { CenteredMessage } from "@/components/common/centered-message";
 import { ConfirmDialog } from "@/components/common/confirm-dialog";
 import { ErrorList } from "@/components/common/error-list";
@@ -23,6 +24,7 @@ function ScheduledPage() {
   const { budgetId } = Route.useParams();
 
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [addOpen, setAddOpen] = useState(false);
   const [doomed, setDoomed] = useState<ScheduledTransaction | null>(null);
 
   const {
@@ -52,6 +54,8 @@ function ScheduledPage() {
     resetStatus,
   } = useScheduledTransactions({ budgetId: Number(budgetId) });
 
+  // With no schedules there is nothing else to do here, so the form is just shown.
+  const adding = addOpen || scheduled.length === 0;
   const due = scheduled.filter((row) => row.isDue);
 
   // The open panel is resolved against the live list each render, so a schedule
@@ -85,7 +89,21 @@ function ScheduledPage() {
             {due.length > 0 ? `, ${due.length} due` : ""}
           </>
         }
-      />
+        className="flex flex-wrap items-center justify-between gap-4"
+      >
+        {scheduled.length > 0 && (
+          <ActionButton
+            variant={adding ? "outline" : "primary"}
+            aria-expanded={adding}
+            onClick={() => {
+              resetStatus();
+              setAddOpen(!adding);
+            }}
+          >
+            {adding ? "Close form" : "New schedule"}
+          </ActionButton>
+        )}
+      </PageHeader>
 
       {due.length > 0 && (
         <DueBanner dueCount={due.length} isEnteringDue={isEnteringDue} onEnterDue={enterDue} />
@@ -93,15 +111,17 @@ function ScheduledPage() {
 
       {enterDueResult && <EnterDueSummary result={enterDueResult} />}
 
-      <ScheduleForm
-        accounts={openAccounts}
-        payees={payees}
-        categoryOptions={categoryOptions}
-        submitLabel={isCreating ? "Adding…" : "Add schedule"}
-        isPending={isCreating}
-        error={createError}
-        onSubmit={create}
-      />
+      {adding && (
+        <ScheduleForm
+          accounts={openAccounts}
+          payees={payees}
+          categoryOptions={categoryOptions}
+          submitLabel={isCreating ? "Adding…" : "Add schedule"}
+          isPending={isCreating}
+          error={createError}
+          onSubmit={create}
+        />
+      )}
 
       <ErrorList messages={[enterError, skipError, enterDueError, deleteError]} />
 

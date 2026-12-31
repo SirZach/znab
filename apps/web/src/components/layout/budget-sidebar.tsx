@@ -130,13 +130,15 @@ export function BudgetSidebarFooter({
 }) {
   return (
     <>
-      {/* The form for a new account lives on the manage screen, so this is the
-          same destination as the Accounts link, reached from beside the accounts. */}
+      {/* The form for a new account lives on the manage screen, so this goes
+          where the Accounts link does, with the form open. */}
       {!isMobile && (
         <Button
           data-variant="ghost"
           className="justify-start text-muted-foreground"
-          render={<Link to="/budgets/$budgetId/accounts" params={{ budgetId }} />}
+          render={
+            <Link to="/budgets/$budgetId/accounts" params={{ budgetId }} search={{ add: true }} />
+          }
         >
           <Plus />
           Add account

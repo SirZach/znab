@@ -10,7 +10,6 @@ import path from "node:path";
 import { TransactionRollbackError, and, eq, sql } from "drizzle-orm";
 import {
   accounts,
-  categories,
   categoryGroups,
   db,
   householdSplitSettings,
@@ -200,8 +199,6 @@ describe("YNAB 4 import", () => {
       expect(await rowCounts(tx, budgetId)).toEqual(counts);
 
       // Settings that exist only in znab, and edits a mirror must undo
-      const [rent] = await tx.select().from(categories).where(and(eq(categories.budgetId, budgetId), eq(categories.ynabId, "c-rent")));
-      await tx.update(categories).set({ goalType: "TB", goalTarget: "500.00" }).where(eq(categories.id, rent!.id));
       await tx
         .update(categoryGroups)
         .set({ inMasterBudgets: true })
@@ -224,8 +221,6 @@ describe("YNAB 4 import", () => {
 
       const [checkingAfter] = await tx.select().from(accounts).where(eq(accounts.id, checking!.id));
       expect(checkingAfter).toMatchObject({ name: "Everyday Checking", sortOrder: 0 });
-      const [rentAfter] = await tx.select().from(categories).where(eq(categories.id, rent!.id));
-      expect(rentAfter).toMatchObject({ goalType: "TB", goalTarget: "500.00" });
       const [bills] = await tx
         .select()
         .from(categoryGroups)

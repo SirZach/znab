@@ -2,7 +2,6 @@ import type { BudgetCategory } from "@/hooks/useBudgetPage";
 import { cn, formatCurrency } from "@/lib/utils";
 import { AvailablePill } from "./available-pill";
 import { BudgetedCell } from "./budgeted-cell";
-import { GoalDot } from "./goal-dot";
 import { NAME_COL } from "./grid-styles";
 
 /** One category's row in the budget grid. */
@@ -37,10 +36,7 @@ export function BudgetCategoryRow({
       {/* Narrowed to what is left on a phone, where a long
           name is cut short rather than widening the page */}
       <td className={cn("px-3 pl-5 md:px-6 md:pl-10 py-2 max-md:max-w-0", NAME_COL)}>
-        <span className="flex items-center gap-2">
-          <span className="max-md:truncate">{cat.name}</span>
-          {cat.goal && <GoalDot goal={cat.goal} />}
-        </span>
+        <span className="block max-md:truncate">{cat.name}</span>
       </td>
       <td className="text-right px-2 md:px-4 py-2">
         {/* Plain text on a phone, so tapping the row opens

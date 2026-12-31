@@ -6,7 +6,6 @@
 import {
   DEFERRED_INCOME,
   fromCents,
-  type GoalType,
   type OverspendKind,
   toCents,
 } from "@znab/shared";
@@ -255,84 +254,6 @@ export function computeBudgetMonth(args: {
       availableToBudget: fromCents(targetAvailable - budgetedFuture),
     },
     categories: result!.categories,
-  };
-}
-
-// ─── Category Goals ───────────────────────────────────────────────────────────
-
-/** A category's goal progress for one month (dollars). */
-export type CategoryGoal = {
-  type: GoalType;
-  target: number;
-  targetMonth: string | null; // "YYYY-MM", only set for TBD
-  neededThisMonth: number; // what to budget this month to stay on track
-  underFunded: number; // how far the goal still is from being met
-  percent: number; // 0..1, funding progress toward the goal
-};
-
-const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
-
-/**
- * Goal progress for one category in one month, mirroring YNAB 4's three goal
- * types. `budgeted` and `available` are the same figures computeBudgetMonth
- * already produces for the category, so this only adds the goal math on top.
- *
- * - MF (budget this much every month): judged against what is budgeted this
- *   month alone, no memory of prior months.
- * - TB (get the balance to X): judged against the month-end balance, so money
- *   already sitting in the category counts, not just this month's budgeting.
- * - TBD (get the balance to X by date): the same as TB but the remaining gap
- *   is spread evenly over the months left, including the target month itself.
- */
-export function computeCategoryGoal(args: {
-  type: GoalType;
-  target: number; // dollars
-  targetMonth: string | null; // "YYYY-MM", required for TBD
-  budgeted: number; // dollars, this month
-  available: number; // dollars, this month's month-end balance
-  currentMonth: string; // "YYYY-MM"
-}): CategoryGoal {
-  const { type, targetMonth, currentMonth } = args;
-  const target = toCents(args.target);
-  const budgeted = toCents(args.budgeted);
-  const available = toCents(args.available);
-
-  let neededThisMonth: number;
-  let underFunded: number;
-  let percent: number;
-
-  if (type === "MF") {
-    neededThisMonth = target;
-    underFunded = Math.max(0, target - budgeted);
-    percent = target > 0 ? clamp01(budgeted / target) : 0;
-  } else if (type === "TB") {
-    // The balance before this month's budgeting is what the prior months left
-    // behind, which is what still needs covering to hit the target today.
-    const balanceBefore = available - budgeted;
-    neededThisMonth = Math.max(0, target - balanceBefore);
-    underFunded = Math.max(0, target - available);
-    percent = target > 0 ? clamp01(available / target) : 0;
-  } else {
-    // TBD: spread the remaining need across every month up to and including
-    // the target month. A target month already in the past leaves one month
-    // to close the whole gap rather than dividing by zero or a negative span.
-    const monthsLeft = Math.max(
-      1,
-      monthIndex(targetMonth ?? currentMonth) - monthIndex(currentMonth) + 1
-    );
-    const balanceBefore = available - budgeted;
-    neededThisMonth = Math.round(Math.max(0, (target - balanceBefore) / monthsLeft));
-    underFunded = Math.max(0, neededThisMonth - budgeted);
-    percent = target > 0 ? clamp01(available / target) : 0;
-  }
-
-  return {
-    type,
-    target: fromCents(target),
-    targetMonth,
-    neededThisMonth: fromCents(Math.round(neededThisMonth)),
-    underFunded: fromCents(Math.round(underFunded)),
-    percent,
   };
 }
 

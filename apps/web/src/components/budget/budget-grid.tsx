@@ -44,7 +44,6 @@ export function BudgetGrid({
     setBudgeted,
     moveMoney,
     setConfined,
-    setCategoryGoal,
     setCategoryHidden,
     isMoving,
     moveError,
@@ -207,9 +206,9 @@ export function BudgetGrid({
 
         {selected && (
           <CategoryInspector
-            // Keyed so the panel's own drafts, the move direction and the goal
-            // editor, reset when a different category is selected rather than
-            // carrying the previous one's values over.
+            // Keyed so the panel's own drafts, such as the move direction, reset
+            // when a different category is selected rather than carrying the
+            // previous one's values over.
             key={selected.id}
             budgetId={budgetId}
             month={dbMonth}
@@ -222,7 +221,6 @@ export function BudgetGrid({
               available: selected.available,
               overspendKind: selected.overspendKind,
               confined: selected.confined,
-              goal: selected.goal,
             }}
             sources={moveSources(visibleGroups, selectedId)}
             onSetBudgeted={(amount) => setBudgeted(selected.id, amount)}
@@ -234,7 +232,6 @@ export function BudgetGrid({
               )
             }
             onSetConfined={(confined) => setConfined(selected.id, confined)}
-            onSetGoal={(goal) => setCategoryGoal(selected.id, goal)}
             onHide={() => {
               setCategoryHidden(selected.id, true);
               clearSelection();

@@ -96,13 +96,6 @@ export function isSpecialCategoryId(id: string): boolean {
 }
 
 /**
- * YNAB 4's three goal types: TB (target balance), TBD (target balance by
- * date) and MF (monthly funding).
- */
-export const GOAL_TYPES = ["TB", "TBD", "MF"] as const;
-export type GoalType = typeof GOAL_TYPES[number];
-
-/**
  * Where a category's negative balance goes at month end. YNAB 4 takes all
  * overspending, cash or credit card, out of next month's To-be-Budgeted and
  * resets the category, unless it is confined (the red arrow), in which case

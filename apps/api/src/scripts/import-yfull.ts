@@ -71,7 +71,7 @@ export interface ImportOptions {
    * Also undo every edit made in znab: sort order and the fields YNAB carries
    * that the plain import leaves alone are overwritten, and rows YNAB does not
    * know are deleted. Requires overwrite. Settings that exist only in znab
-   * (goals, Master Budgets, the household split) are kept.
+   * (Master Budgets, the household split) are kept.
    */
   mirror?: boolean;
 }

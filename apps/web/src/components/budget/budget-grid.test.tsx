@@ -16,7 +16,6 @@ const cat = (id: number, name: string, budgeted: number, activity: number) => ({
   available: budgeted + activity,
   overspendKind: null,
   confined: false,
-  goal: null,
 });
 
 const monthBudget = {

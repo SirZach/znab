@@ -11,11 +11,8 @@ import { MoneyInput } from "@/components/common/money-input";
 import { SegmentedControl } from "@/components/common/segmented-control";
 import { SidePanelSection } from "@/components/common/side-panel-section";
 import { StatRow } from "@/components/common/stat-row";
-import { GoalSection, type CategoryGoal, type GoalInput } from "@/components/budget/goal-section";
 import { HistorySection } from "@/components/budget/history-section";
 import { SpentSection } from "@/components/budget/spent-section";
-
-export type { CategoryGoal } from "@/components/budget/goal-section";
 
 export type InspectedCategory = {
   id: number;
@@ -26,7 +23,6 @@ export type InspectedCategory = {
   available: number;
   overspendKind: OverspendKind;
   confined: boolean;
-  goal: CategoryGoal | null;
 };
 
 export type MoveSource = { id: number; name: string; groupName: string; available: number };
@@ -36,11 +32,11 @@ type MoveDirection = "in" | "out";
 
 /**
  * YNAB 4's right-hand panel for the selected category: where it stands this
- * month, its goal, the Quick Budget shortcuts, moving money either direction,
- * recent history, and whether overspending is confined here. While
- * `showSpent` is on, the transactions behind this month's Spent open under it.
- * `readOnly` keeps only what can be read: the standing, the goal's progress and
- * the history, with none of the controls that change the budget.
+ * month, the Quick Budget shortcuts, moving money either direction, recent
+ * history, and whether overspending is confined here. While `showSpent` is on,
+ * the transactions behind this month's Spent open under it. `readOnly` keeps
+ * only what can be read: the standing and the history, with none of the
+ * controls that change the budget.
  */
 export function CategoryInspector({
   budgetId,
@@ -50,7 +46,6 @@ export function CategoryInspector({
   onSetBudgeted,
   onMoveMoney,
   onSetConfined,
-  onSetGoal,
   onHide,
   isMoving,
   moveError,
@@ -66,7 +61,6 @@ export function CategoryInspector({
   onSetBudgeted: (amount: number) => void;
   onMoveMoney: (otherCategoryId: number, amount: number, direction: MoveDirection) => void;
   onSetConfined: (confined: boolean) => void;
-  onSetGoal: (goal: GoalInput) => void;
   onHide: () => void;
   isMoving: boolean;
   moveError: string | null;
@@ -110,9 +104,6 @@ export function CategoryInspector({
     { label: "Average spent", amount: quick?.averageSpent },
     { label: "Balance to zero", amount: quick?.balanceToZero },
   ];
-  if (category.goal) {
-    quickActions.push({ label: "Goal for this month", amount: category.goal.neededThisMonth });
-  }
 
   return (
     // A panel beside the grid on a desktop. A phone has no room beside it, so
@@ -179,16 +170,6 @@ export function CategoryInspector({
           )}
         </dl>
       </div>
-
-      {/* Read-only, a goal is shown only when there is one to show progress on */}
-      {(!readOnly || category.goal) && (
-        <GoalSection
-          goal={category.goal}
-          onSetGoal={onSetGoal}
-          month={month}
-          readOnly={readOnly}
-        />
-      )}
 
       {!readOnly && (
         <>

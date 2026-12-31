@@ -41,7 +41,6 @@ const rent = {
   available: 100,
   overspendKind: null,
   confined: false,
-  goal: null,
 };
 
 const openBudget = (budgetId: number, overrides: Fixtures = {}) =>

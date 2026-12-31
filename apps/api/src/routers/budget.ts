@@ -5,8 +5,6 @@ import { router, protectedProcedure, budgetProcedure } from "../trpc";
 import { budgets, monthlyBudgets, categories } from "@znab/db";
 import {
   fromCents,
-  GOAL_TYPES,
-  type GoalType,
   moneySchema,
   roundMoney,
   setBudgetedSchema,
@@ -22,14 +20,12 @@ import { isoDateSchema } from "../lib/input";
 import {
   computeBudgetMonth,
   computeQuickBudget,
-  computeCategoryGoal,
   monthIndex,
   monthFromIndex,
-  type CategoryGoal,
 } from "../lib/budget-math";
 
 // Re-exported so the web client keeps importing these from the router it calls.
-export type { MonthSummary, CategoryMonth, CategoryGoal } from "../lib/budget-math";
+export type { MonthSummary, CategoryMonth } from "../lib/budget-math";
 
 export const budgetRouter = router({
   // List all budgets for the current user
@@ -94,12 +90,11 @@ export const budgetRouter = router({
           with: { group: { columns: { name: true } } },
         }),
       ]);
-      const currentMonth = input.month.slice(0, 7);
       const { summary, categories } = computeBudgetMonth({
         activity,
         income,
         budgeted: budgetedRows,
-        targetMonth: currentMonth,
+        targetMonth: input.month.slice(0, 7),
       });
 
       return {
@@ -108,26 +103,13 @@ export const budgetRouter = router({
           ...group,
           categories: group.categories.map((cat) => {
             const cm = categories.get(cat.id);
-            const budgeted = cm?.budgeted ?? 0;
-            const available = cm?.available ?? 0;
-            const goal: CategoryGoal | null = cat.goalType
-              ? computeCategoryGoal({
-                  type: cat.goalType as GoalType,
-                  target: parseFloat(cat.goalTarget ?? "0"),
-                  targetMonth: cat.goalTargetMonth ? cat.goalTargetMonth.slice(0, 7) : null,
-                  budgeted,
-                  available,
-                  currentMonth,
-                })
-              : null;
             return {
               ...cat,
-              budgeted,
+              budgeted: cm?.budgeted ?? 0,
               activity: cm?.activity ?? 0,
-              available,
+              available: cm?.available ?? 0,
               overspendKind: cm?.overspendKind ?? null,
               confined: cm?.confined ?? false,
-              goal,
             };
           }),
         })),
@@ -283,48 +265,8 @@ export const budgetRouter = router({
       );
     }),
 
-  // Set, change or clear a category's YNAB 4 goal. Clearing the type clears the
-  // target and target month with it, so a category never keeps a stale goal.
-  setCategoryGoal: budgetProcedure
-    .input(
-      z.object({
-        categoryId: z.number().int().positive(),
-        goalType: z.enum(GOAL_TYPES).nullable(),
-        target: moneySchema.positive().optional(),
-        targetMonth: isoDateSchema.optional(),
-      })
-    )
-    .mutation(async ({ ctx, input }) => {
-      await assertIdsInBudget(ctx.db, input.budgetId, { categoryId: input.categoryId });
-
-      if (input.goalType !== null) {
-        if (!input.target) {
-          throw new TRPCError({
-            code: "BAD_REQUEST",
-            message: "A goal needs a positive target amount",
-          });
-        }
-        if (input.goalType === "TBD" && !input.targetMonth) {
-          throw new TRPCError({
-            code: "BAD_REQUEST",
-            message: "A target-by-date goal needs a target month",
-          });
-        }
-      }
-
-      await ctx.db
-        .update(categories)
-        .set({
-          goalType: input.goalType,
-          goalTarget: input.goalType ? String(input.target) : null,
-          goalTargetMonth: input.goalType === "TBD" ? (input.targetMonth ?? null) : null,
-          updatedAt: new Date(),
-        })
-        .where(and(eq(categories.id, input.categoryId), eq(categories.budgetId, input.budgetId)));
-    }),
-
   // A category's budgeted/spent history for the N months ending at (and
-  // including) the given month, oldest first. Powers the goal progress chart:
+  // including) the given month, oldest first. Powers the spending chart:
   // months with no activity or budgeting still appear, at zero, so the series
   // stays continuous.
   categoryHistory: budgetProcedure

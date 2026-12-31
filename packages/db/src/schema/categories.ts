@@ -2,8 +2,7 @@ import {
   pgTable, serial, text, timestamp, integer, boolean, numeric, date, unique, check,
 } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
-import { GOAL_TYPES } from "@znab/shared";
-import { CATEGORY_TYPES, oneOf } from "./checks";
+import { CATEGORY_TYPES, GOAL_TYPES, oneOf } from "./checks";
 import { budgets } from "./budgets";
 import { monthlyBudgets } from "./monthly-budgets";
 import { transactions } from "./transactions";
@@ -43,11 +42,9 @@ export const categories = pgTable("categories", {
   name: text("name").notNull(),
   type: text("type").notNull().default("OUTFLOW"),
   sortOrder: integer("sort_order").notNull().default(0),
-  // YNAB 4 category goals, all null when a category has no goal set.
-  // null | "TB" (Target Category Balance) | "TBD" (Target Balance by Date) | "MF" (Monthly Funding)
+  // No longer read or written: znab dropped category goals
   goalType: text("goal_type"),
   goalTarget: numeric("goal_target", { precision: 12, scale: 2 }),
-  // First of month, only meaningful for TBD.
   goalTargetMonth: date("goal_target_month"),
   deletedAt: timestamp("deleted_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),

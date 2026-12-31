@@ -3,8 +3,8 @@
  * transaction as the write so the two commit or roll back together. It covers
  * transactions (transfer pairs included), allocations, scheduled transactions,
  * accounts and category deletes. Not covered: payee merge, which repoints
- * transactions to the kept payee; category create, rename, move, hide and
- * goals; category groups; split parts, which only the importer writes; and the
+ * transactions to the kept payee; category create, rename, move and hide;
+ * category groups; split parts, which only the importer writes; and the
  * opening-balance category account create can make. The YNAB 4 importer never
  * comes through here; what it writes is YNAB's history, not a change made in
  * znab.

@@ -99,6 +99,13 @@
       "when": 1794438179140,
       "tag": "0013_payee_autofill_income",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798679382968,
+      "tag": "0014_drop_transaction_flag_color",
+      "breakpoints": true
     }
   ]
 }

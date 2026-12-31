@@ -18,6 +18,3 @@ export const OVERSPENDING_HANDLING = ["Confined", "AffectsBuffer"] as const;
 
 /** What an audit log row records happening to the row it names. */
 export const AUDIT_ACTIONS = ["create", "update", "delete"] as const;
-
-/** The flag colors the unused `transactions.flag_color` column still holds. */
-export const FLAG_COLORS = ["Red", "Orange", "Yellow", "Green", "Blue", "Purple"] as const;

@@ -13,15 +13,21 @@ export type HouseholdSplit = {
   masterTotal: number;
   leftOver: number;
   saving: number;
-  partnerLeftOver: number;
+  /** What each person puts in savings. Together they come to `saving`. */
+  primarySaving: number;
+  partnerSaving: number;
+  /** What each person has once they have saved: the same, where it can be. */
   primaryLeftOver: number;
+  partnerLeftOver: number;
 };
 
 /**
- * All dollars. Sums are taken in whole cents so they stay exact; the saving is
- * a percentage and may land between cents, which is kept so the primary's
- * share is exact too, and only rounded where it is shown. The whole saving
- * comes out of the primary's share.
+ * All dollars, worked in whole cents since these are amounts to type into a
+ * budget. The household saves a percentage of what is left over, and nothing
+ * in a month that spends more than it earns. Each person saves whatever leaves
+ * them both with half of the rest. Someone with less than that half to begin
+ * with saves nothing and keeps what they have, and the other saves it all; no
+ * money moves between the two. The primary keeps an odd cent.
  */
 export function computeHouseholdSplit(args: {
   primary: SplitPerson;
@@ -32,16 +38,21 @@ export function computeHouseholdSplit(args: {
   const incomeTotal = toCents(primary.income) + toCents(partner.income);
   const masterTotal = toCents(primary.master) + toCents(partner.master);
   const leftOver = incomeTotal - masterTotal;
-  const saving = (leftOver * savingsPercent) / 100;
-  const partnerLeftOver = toCents(partner.income) - toCents(partner.master);
-  const primaryLeftOver = leftOver - (saving + partnerLeftOver);
+  const saving = Math.round((Math.max(leftOver, 0) * savingsPercent) / 100);
+
+  const half = Math.floor((leftOver - saving) / 2);
+  const partnerOwn = toCents(partner.income) - toCents(partner.master);
+  const partnerSaving = Math.min(Math.max(partnerOwn - half, 0), saving);
+  const partnerLeftOver = partnerOwn - partnerSaving;
 
   return {
     incomeTotal: fromCents(incomeTotal),
     masterTotal: fromCents(masterTotal),
     leftOver: fromCents(leftOver),
     saving: fromCents(saving),
+    primarySaving: fromCents(saving - partnerSaving),
+    partnerSaving: fromCents(partnerSaving),
+    primaryLeftOver: fromCents(leftOver - saving - partnerLeftOver),
     partnerLeftOver: fromCents(partnerLeftOver),
-    primaryLeftOver: fromCents(primaryLeftOver),
   };
 }

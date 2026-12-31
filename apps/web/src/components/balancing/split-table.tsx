@@ -5,15 +5,19 @@ import { cn } from "@/lib/utils";
 export type MonthSplit = Extract<HouseholdSplitOutputs["month"], { configured: true }>;
 
 /**
- * Each budget's income and master budgets for the month, then what is left to
- * split. The share belonging to `budgetId`, the budget being worked on, stands out.
+ * Each budget's income and master budgets for the month, then what each has to
+ * save for both to end up with the same left over. The lines for `budgetId`, the
+ * budget being worked on, stand out.
  */
 export function SplitTable({ split, budgetId }: { split: MonthSplit; budgetId: number }) {
+  const { primary, partner } = split;
   const summary: [label: string, amount: number, budgetId?: number][] = [
     ["Amount Left Over", split.leftOver],
     [`Saving (${split.savingsPercent}%)`, split.saving],
-    [`${split.primary.name} Amount Left Over`, split.primaryLeftOver, split.primary.budgetId],
-    [`${split.partner.name} Amount Left Over`, split.partnerLeftOver, split.partner.budgetId],
+    [`${primary.name} to Savings`, split.primarySaving, primary.budgetId],
+    [`${partner.name} to Savings`, split.partnerSaving, partner.budgetId],
+    [`${primary.name} After Saving`, split.primaryLeftOver, primary.budgetId],
+    [`${partner.name} After Saving`, split.partnerLeftOver, partner.budgetId],
   ];
 
   return (
@@ -32,7 +36,7 @@ export function SplitTable({ split, budgetId }: { split: MonthSplit; budgetId: n
           </tr>
         </thead>
         <tbody>
-          {[split.primary, split.partner].map((p) => (
+          {[primary, partner].map((p) => (
             <tr key={p.budgetId}>
               <td className="whitespace-normal">{p.name}</td>
               <td data-numeric="">

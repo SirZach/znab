@@ -33,7 +33,7 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
         navigateFallbackDenylist: [/^\/trpc\//, /^\/health/, /^\/export\//],
         cleanupOutdatedCaches: true,
-        // The main bundle is ~1.5MB; the default 2MiB cap would silently drop it.
+        // Headroom over the default 2MiB, past which a bundle is silently left out.
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
     }),

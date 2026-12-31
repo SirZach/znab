@@ -1,9 +1,11 @@
 import { Fragment, useCallback, useRef, useState } from "react";
 import { CategoryInspector } from "@/components/budget/category-inspector";
 import { BulkBudgetPanel } from "@/components/budget/bulk-budget-panel";
+import { HouseholdPanel } from "@/components/balancing/household-panel";
 import { CenteredMessage } from "@/components/common/centered-message";
 import { useBudgetPage } from "@/hooks/useBudgetPage";
 import { useCollapsedGroups } from "@/hooks/useCollapsedGroups";
+import { useHouseholdSplit } from "@/hooks/useHouseholdSplit";
 import { useIsMobile } from "@/hooks/use-mobile";
 import {
   bulkRows,
@@ -47,6 +49,8 @@ export function BudgetGrid({
     isMoving,
     moveError,
   } = useBudgetPage({ budgetId, month: dbMonth });
+  const household = useHouseholdSplit({ budgetId, month: dbMonth });
+  const [showHousehold, setShowHousehold] = useState(false);
   const [showHidden, setShowHidden] = useState(false);
   const { collapsed, toggleGroup } = useCollapsedGroups(budgetId);
   const [selection, setSelection] = useState<RowSelection<number>>(emptySelection);
@@ -128,9 +132,23 @@ export function BudgetGrid({
         )}
       </div>
 
-      {/* Budget table, with the selected category's panel alongside */}
-      <div className="flex-1 flex min-h-0">
-      <div className="flex-1 overflow-y-auto">
+      {/* Budget table, with the selected category's panel alongside. The
+          household split sits over that panel, so it stays in view while
+          budgeting; short of a wide screen it runs across the top instead. */}
+      <div className="flex-1 grid min-h-0 grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_minmax(0,1fr)]">
+        {household.settings && (
+          <HouseholdPanel
+            budgetId={budgetId}
+            settings={household.settings}
+            configured={household.configured}
+            split={household.split}
+            error={household.error}
+            open={showHousehold}
+            onToggle={() => setShowHousehold((v) => !v)}
+            className="col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:w-80"
+          />
+        )}
+      <div className="col-start-1 row-start-2 overflow-y-auto lg:row-span-2 lg:row-start-1">
         <table className="w-full text-sm">
           <thead className="sticky top-0 bg-background border-b border-border z-10">
             <tr className="text-muted-foreground">

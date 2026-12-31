@@ -48,6 +48,8 @@ const monthBudget = {
 };
 
 const fixtures = {
+  "householdSplit.settings": { primaryBudgetId: null, partnerBudgetId: null, budgets: [] },
+  "householdSplit.month": { configured: false },
   "budget.monthBudget": monthBudget,
   "budget.quickBudget": null,
   "budget.categoryHistory": [],

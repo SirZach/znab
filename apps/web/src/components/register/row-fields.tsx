@@ -4,7 +4,6 @@ import { Command, CommandEmpty, CommandInput, CommandList } from "@ui-sdk/react/
 import { Popover, PopoverContent, PopoverTrigger } from "@ui-sdk/react/popover";
 import { MoneyInput } from "@/components/common/money-input";
 import { UnderlineInput } from "@/components/common/underline-input";
-import { FlagCell } from "@/components/register/flag-cell";
 import { PayeePicker } from "@/components/common/payee-picker";
 import { DateEntryInput } from "@/components/common/date-entry-input";
 import { useSearchPicker } from "@/hooks/useSearchPicker";
@@ -31,7 +30,7 @@ export type RegisterRowLocks = {
 const lockedClass = "flex items-center gap-1.5 text-muted-foreground";
 
 /**
- * The editable cells of a register row: flag, date, check number, payee,
+ * The editable cells of a register row: date, check number, payee,
  * category, memo, outflow and inflow. Shared so the add row and the row being
  * edited cannot drift apart. The row itself, its two trailing cells and its draft belong to
  * the caller, which is what keeps the three stacked tables' columns lined up.
@@ -134,16 +133,10 @@ export function RegisterRowFields({
 
   return (
     <>
-      <FlagCell
-        value={fields.flagColor}
-        onSelect={(flagColor) => onChange({ flagColor })}
-        tabIndex={tab(0)}
-      />
-
       <td className="px-6 py-2">
         <DateEntryInput
           ref={dateInputRef}
-          tabIndex={tab(1)}
+          tabIndex={tab(0)}
           // A row opened for editing starts where the add row does, not in the
           // memo, which Tab never reaches.
           autoFocus={autoFocus}
@@ -166,7 +159,7 @@ export function RegisterRowFields({
             payees={payees}
             payeeId={fields.payeeId}
             payeeName={fields.payeeName}
-            tabIndex={tab(2)}
+            tabIndex={tab(1)}
             onPick={(p) => {
               // YNAB 4 prefills the rest of the row from what this payee
               // usually uses. A brand new payee skips this entirely, since
@@ -223,7 +216,7 @@ export function RegisterRowFields({
                 <button
                   type="button"
                   ref={categoryTriggerRef}
-                  tabIndex={tab(3)}
+                  tabIndex={tab(2)}
                   role="combobox"
                   aria-expanded={categoryOpen}
                   // A value shown as a field, not the theme's popover-trigger button.
@@ -317,7 +310,7 @@ export function RegisterRowFields({
             <MoneyInput
               variant="underline"
               ref={column.ref}
-              tabIndex={tab(5 + i)}
+              tabIndex={tab(3 + i)}
               aria-label={column.label}
               value={column.value}
               onChange={(e) => column.set(e.target.value)}

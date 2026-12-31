@@ -12,7 +12,6 @@ const row: CsvTransactionRow = {
   memo: null,
   amount: "-1234.50",
   cleared: "Cleared",
-  flag: null,
   splitIndex: 0,
   splitCount: 0,
 };
@@ -44,7 +43,7 @@ test("formatMoney writes whole cents the way the app shows money", () => {
 describe("csvLine", () => {
   test("an outflow goes in the outflow column, positive, with the cleared letter", () => {
     expect(csvLine(row)).toBe(
-      'Checking,2025-03-01,Corner Grocer,Everyday,Groceries,,"$1,234.50",$0.00,C,'
+      'Checking,2025-03-01,Corner Grocer,Everyday,Groceries,,"$1,234.50",$0.00,C'
     );
   });
 
@@ -57,9 +56,8 @@ describe("csvLine", () => {
         category: null,
         categoryYnabId: IMMEDIATE_INCOME,
         cleared: "Reconciled",
-        flag: "Red",
       })
-    ).toBe('Checking,2025-03-01,Corner Grocer,Income,Income for this month,,$0.00,"$2,000.00",R,Red');
+    ).toBe('Checking,2025-03-01,Corner Grocer,Income,Income for this month,,$0.00,"$2,000.00",R');
   });
 
   test("a split line says which part of the split it is", () => {
@@ -73,7 +71,7 @@ describe("csvLine", () => {
 test("transactionsCsv writes a header and CRLF-terminated lines", () => {
   const csv = transactionsCsv([row]);
   const lines = csv.split("\r\n");
-  expect(lines[0]).toBe("Account,Date,Payee,Category Group,Category,Memo,Outflow,Inflow,Cleared,Flag");
+  expect(lines[0]).toBe("Account,Date,Payee,Category Group,Category,Memo,Outflow,Inflow,Cleared");
   expect(lines).toHaveLength(3);
   expect(lines[2]).toBe("");
 });

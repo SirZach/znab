@@ -23,7 +23,6 @@ function row(over: Record<string, unknown>) {
     categoryId: null,
     category: null,
     memo: null,
-    flagColor: null,
     cleared: "Uncleared",
     isSplit: false,
     isTransfer: false,

@@ -109,7 +109,6 @@ describe("unsaveableReason", () => {
     payeeName: "",
     categoryId: null,
     memo: "",
-    flagColor: null,
     outflow: "12.00",
     inflow: "",
     ...over,

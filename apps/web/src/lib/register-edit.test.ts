@@ -6,7 +6,6 @@ import {
   buildTransactionUpdate,
   emptyFields,
   fieldsFrom,
-  flagColorOf,
   isReconciled,
   locksFor,
   SPLIT_NOTE,
@@ -21,7 +20,7 @@ const fields = (over: Partial<RegisterFields> = {}): RegisterFields => ({
   payeeName: "Grocer",
   categoryId: 100,
   memo: "",
-  flagColor: null,
+ 
   outflow: "12.50",
   inflow: "",
   ...over,
@@ -45,14 +44,6 @@ describe("isReconciled", () => {
   });
 });
 
-describe("flagColorOf", () => {
-  test("keeps a known colour and drops anything else", () => {
-    expect(flagColorOf("Red")).toBe("Red");
-    expect(flagColorOf("Teal")).toBeNull();
-    expect(flagColorOf(null)).toBeNull();
-  });
-});
-
 describe("fieldsFrom", () => {
   test("seeds the editor from a stored row at local midnight", () => {
     const seeded = fieldsFrom({
@@ -61,21 +52,19 @@ describe("fieldsFrom", () => {
       payee: { name: "Grocer" },
       categoryId: 100,
       memo: null,
-      flagColor: "Blue",
       amount: "-12.50",
     });
     expect(seeded.date?.getDate()).toBe(1);
     expect(seeded).toMatchObject({
       payeeName: "Grocer",
       memo: "",
-      flagColor: "Blue",
       outflow: "12.50",
       inflow: "",
     });
   });
 
   test("seeds income, which has no category row, from its ynab id", () => {
-    const base = { date: "2026-10-01", payeeId: null, payee: null, categoryId: null, memo: null, flagColor: null, amount: "2500" };
+    const base = { date: "2026-10-01", payeeId: null, payee: null, categoryId: null, memo: null, amount: "2500" };
     expect(fieldsFrom({ ...base, categoryYnabId: DEFERRED_INCOME }).categoryId).toBe(DEFERRED_INCOME);
     expect(fieldsFrom({ ...base, categoryYnabId: "Category/abc" }).categoryId).toBeNull();
   });

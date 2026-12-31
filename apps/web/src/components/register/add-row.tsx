@@ -68,7 +68,7 @@ export function AddRow({
                 className="text-xs px-2 py-1"
                 onClick={onCancel}
                 disabled={isSaving}
-                tabIndex={FIRST_STOP + 8}
+                tabIndex={FIRST_STOP + 6}
               >
                 Cancel
               </ActionButton>
@@ -76,7 +76,7 @@ export function AddRow({
                 className="text-xs px-2 py-1"
                 onClick={onSave}
                 disabled={isSaving}
-                tabIndex={FIRST_STOP + 7}
+                tabIndex={FIRST_STOP + 5}
               >
                 Save
               </ActionButton>

@@ -111,8 +111,8 @@ describe("mirror only fields", () => {
   const d = data({
     accounts: [{ entityId: "acc1", sortableIndex: 0, note: "hi" }],
     transactions: [
-      { entityId: "t1", accountId: "acc1", amount: -5, date: "2025-01-01", flag: "Red" },
-      { entityId: "t2", accountId: "acc1", amount: -5, date: "2025-01-01", flag: "Teal" },
+      { entityId: "t1", accountId: "acc1", amount: -5, date: "2025-01-01" },
+      { entityId: "t2", accountId: "acc1", amount: -5, date: "2025-01-01" },
       { entityId: "t3", accountId: "accMissing", amount: -5, date: "2025-01-01" },
     ],
     scheduledTransactions: [
@@ -121,17 +121,15 @@ describe("mirror only fields", () => {
     ],
   });
 
-  test("a plain import leaves note, flag and pinned day to znab", () => {
+  test("a plain import leaves note and pinned day to znab", () => {
     expect("note" in accountRows(d, plain)[0]!).toBe(false);
     const txns = transactionRows(d, plain, refs);
     expect(txns.map((t) => t.ynabId)).toEqual(["t1", "t2"]);
-    expect(txns.some((t) => "flagColor" in t)).toBe(false);
     expect(scheduledTransactionRows(d, plain, refs).some((s) => "anchorDay" in s)).toBe(false);
   });
 
-  test("a mirror takes them from YNAB, dropping a flag outside the vocabulary", () => {
+  test("a mirror takes them from YNAB", () => {
     expect(accountRows(d, mirror)[0]!.note).toBe("hi");
-    expect(transactionRows(d, mirror, refs).map((t) => t.flagColor)).toEqual(["Red", null]);
     const sched = scheduledTransactionRows(d, mirror, refs);
     expect(sched.map((s) => s.anchorDay)).toEqual([null, null]);
     // A 0 start day means none, and only TwiceAMonth carries one at all

@@ -1,5 +1,4 @@
 import type { inferRouterOutputs } from "@trpc/server";
-import type { GoalType } from "@znab/shared";
 import { invalidateBudgeting } from "@/lib/invalidate";
 import { trpc, type AppRouter } from "@/trpc";
 
@@ -30,9 +29,6 @@ export function useBudgetPage({
   const overspendingMutation = trpc.budget.setOverspendingHandling.useMutation({
     onSuccess: invalidateBudget,
   });
-  const goalMutation = trpc.budget.setCategoryGoal.useMutation({
-    onSuccess: invalidateBudget,
-  });
   const hiddenMutation = trpc.budget.setCategoryHidden.useMutation({
     onSuccess: invalidateBudget,
   });
@@ -56,17 +52,6 @@ export function useBudgetPage({
     overspendingMutation.mutate({ budgetId, month, categoryId, confined });
   }
 
-  function setCategoryGoal(
-    categoryId: number,
-    goal: {
-      goalType: GoalType | null;
-      target?: number;
-      targetMonth?: string;
-    }
-  ) {
-    goalMutation.mutate({ budgetId, categoryId, ...goal });
-  }
-
   function setCategoryHidden(categoryId: number, hidden: boolean) {
     hiddenMutation.mutate({ budgetId, categoryId, hidden });
   }
@@ -79,10 +64,8 @@ export function useBudgetPage({
     setBudgeted,
     moveMoney,
     setConfined,
-    setCategoryGoal,
     setCategoryHidden,
     isMoving: moveMutation.isPending,
     moveError: moveMutation.error?.message ?? null,
-    goalError: goalMutation.error?.message ?? null,
   };
 }

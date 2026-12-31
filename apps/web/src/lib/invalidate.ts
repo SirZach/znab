@@ -29,7 +29,7 @@ export function invalidateMoney(utils: InvalidateUtils) {
 }
 
 /**
- * After a budgeting write (budgeted, moves, goals, overspending, hidden). It
+ * After a budgeting write (budgeted, moves, overspending, hidden). It
  * touches no transaction, so only the budget and the household split, which
  * reads what was budgeted, go stale.
  */

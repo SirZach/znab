@@ -7,7 +7,7 @@
 # the source of truth and the import overwrites znab's copy of both budgets.
 # It runs as a mirror (YNAB_MIRROR=1): while the timer runs, every edit made in
 # znab to these budgets, rows created there included, is wiped on each import.
-# Goals, Master Budgets and the household split are kept.
+# Master Budgets and the household split are kept.
 # Once znab takes over, stop it for good:
 #
 #   mkdir -p ~/.config/znab && touch ~/.config/znab/ynab4-retired

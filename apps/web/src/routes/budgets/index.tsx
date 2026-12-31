@@ -37,14 +37,6 @@ function BudgetListPage() {
             </LinkCard>
           ))}
         </div>
-
-        <LinkCard
-          to="/budgets/balancing"
-          className="flex items-center justify-between"
-        >
-          <span className="font-medium text-card-foreground">Household Balancing</span>
-          <span className="text-muted-foreground text-sm">→</span>
-        </LinkCard>
       </div>
     </div>
   );

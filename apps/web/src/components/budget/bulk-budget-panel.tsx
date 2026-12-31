@@ -29,7 +29,7 @@ export function BulkBudgetPanel({
   }
 
   return (
-    <SidePanel>
+    <SidePanel className="col-start-2 row-start-2">
       <SidePanelHeader
         title={`${categories.length} categories selected`}
         subtitle={`${formatCurrency(total)} budgeted between them`}

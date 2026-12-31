@@ -117,7 +117,7 @@ export function CategoryInspector({
   return (
     // A panel beside the grid on a desktop. A phone has no room beside it, so
     // there it covers the whole screen, and the grid underneath keeps its place.
-    <aside className="fixed inset-0 z-40 bg-card overflow-y-auto md:static md:z-auto md:w-80 md:shrink-0 md:border-l md:border-border">
+    <aside className="fixed inset-0 z-40 bg-card overflow-y-auto md:static md:z-auto md:col-start-2 md:row-start-2 md:w-80 md:border-l md:border-border">
       <div className="flex items-start justify-between gap-2 px-4 py-3 border-b border-border">
         <IconButton onClick={onClose} aria-label="Back to the budget" className="-ml-2 md:hidden">
           <ChevronLeft size={20} />

@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BudgetsIndexRouteImport } from './routes/budgets/index'
 import { Route as BudgetsBudgetIdRouteImport } from './routes/budgets/$budgetId'
-import { Route as BudgetsBalancingRouteImport } from './routes/budgets/balancing'
 import { Route as BudgetsBudgetIdIndexRouteImport } from './routes/budgets/$budgetId/index'
 import { Route as BudgetsBudgetIdPayeesRouteImport } from './routes/budgets/$budgetId/payees'
 import { Route as BudgetsBudgetIdAccountsIndexRouteImport } from './routes/budgets/$budgetId/accounts/index'
@@ -36,11 +35,6 @@ const BudgetsIndexRoute = BudgetsIndexRouteImport.update({
 const BudgetsBudgetIdRoute = BudgetsBudgetIdRouteImport.update({
   id: '/budgets/$budgetId',
   path: '/budgets/$budgetId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BudgetsBalancingRoute = BudgetsBalancingRouteImport.update({
-  id: '/budgets/balancing',
-  path: '/budgets/balancing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BudgetsBudgetIdIndexRoute = BudgetsBudgetIdIndexRouteImport.update({
@@ -99,7 +93,6 @@ const BudgetsBudgetIdScheduledIndexRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/budgets/$budgetId': typeof BudgetsBudgetIdRouteWithChildren
-  '/budgets/balancing': typeof BudgetsBalancingRoute
   '/budgets/': typeof BudgetsIndexRoute
   '/budgets/$budgetId/payees': typeof BudgetsBudgetIdPayeesRoute
   '/budgets/$budgetId/': typeof BudgetsBudgetIdIndexRoute
@@ -113,7 +106,6 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/budgets/balancing': typeof BudgetsBalancingRoute
   '/budgets': typeof BudgetsIndexRoute
   '/budgets/$budgetId/payees': typeof BudgetsBudgetIdPayeesRoute
   '/budgets/$budgetId': typeof BudgetsBudgetIdIndexRoute
@@ -129,7 +121,6 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/budgets/$budgetId': typeof BudgetsBudgetIdRouteWithChildren
-  '/budgets/balancing': typeof BudgetsBalancingRoute
   '/budgets/': typeof BudgetsIndexRoute
   '/budgets/$budgetId/payees': typeof BudgetsBudgetIdPayeesRoute
   '/budgets/$budgetId/': typeof BudgetsBudgetIdIndexRoute
@@ -146,7 +137,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/budgets/$budgetId'
-    | '/budgets/balancing'
     | '/budgets/'
     | '/budgets/$budgetId/payees'
     | '/budgets/$budgetId/'
@@ -160,7 +150,6 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/budgets/balancing'
     | '/budgets'
     | '/budgets/$budgetId/payees'
     | '/budgets/$budgetId'
@@ -175,7 +164,6 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/budgets/$budgetId'
-    | '/budgets/balancing'
     | '/budgets/'
     | '/budgets/$budgetId/payees'
     | '/budgets/$budgetId/'
@@ -191,7 +179,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BudgetsBudgetIdRoute: typeof BudgetsBudgetIdRouteWithChildren
-  BudgetsBalancingRoute: typeof BudgetsBalancingRoute
   BudgetsIndexRoute: typeof BudgetsIndexRoute
 }
 
@@ -216,13 +203,6 @@ declare module '@tanstack/react-router' {
       path: '/budgets/$budgetId'
       fullPath: '/budgets/$budgetId'
       preLoaderRoute: typeof BudgetsBudgetIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/budgets/balancing': {
-      id: '/budgets/balancing'
-      path: '/budgets/balancing'
-      fullPath: '/budgets/balancing'
-      preLoaderRoute: typeof BudgetsBalancingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/budgets/$budgetId/': {
@@ -322,7 +302,6 @@ const BudgetsBudgetIdRouteWithChildren = BudgetsBudgetIdRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BudgetsBudgetIdRoute: BudgetsBudgetIdRouteWithChildren,
-  BudgetsBalancingRoute: BudgetsBalancingRoute,
   BudgetsIndexRoute: BudgetsIndexRoute,
 }
 export const routeTree = rootRouteImport

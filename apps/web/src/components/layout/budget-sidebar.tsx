@@ -7,7 +7,6 @@ import {
   Layers,
   LogOut,
   Plus,
-  Scale,
   Tags,
   Users,
   Wallet,
@@ -53,8 +52,6 @@ export function BudgetNav({
           bookkeeping that wants a desktop. */}
       {!isMobile && (
         <>
-          {/* Shared across budgets, so it lives outside this layout */}
-          <NavItem to="/budgets/balancing" icon={<Scale />} label="Balancing" />
           <NavItem
             to="/budgets/$budgetId/payees"
             params={{ budgetId }}

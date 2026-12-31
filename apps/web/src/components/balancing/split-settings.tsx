@@ -37,14 +37,14 @@ export function SplitSettings({
     .filter((b) => b !== undefined);
 
   return (
-    <div className="space-y-4 border-t border-border pt-4">
+    <div className="space-y-4">
       {prompt && (
         <p className="text-sm text-muted-foreground">
           Choose the two budgets to split and which of their groups count as master budgets.
         </p>
       )}
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         <BudgetSelect
           label="Primary budget"
           items={budgetItems}
